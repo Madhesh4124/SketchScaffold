@@ -1,0 +1,23 @@
+# Project planning documents are kept locally and excluded from version control.
+AGENTS.md
+phases.md
+PRD.md
+SketchScaffold_final_spec.md
+DECISIONS.md
+docs/evidence-pack.md
+
+# Python tooling
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+dist/
+build/
+
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
