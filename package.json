@@ -1,0 +1,10 @@
+{
+  "name": "sketchscaffold-evaluation",
+  "private": true,
+  "scripts": {
+    "eval:generate": "python -m eval.generate_synthetic && python -m eval.import_mined && node eval/render_scenes.mjs"
+  },
+  "devDependencies": {
+    "@excalidraw/cli": "1.2.0"
+  }
+}

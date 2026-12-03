@@ -1,0 +1,63 @@
+[
+  {
+    "id": "mined_itwin_system_context",
+    "scene": "scenes/itwin_system_context.excalidraw",
+    "source": {"repository": "interTwin-eu/architecture-diagrams", "commit": "6b836ad", "license": "MIT", "license_file": "licenses/interTwin-MIT.txt"},
+    "nodes": [
+      {"id": "dt_application", "label": "DT application", "kind": "fastapi", "element_ids": ["sg0gCDx9M5tZcoVDd1YUG"]},
+      {"id": "thematic_module_a", "label": "Thematic module", "kind": "fastapi", "element_ids": ["RHaEDKbrKE81kN5SvQDbX"]},
+      {"id": "thematic_module_b", "label": "Thematic module", "kind": "fastapi", "element_ids": ["oiZGUFeQgSGqFYb1O1wVA"]},
+      {"id": "thematic_module_c", "label": "Thematic module", "kind": "fastapi", "element_ids": ["KcFFO5tOiRwHSkzaNG-Rj"]}
+    ],
+    "edge_types": {"-VQDBMzqgz4-fsP-mQIM0": "http-call", "-blUKUO4BAA8D-hxXkyfc": "http-call", "NEsXL3GIMkvK56VACCJd4": "http-call"}
+  },
+  {
+    "id": "mined_itwin_qa_workflow",
+    "scene": "scenes/itwin_qa_workflow.excalidraw",
+    "source": {"repository": "interTwin-eu/architecture-diagrams", "commit": "6b836ad", "license": "MIT", "license_file": "licenses/interTwin-MIT.txt"},
+    "nodes": [
+      {"id": "workflow_composition", "label": "Workflow composition", "kind": "fastapi", "element_ids": ["ThKyOOZ4B8RfsNCtpIGHD"]},
+      {"id": "sqaas_api", "label": "SQAaaS API", "kind": "fastapi", "element_ids": ["TydCHpZWLC-YoHpf0l5dZ", "CNCP51rupHzR4KP14YKLF", "jVVk1agnP1gPnXew0DY1O"]},
+      {"id": "ci_system", "label": "CI system", "kind": "fastapi", "element_ids": ["tos_EuiIREKmPDk8JRIh9"]},
+      {"id": "ai_ml_subsystem", "label": "AI/ML subsystem", "kind": "fastapi", "element_ids": ["_SkWvIoNasRB18O6Rt_2c"]},
+      {"id": "tooling_reporting", "label": "Tooling and Reporting", "kind": "fastapi", "element_ids": ["r4D7RNDL8oyscmTiOgNwp"]},
+      {"id": "sqaas_web", "label": "SQAaaS web", "kind": "fastapi", "element_ids": ["0o_9DaQA4rKlVIRzIB4z7"]},
+      {"id": "data_computation", "label": "Data and computation abstraction", "kind": "fastapi", "element_ids": ["cbCUK0nKVBDsfLMPONX-h"]}
+    ],
+    "edge_types": {"3OiNkaF3Piknox-alUzLs": "tcp-dep", "9nSdIg2MXfFf5GjBVLbsb": "tcp-dep", "6cg5CD5BjRPvitaj3iv1U": "tcp-dep", "zaF6PxhCcpeHNgtn9qQ1n": "http-call", "PQZNMqF9BTIHKr_gVJnSs": "http-call", "-To8_K4SSeZdSaXzOTVlZ": "http-call", "JCCXkp7qssQJon9GgToWj": "http-call"}
+  },
+  {
+    "id": "mined_kapil_file_ingestion",
+    "scene": "scenes/kapil_file_ingestion.excalidraw",
+    "source": {"repository": "kapilsharma432001/systems-from-scratch", "commit": "0ec6d23", "license": "MIT", "license_file": "licenses/systems-from-scratch-MIT.txt"},
+    "nodes": [
+      {"id": "ingestion_worker", "label": "Lambda Ingestion Worker", "kind": "fastapi", "element_ids": ["ingestion_worker"]},
+      {"id": "content_router", "label": "Content Router", "kind": "fastapi", "element_ids": ["content_router"]},
+      {"id": "structured_transformer", "label": "Structured Transformer", "kind": "fastapi", "element_ids": ["structured_transformer"]},
+      {"id": "chunking", "label": "Chunking", "kind": "fastapi", "element_ids": ["chunking"]},
+      {"id": "embedding_model", "label": "Embedding Model", "kind": "fastapi", "element_ids": ["embedding_model"]},
+      {"id": "postgresql", "label": "PostgreSQL", "kind": "postgres", "element_ids": ["postgresql"]}
+    ],
+    "edge_types": {"worker_to_router": "http-call", "router_to_transformer": "http-call", "router_to_chunking": "http-call", "chunking_to_embedding": "http-call", "transformer_to_postgres": "db-connection"}
+  },
+  {
+    "id": "mined_router_mpp",
+    "scene": "scenes/router_mpp.excalidraw",
+    "source": {"repository": "Router-Labs/tempRouter", "commit": "f164ecd", "license": "MIT", "license_file": "licenses/tempRouter-MIT.txt"},
+    "nodes": [
+      {"id": "agent_client", "label": "Agent client", "kind": "fastapi", "element_ids": ["agent_box"]},
+      {"id": "mpp_router", "label": "mppRouter", "kind": "fastapi", "element_ids": ["relay_box"]}
+    ],
+    "edge_types": {"arrow_agent_relay": "http-call", "arrow_relay_agent": "http-call"}
+  },
+  {
+    "id": "mined_teleprompter_architecture",
+    "scene": "scenes/teleprompter_architecture.excalidraw",
+    "source": {"repository": "JuracyAmerico/obsidian-teleprompter-plus", "commit": "b3480e7", "license": "MIT", "license_file": "licenses/teleprompter-plus-MIT.txt"},
+    "nodes": [
+      {"id": "local_ws_bridge", "label": "WebSocket bridge", "kind": "fastapi", "element_ids": ["ws_bridge_frame"]},
+      {"id": "obsidian_plugin", "label": "Obsidian plugin", "kind": "fastapi", "element_ids": ["obsidian_frame"]}
+    ],
+    "edge_types": {"arrow_ws_to_plug": "tcp-dep", "arrow_plug_to_ws": "tcp-dep"}
+  }
+]

@@ -17,6 +17,7 @@ dependencies = [
 
 [project.optional-dependencies]
 dev = [
+    "Pillow>=10,<13",
     "pytest>=8,<9",
     "ruff>=0.8,<1",
 ]
@@ -26,7 +27,7 @@ packages = ["src/sketchscaffold"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-pythonpath = ["src"]
+pythonpath = ["src", "."]
 
 [tool.ruff]
 line-length = 100

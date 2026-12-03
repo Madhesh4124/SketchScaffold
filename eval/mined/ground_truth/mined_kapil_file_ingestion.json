@@ -1,0 +1,61 @@
+{
+  "nodes": [
+    {
+      "id": "ingestion_worker",
+      "label": "Lambda Ingestion Worker",
+      "kind": "fastapi"
+    },
+    {
+      "id": "content_router",
+      "label": "Content Router",
+      "kind": "fastapi"
+    },
+    {
+      "id": "structured_transformer",
+      "label": "Structured Transformer",
+      "kind": "fastapi"
+    },
+    {
+      "id": "chunking",
+      "label": "Chunking",
+      "kind": "fastapi"
+    },
+    {
+      "id": "embedding_model",
+      "label": "Embedding Model",
+      "kind": "fastapi"
+    },
+    {
+      "id": "postgresql",
+      "label": "PostgreSQL",
+      "kind": "postgres"
+    }
+  ],
+  "edges": [
+    {
+      "source": "ingestion_worker",
+      "target": "content_router",
+      "type": "http-call"
+    },
+    {
+      "source": "content_router",
+      "target": "structured_transformer",
+      "type": "http-call"
+    },
+    {
+      "source": "structured_transformer",
+      "target": "postgresql",
+      "type": "db-connection"
+    },
+    {
+      "source": "content_router",
+      "target": "chunking",
+      "type": "http-call"
+    },
+    {
+      "source": "chunking",
+      "target": "embedding_model",
+      "type": "http-call"
+    }
+  ]
+}

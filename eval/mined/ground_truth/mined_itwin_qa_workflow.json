@@ -1,0 +1,76 @@
+{
+  "nodes": [
+    {
+      "id": "workflow_composition",
+      "label": "Workflow composition",
+      "kind": "fastapi"
+    },
+    {
+      "id": "sqaas_api",
+      "label": "SQAaaS API",
+      "kind": "fastapi"
+    },
+    {
+      "id": "ci_system",
+      "label": "CI system",
+      "kind": "fastapi"
+    },
+    {
+      "id": "ai_ml_subsystem",
+      "label": "AI/ML subsystem",
+      "kind": "fastapi"
+    },
+    {
+      "id": "tooling_reporting",
+      "label": "Tooling and Reporting",
+      "kind": "fastapi"
+    },
+    {
+      "id": "sqaas_web",
+      "label": "SQAaaS web",
+      "kind": "fastapi"
+    },
+    {
+      "id": "data_computation",
+      "label": "Data and computation abstraction",
+      "kind": "fastapi"
+    }
+  ],
+  "edges": [
+    {
+      "source": "data_computation",
+      "target": "sqaas_api",
+      "type": "tcp-dep"
+    },
+    {
+      "source": "sqaas_api",
+      "target": "ci_system",
+      "type": "tcp-dep"
+    },
+    {
+      "source": "ci_system",
+      "target": "ai_ml_subsystem",
+      "type": "tcp-dep"
+    },
+    {
+      "source": "tooling_reporting",
+      "target": "sqaas_api",
+      "type": "http-call"
+    },
+    {
+      "source": "sqaas_web",
+      "target": "sqaas_api",
+      "type": "http-call"
+    },
+    {
+      "source": "workflow_composition",
+      "target": "sqaas_api",
+      "type": "http-call"
+    },
+    {
+      "source": "sqaas_api",
+      "target": "workflow_composition",
+      "type": "http-call"
+    }
+  ]
+}

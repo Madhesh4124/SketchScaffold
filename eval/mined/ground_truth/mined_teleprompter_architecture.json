@@ -1,0 +1,26 @@
+{
+  "nodes": [
+    {
+      "id": "local_ws_bridge",
+      "label": "WebSocket bridge",
+      "kind": "fastapi"
+    },
+    {
+      "id": "obsidian_plugin",
+      "label": "Obsidian plugin",
+      "kind": "fastapi"
+    }
+  ],
+  "edges": [
+    {
+      "source": "local_ws_bridge",
+      "target": "obsidian_plugin",
+      "type": "tcp-dep"
+    },
+    {
+      "source": "obsidian_plugin",
+      "target": "local_ws_bridge",
+      "type": "tcp-dep"
+    }
+  ]
+}

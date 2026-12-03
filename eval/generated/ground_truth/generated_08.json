@@ -1,0 +1,56 @@
+{
+  "nodes": [
+    {
+      "id": "api_1",
+      "label": "Web API",
+      "kind": "fastapi"
+    },
+    {
+      "id": "api_2",
+      "label": "Worker API 8",
+      "kind": "fastapi"
+    },
+    {
+      "id": "api_3",
+      "label": "Profile API 8",
+      "kind": "fastapi"
+    },
+    {
+      "id": "api_4",
+      "label": "Search API 8",
+      "kind": "fastapi"
+    },
+    {
+      "id": "database",
+      "label": "Primary Store",
+      "kind": "postgres"
+    }
+  ],
+  "edges": [
+    {
+      "source": "api_1",
+      "target": "api_2",
+      "type": "http-call"
+    },
+    {
+      "source": "api_2",
+      "target": "api_3",
+      "type": "http-call"
+    },
+    {
+      "source": "api_3",
+      "target": "api_4",
+      "type": "http-call"
+    },
+    {
+      "source": "api_4",
+      "target": "database",
+      "type": "db-connection"
+    },
+    {
+      "source": "api_1",
+      "target": "api_4",
+      "type": "http-call"
+    }
+  ]
+}

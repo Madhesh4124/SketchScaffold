@@ -4,7 +4,7 @@ SketchScaffold turns an architecture sketch image into a validated graph, a hard
 
 ## Development Setup
 
-Requires Python 3.10 or newer and Docker Desktop for future local wiring checks.
+Requires Python 3.10 or newer, Node.js 22 or newer for rendering evaluation images, and Docker Desktop for future local wiring checks.
 
 ```powershell
 py -3.10 -m venv .venv
@@ -13,7 +13,7 @@ python -m pip install --upgrade pip
 python -m pip install -e ".[dev]"
 ```
 
-The application entry points and test commands will be added as implementation proceeds. CI is configured to check Python lint and compilation.
+Run the current checks with `pytest` and `ruff check .`. To regenerate the evaluation data, activate the virtual environment and run `npm install` followed by `npm run eval:generate`.
 
 ## Planned Architecture
 
@@ -28,3 +28,5 @@ Do not commit credentials, proprietary diagrams, customer data, or employer code
 ## Evaluation
 
 Evaluation will report node and edge F1, round-trip diff precision, Compose wiring pass rate, and schema safety. CI evaluation must use cached VLM outputs rather than spend live API quota.
+
+Phase 2 currently includes 15 generated and 5 mined Excalidraw scenes. The mined subset preserves source scenes, repository commit references, MIT license texts, and explicit graph annotations. Every arrow in each included source scene must be bound at both endpoints; arrows outside the annotated supported subgraph are retained in the scene but omitted from graph ground truth. The initial mined set is intentionally five samples because eligible permissively licensed diagrams with complete arrow bindings were limited during the audit.

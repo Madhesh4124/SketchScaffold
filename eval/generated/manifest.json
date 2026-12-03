@@ -1,0 +1,152 @@
+[
+  {
+    "id": "generated_01",
+    "source": "generated",
+    "license": "Project-generated",
+    "scene": "eval/generated/scenes/generated_01.excalidraw",
+    "image": "eval/generated/images/generated_01.png",
+    "ground_truth": "eval/generated/ground_truth/generated_01.json",
+    "nodes": 2,
+    "edges": 1
+  },
+  {
+    "id": "generated_02",
+    "source": "generated",
+    "license": "Project-generated",
+    "scene": "eval/generated/scenes/generated_02.excalidraw",
+    "image": "eval/generated/images/generated_02.png",
+    "ground_truth": "eval/generated/ground_truth/generated_02.json",
+    "nodes": 3,
+    "edges": 2
+  },
+  {
+    "id": "generated_03",
+    "source": "generated",
+    "license": "Project-generated",
+    "scene": "eval/generated/scenes/generated_03.excalidraw",
+    "image": "eval/generated/images/generated_03.png",
+    "ground_truth": "eval/generated/ground_truth/generated_03.json",
+    "nodes": 5,
+    "edges": 5
+  },
+  {
+    "id": "generated_04",
+    "source": "generated",
+    "license": "Project-generated",
+    "scene": "eval/generated/scenes/generated_04.excalidraw",
+    "image": "eval/generated/images/generated_04.png",
+    "ground_truth": "eval/generated/ground_truth/generated_04.json",
+    "nodes": 5,
+    "edges": 5
+  },
+  {
+    "id": "generated_05",
+    "source": "generated",
+    "license": "Project-generated",
+    "scene": "eval/generated/scenes/generated_05.excalidraw",
+    "image": "eval/generated/images/generated_05.png",
+    "ground_truth": "eval/generated/ground_truth/generated_05.json",
+    "nodes": 3,
+    "edges": 2
+  },
+  {
+    "id": "generated_06",
+    "source": "generated",
+    "license": "Project-generated",
+    "scene": "eval/generated/scenes/generated_06.excalidraw",
+    "image": "eval/generated/images/generated_06.png",
+    "ground_truth": "eval/generated/ground_truth/generated_06.json",
+    "nodes": 3,
+    "edges": 3
+  },
+  {
+    "id": "generated_07",
+    "source": "generated",
+    "license": "Project-generated",
+    "scene": "eval/generated/scenes/generated_07.excalidraw",
+    "image": "eval/generated/images/generated_07.png",
+    "ground_truth": "eval/generated/ground_truth/generated_07.json",
+    "nodes": 4,
+    "edges": 3
+  },
+  {
+    "id": "generated_08",
+    "source": "generated",
+    "license": "Project-generated",
+    "scene": "eval/generated/scenes/generated_08.excalidraw",
+    "image": "eval/generated/images/generated_08.png",
+    "ground_truth": "eval/generated/ground_truth/generated_08.json",
+    "nodes": 5,
+    "edges": 5
+  },
+  {
+    "id": "generated_09",
+    "source": "generated",
+    "license": "Project-generated",
+    "scene": "eval/generated/scenes/generated_09.excalidraw",
+    "image": "eval/generated/images/generated_09.png",
+    "ground_truth": "eval/generated/ground_truth/generated_09.json",
+    "nodes": 3,
+    "edges": 2
+  },
+  {
+    "id": "generated_10",
+    "source": "generated",
+    "license": "Project-generated",
+    "scene": "eval/generated/scenes/generated_10.excalidraw",
+    "image": "eval/generated/images/generated_10.png",
+    "ground_truth": "eval/generated/ground_truth/generated_10.json",
+    "nodes": 3,
+    "edges": 2
+  },
+  {
+    "id": "generated_11",
+    "source": "generated",
+    "license": "Project-generated",
+    "scene": "eval/generated/scenes/generated_11.excalidraw",
+    "image": "eval/generated/images/generated_11.png",
+    "ground_truth": "eval/generated/ground_truth/generated_11.json",
+    "nodes": 5,
+    "edges": 4
+  },
+  {
+    "id": "generated_12",
+    "source": "generated",
+    "license": "Project-generated",
+    "scene": "eval/generated/scenes/generated_12.excalidraw",
+    "image": "eval/generated/images/generated_12.png",
+    "ground_truth": "eval/generated/ground_truth/generated_12.json",
+    "nodes": 5,
+    "edges": 6
+  },
+  {
+    "id": "generated_13",
+    "source": "generated",
+    "license": "Project-generated",
+    "scene": "eval/generated/scenes/generated_13.excalidraw",
+    "image": "eval/generated/images/generated_13.png",
+    "ground_truth": "eval/generated/ground_truth/generated_13.json",
+    "nodes": 2,
+    "edges": 1
+  },
+  {
+    "id": "generated_14",
+    "source": "generated",
+    "license": "Project-generated",
+    "scene": "eval/generated/scenes/generated_14.excalidraw",
+    "image": "eval/generated/images/generated_14.png",
+    "ground_truth": "eval/generated/ground_truth/generated_14.json",
+    "nodes": 3,
+    "edges": 2
+  },
+  {
+    "id": "generated_15",
+    "source": "generated",
+    "license": "Project-generated",
+    "scene": "eval/generated/scenes/generated_15.excalidraw",
+    "image": "eval/generated/images/generated_15.png",
+    "ground_truth": "eval/generated/ground_truth/generated_15.json",
+    "nodes": 5,
+    "edges": 5
+  }
+]

@@ -1,0 +1,41 @@
+{
+  "nodes": [
+    {
+      "id": "dt_application",
+      "label": "DT application",
+      "kind": "fastapi"
+    },
+    {
+      "id": "thematic_module_a",
+      "label": "Thematic module",
+      "kind": "fastapi"
+    },
+    {
+      "id": "thematic_module_b",
+      "label": "Thematic module",
+      "kind": "fastapi"
+    },
+    {
+      "id": "thematic_module_c",
+      "label": "Thematic module",
+      "kind": "fastapi"
+    }
+  ],
+  "edges": [
+    {
+      "source": "dt_application",
+      "target": "thematic_module_a",
+      "type": "http-call"
+    },
+    {
+      "source": "dt_application",
+      "target": "thematic_module_b",
+      "type": "http-call"
+    },
+    {
+      "source": "dt_application",
+      "target": "thematic_module_c",
+      "type": "http-call"
+    }
+  ]
+}

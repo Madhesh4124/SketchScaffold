@@ -1,0 +1,26 @@
+{
+  "nodes": [
+    {
+      "id": "agent_client",
+      "label": "Agent client",
+      "kind": "fastapi"
+    },
+    {
+      "id": "mpp_router",
+      "label": "mppRouter",
+      "kind": "fastapi"
+    }
+  ],
+  "edges": [
+    {
+      "source": "agent_client",
+      "target": "mpp_router",
+      "type": "http-call"
+    },
+    {
+      "source": "mpp_router",
+      "target": "agent_client",
+      "type": "http-call"
+    }
+  ]
+}

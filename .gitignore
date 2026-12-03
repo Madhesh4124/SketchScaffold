@@ -17,6 +17,9 @@ venv/
 *.egg-info/
 dist/
 build/
+eval/_source_*/
+eval/_audit_*/
+node_modules/
 
 # Local configuration and secrets
 .env
