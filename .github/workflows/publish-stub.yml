@@ -1,0 +1,36 @@
+name: Publish wiring stub image
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - docker_stub/**
+      - .github/workflows/publish-stub.yml
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Log in to GitHub Container Registry
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+      - name: Build and publish pinned stub image
+        uses: docker/build-push-action@v6
+        with:
+          context: docker_stub
+          push: true
+          tags: ghcr.io/madhesh4124/sketchscaffold-stub:0.1.0
