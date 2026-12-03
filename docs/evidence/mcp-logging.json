@@ -1,0 +1,38 @@
+{
+  "transport": "stdio",
+  "logging_capability": {},
+  "compose_tool_succeeded": true,
+  "invalid_image_rejected": true,
+  "notifications": [
+    {
+      "meta": null,
+      "level": "info",
+      "logger": "sketchscaffold",
+      "data": {
+        "tool": "generate_compose",
+        "event": "started"
+      }
+    },
+    {
+      "meta": null,
+      "level": "info",
+      "logger": "sketchscaffold",
+      "data": {
+        "tool": "generate_compose",
+        "event": "completed",
+        "services": 1
+      }
+    },
+    {
+      "meta": null,
+      "level": "error",
+      "logger": "sketchscaffold",
+      "data": {
+        "tool": "parse_sketch",
+        "event": "failed",
+        "error_type": "ImageInputError"
+      }
+    }
+  ],
+  "gemini_requests": 0
+}

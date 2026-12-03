@@ -31,6 +31,19 @@ The server loads `.env` from the working directory without overriding existing e
 
 The Phase 4 MCP server exposes `parse_sketch`, `generate_compose`, `run_wiring_checks`, and `get_round_trip_diff` over stdio:
 
+The server also advertises MCP logging. Clients can set a per-session threshold
+with `logging/setLevel` (default `info`). Tool start/completion events arrive as
+`notifications/message`; exceptions emit `error`, and a failed wiring report
+emits `warning`. The `sketchscaffold` logger sends tool names, event types, counts,
+status, and exception class names. It omits images, labels, credentials, raw
+exception messages, provider responses, and container output. Docker output stays
+in the explicit wiring result's `logs` field; Python stderr logging stays separate.
+Restart the server and reconnect the client to refresh the advertised capability.
+Verified with a real stdio client and Inspector's **Logs** tab:
+[protocol evidence](docs/evidence/mcp-logging.json),
+[Inspector screenshot](docs/evidence/mcp-logging.png). Inspector's **Console** tab
+continues to show stderr separately.
+
 ```powershell
 $env:GEMINI_API_KEY = "your-server-side-key"
 python -m sketchscaffold.server
