@@ -1,4 +1,4 @@
-# Phase 4 verification
+# Phase 4 verification — complete
 
 Implementation includes image validation, Gemini 3.8 Flash parsing with one schema
 correction attempt, graph rendering and visual diff, and one stdio MCP server with
@@ -24,9 +24,15 @@ local rolling-day ledger to 16/20 at the time of verification.
 
 The fallback is used only on HTTP 500/502/503/504, preserves structured output,
 and shares the primary's request budget. Offline validation after this change:
-69 tests passed, Ruff check/format and compilation passed. Two actual client
-tool-call screenshots are still outstanding; Phase 4 remains in progress until
-those criteria are met.
+69 tests passed, Ruff check/format and compilation passed.
+
+Two actual clients subsequently connected and successfully called `generate_compose`:
+Codex CLI and MCP Inspector v2.13.0. No Gemini calls were needed for these client
+checks. See [client evidence](evidence/phase4/README.md) for the native Inspector
+screenshot, Codex raw tool-call records, and a clearly labeled screenshot of the
+archived Codex transcript. The latter is not a native terminal screenshot: the
+desktop capture helper failed to initialize. No second-client scope cut was used.
+All Phase 4 functional requirements and client-call evidence are now recorded.
 
 ## Reproduce
 

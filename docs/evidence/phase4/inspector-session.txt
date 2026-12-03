@@ -1,0 +1,137 @@
+SketchScaffold
+
+Servers
+Tools
+Prompts
+Resources
+
+Connected (1380ms)
+
+Tools (4)
+Paginated
+
+generate_compose
+
+get_round_trip_diff
+
+parse_sketch
+
+run_wiring_checks
+
+Results
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+{
+  "compose_yaml": "services:\n  api:\n    image: ghcr.io/madhesh4124/sketchscaffold-stub:0.1.0\n    environment:\n      ROLE: fastapi\n      EDGES_JSON: '[]'\n    healthcheck:\n      test:\n      - CMD\n      - python\n      - -c\n      - import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health')\n      interval: 2s\n      timeout: 2s\n      retries: 15\n      start_period: 5s\n    networks:\n    - sketchscaffold\n    read_only: true\n    cap_drop:\n    - ALL\n    security_opt:\n    - no-new-privileges:true\n    mem_limit: 256m\n    cpus: '0.50'\n    pids_limit: 128\n    tmpfs:\n    - /tmp:rw,noexec,nosuid,size=32m\nnetworks:\n  sketchscaffold:\n    internal: true\nvolumes: {}\n",
+  "config": {
+    "api": {
+      "role": "fastapi",
+      "edges": [],
+      "image": "ghcr.io/madhesh4124/sketchscaffold-stub:0.1.0"
+    }
+  }
+}
+ 
+⎘
+Structured Output
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+{
+  "compose_yaml": "services:\n  api:\n    image: ghcr.io/madhesh4124/sketchscaffold-stub:0.1.0\n    environment:\n      ROLE: fastapi\n      EDGES_JSON: '[]'\n    healthcheck:\n      test:\n      - CMD\n      - python\n      - -c\n      - import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health')\n      interval: 2s\n      timeout: 2s\n      retries: 15\n      start_period: 5s\n    networks:\n    - sketchscaffold\n    read_only: true\n    cap_drop:\n    - ALL\n    security_opt:\n    - no-new-privileges:true\n    mem_limit: 256m\n    cpus: '0.50'\n    pids_limit: 128\n    tmpfs:\n    - /tmp:rw,noexec,nosuid,size=32m\nnetworks:\n  sketchscaffold:\n    internal: true\nvolumes: {}\n",
+  "config": {
+    "api": {
+      "role": "fastapi",
+      "edges": [],
+      "image": "ghcr.io/madhesh4124/sketchscaffold-stub:0.1.0"
+    }
+  }
+}
+ 
+⎘
+Protocol
+Console
+Messages
+LEGACY
+Clear
+Export
+
+14:41:59
+
+CLIENT → SERVER
+
+116ms
+
+OK
+TOOLS/CALL
+
+generate_compose
+
+14:41:57
+
+CLIENT → SERVER
+
+385ms
+
+OK
+RESOURCES/TEMPLATES/LIST
+
+14:41:57
+
+CLIENT → SERVER
+
+313ms
+
+OK
+PROMPTS/LIST
+
+14:41:57
+
+CLIENT → SERVER
+
+278ms
+
+OK
+TOOLS/LIST
+
+14:41:57
+
+CLIENT → SERVER
+
+216ms
+
+OK
+RESOURCES/LIST
+
+14:41:56
+
+CLIENT → SERVER
+NOTIFICATIONS/INITIALIZED
+
+14:41:55
+
+CLIENT → SERVER
+
+1279ms
+
+OK
+INITIALIZE
+
+v2.13.0
+
+Copyright © Model Context Protocol a Series of LF Projects, LLC.

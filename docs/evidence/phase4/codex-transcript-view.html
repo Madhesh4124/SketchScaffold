@@ -1,0 +1,51 @@
+<!doctype html><meta charset="utf-8"><title>Codex CLI MCP evidence</title>
+<style>body{font:18px system-ui;max-width:1160px;margin:40px auto;color:#142130;background:#f7f9fb}h1{font-size:32px}p{line-height:1.5}pre{background:white;border:1px solid #cbd5e1;padding:20px;white-space:pre-wrap;font:15px/1.45 Consolas,monospace}small{color:#475569}</style>
+<h1>Codex CLI — recorded MCP tool call</h1>
+<p>Read-only rendering of actual Codex CLI JSONL output, captured December 3, 2026.<br>This is an archived transcript view, not the native terminal interface.</p>
+<p><b>Server:</b> sketchscaffold &nbsp; <b>Tool:</b> generate_compose &nbsp; <b>Status:</b> completed &nbsp; <b>Error:</b> null</p>
+<h2>Actual tool arguments</h2><pre>{
+  &quot;graph&quot;: {
+    &quot;nodes&quot;: [
+      {
+        &quot;id&quot;: &quot;api&quot;,
+        &quot;label&quot;: &quot;Client evidence API&quot;,
+        &quot;kind&quot;: &quot;fastapi&quot;
+      }
+    ],
+    &quot;edges&quot;: []
+  }
+}</pre>
+<h2>Actual returned Compose preview</h2><pre>services:
+  api:
+    image: ghcr.io/madhesh4124/sketchscaffold-stub:0.1.0
+    environment:
+      ROLE: fastapi
+      EDGES_JSON: &#x27;[]&#x27;
+    healthcheck:
+      test:
+      - CMD
+      - python
+      - -c
+      - import urllib.request; urllib.request.urlopen(&#x27;http://127.0.0.1:8000/health&#x27;)
+      interval: 2s
+      timeout: 2s
+      retries: 15
+      start_period: 5s
+    networks:
+    - sketchscaffold
+    read_only: true
+    cap_drop:
+    - ALL
+    security_opt:
+    - no-new-privileges:true
+    mem_limit: 256m
+    cpus: &#x27;0.50&#x27;
+    pids_limit: 128
+    tmpfs:
+    - /tmp:rw,noexec,nosuid,size=32m
+networks:
+  sketchscaffold:
+    internal: true
+volumes: {}
+</pre>
+<small>Source: codex-tool-call.jsonl. The tool generated a preview only; no Gemini call or Docker execution.</small>

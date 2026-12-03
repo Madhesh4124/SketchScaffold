@@ -1,0 +1,17 @@
+{
+  "captured_date": "2026-12-03",
+  "clients": [
+    "Codex CLI",
+    "MCP Inspector v2.13.0"
+  ],
+  "tool": "generate_compose",
+  "gemini_requests": 0,
+  "files": {
+    "codex-tool-call.jsonl": "ee8ae440dab8aa6e9813798158a6073cdcc890984b5b76a5907511c777ed3a2b",
+    "codex-transcript-view.html": "3acc9cbf292c33cc8b2c2224c82dc6cc3db551743e2d437babd733d88901dedc",
+    "codex-transcript.png": "3a3067e0510cfa1ca0f066c8a3ebe525480729552ad9b84999dc3887dc17405d",
+    "inspector-session.txt": "f695506022671acadecd11b6ceb6caca1e221fee1d8187a8726ed8e0adb80e57",
+    "inspector-tool-call.png": "923994989964c8deef8ba86adc22c59a1948db9902b2f0ddf0e1cd6c7937a591",
+    "README.md": "eab765b5f6d39798e4f13ec6e28745443d953b11b88e097fc677d2327ca9a2df"
+  }
+}

@@ -17,6 +17,9 @@ Run the current checks with `pytest` and `ruff check .`. To regenerate the evalu
 
 ## Run the MCP Server
 
+Phase 4's live parse-to-wiring and two-client checks are recorded in
+[the verification report](docs/phase4-status.md), with [client evidence](docs/evidence/phase4/README.md).
+
 If the primary model returns HTTP 500, 502, 503, or 504, parsing and visual diff
 fall back once to `gemini-3.5-flash-lite` with the same images and schema.
 `GEMINI_FALLBACK_MODEL` overrides that model; an empty value disables fallback.
