@@ -17,6 +17,13 @@ Run the current checks with `pytest` and `ruff check .`. To regenerate the evalu
 
 ## Run the MCP Server
 
+If the primary model returns HTTP 500, 502, 503, or 504, parsing and visual diff
+fall back once to `gemini-3.5-flash-lite` with the same images and schema.
+`GEMINI_FALLBACK_MODEL` overrides that model; an empty value disables fallback.
+Both models share the same local request budget, including SDK retries. Quota
+errors (429 or the local cap), invalid requests, and authentication errors stop
+the call without fallback.
+
 The server loads `.env` from the working directory without overriding existing environment variables. `.env` and the local `.sketchscaffold/` request ledger are ignored by Git. Gemini requests are limited to 5 per rolling minute and 20 per rolling 24 hours, including failures and correction retries. Each HTTP attempt, including SDK retries, reserves quota before transmission. Server processes launched from the same directory share the persistent SQLite ledger; usage by other applications sharing the API key is not tracked.
 
 The Phase 4 MCP server exposes `parse_sketch`, `generate_compose`, `run_wiring_checks`, and `get_round_trip_diff` over stdio:

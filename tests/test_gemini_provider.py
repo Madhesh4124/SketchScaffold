@@ -102,3 +102,67 @@ def test_http_hook_blocks_sixth_attempt_before_transmission(tmp_path, monkeypatc
         assert len(transmitted) == 5
     finally:
         provider._client.close()
+
+
+class StatusError(RuntimeError):
+    def __init__(self, status):
+        self.status_code = status
+
+
+class SequencedInteractions:
+    def __init__(self, results):
+        self.results = iter(results)
+        self.requests = []
+
+    def create(self, **request):
+        self.requests.append(request)
+        result = next(self.results)
+        if isinstance(result, Exception):
+            raise result
+        return SimpleNamespace(output_text=result)
+
+
+@pytest.mark.parametrize("status", [500, 502, 503, 504])
+def test_transient_failure_uses_lite_with_same_image_and_schema(status):
+    interactions = SequencedInteractions([StatusError(status), "{}"])
+    provider = GeminiProvider(client=SimpleNamespace(interactions=interactions))
+    assert provider._generate_json_sync("parse", [(b"image", "image/png")], {}) == "{}"
+    first, second = interactions.requests
+    assert first["model"] == "gemini-3.8-flash"
+    assert second == {**first, "model": "gemini-3.5-flash-lite"}
+
+
+@pytest.mark.parametrize(
+    "error",
+    [
+        StatusError(400),
+        StatusError(403),
+        StatusError(429),
+        GeminiRateLimitError("budget exhausted"),
+    ],
+)
+def test_fallback_does_not_bypass_configuration_or_quota_errors(error):
+    interactions = SequencedInteractions([error, "{}"])
+    provider = GeminiProvider(client=SimpleNamespace(interactions=interactions))
+    with pytest.raises((GeminiRequestError, GeminiRateLimitError)):
+        provider._generate_json_sync("parse", [], {})
+    assert len(interactions.requests) == 1
+
+
+def test_fallback_failure_stops_and_sanitizes_error():
+    interactions = SequencedInteractions([StatusError(503), StatusError(503)])
+    provider = GeminiProvider(client=SimpleNamespace(interactions=interactions))
+    with pytest.raises(GeminiRequestError, match="HTTP 503"):
+        provider._generate_json_sync("parse", [], {})
+    assert len(interactions.requests) == 2
+
+
+def test_duplicate_or_disabled_fallback_is_not_called():
+    for fallback in ["", "gemini-3.8-flash"]:
+        interactions = SequencedInteractions([StatusError(503), "{}"])
+        provider = GeminiProvider(
+            client=SimpleNamespace(interactions=interactions), fallback_model=fallback
+        )
+        with pytest.raises(GeminiRequestError):
+            provider._generate_json_sync("parse", [], {})
+        assert len(interactions.requests) == 1

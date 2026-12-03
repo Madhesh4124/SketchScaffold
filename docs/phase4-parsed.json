@@ -1,0 +1,21 @@
+{
+  "nodes": [
+    {
+      "id": "web-api",
+      "label": "Web API fastapi",
+      "kind": "fastapi"
+    },
+    {
+      "id": "session-cache",
+      "label": "Session Cache redis",
+      "kind": "redis"
+    }
+  ],
+  "edges": [
+    {
+      "source": "web-api",
+      "target": "session-cache",
+      "type": "db-connection"
+    }
+  ]
+}

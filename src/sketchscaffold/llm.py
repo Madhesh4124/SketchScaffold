@@ -4,12 +4,15 @@ from __future__ import annotations
 
 import asyncio
 import base64
+import logging
 import os
 from collections.abc import Sequence
 
 from sketchscaffold.quota import GeminiQuota, GeminiRateLimitError
 
 DEFAULT_GEMINI_MODEL = "gemini-3.8-flash"
+DEFAULT_FALLBACK_MODEL = "gemini-3.5-flash-lite"
+logger = logging.getLogger(__name__)
 
 
 class GeminiConfigurationError(RuntimeError):
@@ -23,11 +26,22 @@ class GeminiRequestError(RuntimeError):
 class GeminiProvider:
     """Small injectable adapter over Google's GenAI Interactions API."""
 
-    def __init__(self, api_key: str | None = None, model: str | None = None, client=None) -> None:
+    def __init__(
+        self,
+        api_key: str | None = None,
+        model: str | None = None,
+        client=None,
+        fallback_model: str | None = None,
+    ) -> None:
         live_client = client is None
         self._quota = GeminiQuota() if live_client else None
         resolved_key = api_key or os.environ.get("GEMINI_API_KEY")
         self.model = model or os.environ.get("GEMINI_MODEL", DEFAULT_GEMINI_MODEL)
+        self.fallback_model = (
+            os.environ.get("GEMINI_FALLBACK_MODEL", DEFAULT_FALLBACK_MODEL)
+            if fallback_model is None
+            else fallback_model
+        )
         if client is None and not resolved_key:
             raise GeminiConfigurationError("Set GEMINI_API_KEY in the MCP server environment")
         if client is None:
@@ -77,26 +91,40 @@ class GeminiProvider:
             }
             for image_bytes, mime_type in images
         )
-        try:
-            interaction = self._client.interactions.create(
-                model=self.model,
-                input=inputs,
-                response_format={
-                    "type": "text",
-                    "mime_type": "application/json",
-                    "schema": response_schema,
-                },
-                generation_config={"max_output_tokens": 4096, "temperature": 0},
-                store=False,
-            )
-        except GeminiRateLimitError:
-            raise
-        except Exception as exc:
-            status = getattr(exc, "status_code", None)
-            suffix = f" (HTTP {status})" if isinstance(status, int) else ""
-            raise GeminiRequestError(
-                "Gemini request failed" + suffix + "; check model access and server configuration"
-            ) from None
+        models = [self.model]
+        if self.fallback_model and self.fallback_model != self.model:
+            models.append(self.fallback_model)
+        for index, model in enumerate(models):
+            try:
+                interaction = self._client.interactions.create(
+                    model=model,
+                    input=inputs,
+                    response_format={
+                        "type": "text",
+                        "mime_type": "application/json",
+                        "schema": response_schema,
+                    },
+                    generation_config={"max_output_tokens": 4096},
+                    store=False,
+                )
+                break
+            except GeminiRateLimitError:
+                raise
+            except Exception as exc:
+                status = getattr(exc, "status_code", None)
+                if index == 0 and len(models) > 1 and status in {500, 502, 503, 504}:
+                    logger.warning(
+                        "Gemini primary unavailable (HTTP %s); using %s",
+                        status,
+                        self.fallback_model,
+                    )
+                    continue
+                suffix = f" (HTTP {status})" if isinstance(status, int) else ""
+                raise GeminiRequestError(
+                    "Gemini request failed"
+                    + suffix
+                    + "; check model access and server configuration"
+                ) from None
 
         output = getattr(interaction, "output_text", None)
         if not isinstance(output, str) or not output.strip() or len(output) > 64_000:

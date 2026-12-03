@@ -15,9 +15,18 @@ is saved in `phase4-known-graph-wiring.json`.
 
 The documented editable install succeeded on Windows. A Python SDK MCP client
 initialized the server, listed all four tools, and called Compose generation.
-Live parsing reached Gemini but returned HTTP 503 on December 3, 2026. This is
-not a successful parse-to-wiring result. Two actual client tool-call screenshots
-are still outstanding. Phase 4 remains in progress until those criteria are met.
+On December 3, 2026, the full live parse-to-wiring run succeeded: the primary
+`gemini-3.8-flash` returned HTTP 503, and fallback `gemini-3.5-flash-lite` returned
+HTTP 200 and a locally validated graph. MCP Compose generation and the declared
+Redis edge wiring passed in 7.437 seconds with teardown. See `phase4-parsed.json`
+and `phase4-live-wiring.json`. This run used three HTTP attempts, bringing the
+local rolling-day ledger to 16/20 at the time of verification.
+
+The fallback is used only on HTTP 500/502/503/504, preserves structured output,
+and shares the primary's request budget. Offline validation after this change:
+69 tests passed, Ruff check/format and compilation passed. Two actual client
+tool-call screenshots are still outstanding; Phase 4 remains in progress until
+those criteria are met.
 
 ## Reproduce
 
