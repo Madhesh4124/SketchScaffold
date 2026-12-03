@@ -15,11 +15,26 @@ python -m pip install -e ".[dev]"
 
 Run the current checks with `pytest` and `ruff check .`. To regenerate the evaluation data, activate the virtual environment and run `npm install` followed by `npm run eval:generate`.
 
+## Run the MCP Server
+
+The server loads `.env` from the working directory without overriding existing environment variables. `.env` and the local `.sketchscaffold/` request ledger are ignored by Git. Gemini requests are limited to 5 per rolling minute and 20 per rolling 24 hours, including failures and correction retries. Each HTTP attempt, including SDK retries, reserves quota before transmission. Server processes launched from the same directory share the persistent SQLite ledger; usage by other applications sharing the API key is not tracked.
+
+The Phase 4 MCP server exposes `parse_sketch`, `generate_compose`, `run_wiring_checks`, and `get_round_trip_diff` over stdio:
+
+```powershell
+$env:GEMINI_API_KEY = "your-server-side-key"
+python -m sketchscaffold.server
+```
+
+The `sketchscaffold-mcp` entry point is also available after installing the project. `GEMINI_MODEL` optionally overrides the default `gemini-3.8-flash` model. The server accepts PNG, JPEG, or WebP images up to 12 MiB and validates image dimensions and model output before returning a graph. Gemini calls use structured JSON output and disable interaction storage with `store=false`. Images are still sent to Google's Gemini API for processing; do not send sensitive diagrams unless your data-handling requirements permit that use.
+
+`run_wiring_checks` executes the restricted local Docker shim. It is intended for local development only; the hosted preview must not execute generated stacks. A live parse-to-wiring run requires Docker and a valid server-side `GEMINI_API_KEY` with access to the configured model.
+
 Phase 3 generates Compose through a strict Pydantic allowlist and keeps Docker access in the restricted shim. The generated stack has no host-published ports, uses an internal network and pinned images, and limits container resources. Redis and Postgres use named data volumes mounted at `/data`; the Postgres volume is a bounded local tmpfs, and teardown removes test volumes. The local database credentials in generated files are fixed demo values; never reuse them for production data. The wiring stub image is published separately by the `Publish wiring stub image` workflow and must be available as `ghcr.io/madhesh4124/sketchscaffold-stub:0.1.0` before a local wiring run. The hosted preview will not execute generated stacks.
 
-## Planned Architecture
+## Pipeline and Limits
 
-The service will parse sketch images into an allowlisted Pydantic graph, generate Compose configuration, render the graph for a single-pass VLM diff against the original sketch, and expose parse, generate, local wiring-check, and diff operations through one MCP server. Local execution is isolated behind a restricted Docker shim; the hosted demo will show a Compose preview and will not execute generated stacks.
+The service parses sketch images into an allowlisted Pydantic graph, generates Compose configuration, renders the graph for a VLM diff against the original sketch, and exposes parse, generate, local wiring-check, and diff operations through one MCP server. Local execution is isolated behind a restricted Docker shim; a hosted demo should show a Compose preview and must not execute generated stacks.
 
 V1 supports FastAPI stubs, Redis, and Postgres, with `http-call`, `tcp-dep`, and `db-connection` edges. Local wiring checks exercise those declared connections and report **Compose wiring validated** when they pass. This reports Compose connectivity, not whether the drawn architecture is correct.
 

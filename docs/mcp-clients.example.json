@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "sketchscaffold": {
+      "command": "C:/path/to/SketchScaffold/.venv/Scripts/python.exe",
+      "args": ["-c", "import os; os.chdir('C:/path/to/SketchScaffold'); from sketchscaffold.server import main; main()"]
+    }
+  }
+}
