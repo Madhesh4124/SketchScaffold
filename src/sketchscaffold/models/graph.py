@@ -6,6 +6,7 @@ from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 ServiceKind = Literal["fastapi", "redis", "postgres"]
 EdgeType = Literal["http-call", "tcp-dep", "db-connection"]
+MAX_SERVICE_ID_LENGTH = 63
 
 
 class ServiceNode(BaseModel):
@@ -13,7 +14,7 @@ class ServiceNode(BaseModel):
 
     model_config = ConfigDict(extra="forbid", strict=True, str_strip_whitespace=True)
 
-    id: str = Field(min_length=1, max_length=64, pattern=r"^[a-z][a-z0-9_-]*$")
+    id: str = Field(min_length=1, max_length=MAX_SERVICE_ID_LENGTH, pattern=r"^[a-z][a-z0-9_-]*$")
     label: str = Field(min_length=1, max_length=80)
     kind: ServiceKind
 
@@ -23,8 +24,8 @@ class DirectedEdge(BaseModel):
 
     model_config = ConfigDict(extra="forbid", strict=True, str_strip_whitespace=True)
 
-    source: str = Field(min_length=1, max_length=64)
-    target: str = Field(min_length=1, max_length=64)
+    source: str = Field(min_length=1, max_length=MAX_SERVICE_ID_LENGTH)
+    target: str = Field(min_length=1, max_length=MAX_SERVICE_ID_LENGTH)
     type: EdgeType
 
 

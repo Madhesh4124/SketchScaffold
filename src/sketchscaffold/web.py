@@ -150,9 +150,9 @@ def create_app(*, budget=None, provider_factory=None, live_enabled: bool | None 
         await asyncio.to_thread(budget.reserve, "client-" + client)
 
     async def close_provider(instance):
-        client = getattr(instance, "_client", None)
-        if client is not None and hasattr(client, "close"):
-            await asyncio.to_thread(client.close)
+        close = getattr(instance, "close", None)
+        if callable(close):
+            await asyncio.to_thread(close)
 
     @app.middleware("http")
     async def trace(request: Request, call_next):

@@ -1,0 +1,37 @@
+{
+  "recorded_at": "2026-12-06T05:45:10.843754+00:00",
+  "reviewed_commit": "e135575",
+  "review_source": "User-provided snapshot; original reviewer/model unspecified",
+  "offline_tests": {
+    "passed": 199,
+    "failed": 0,
+    "duration_seconds": 54.39,
+    "graphviz_dot": "Local Graphviz 16.1.2 explicitly configured",
+    "live_api_calls": false
+  },
+  "lint": "passed",
+  "format": "passed",
+  "javascript_syntax": "passed",
+  "compilation": "passed",
+  "strict_phase5_replay": "passed unchanged",
+  "controlled_fault_replays": "both passed",
+  "cached_model_comparisons": "passed",
+  "configured_credentials_in_versionable_files": 0,
+  "browser_pending_edit_checks": {
+    "comparison_enabled_before_edits": true,
+    "comparison_enabled_with_pending_edits": false,
+    "comparison_enabled_after_revert": true,
+    "comparison_enabled_after_apply": true,
+    "vlm_requests": 0
+  },
+  "gemini_lifecycle": {
+    "installed_sdk_version_inspected": "2.33.0",
+    "caller_supplied_transport_closed_by_sdk": false,
+    "provider_owned_transport_explicitly_closed": true,
+    "injected_sdk_client_closed_by_provider": false
+  },
+  "firestore_ttl_policy": "unchanged; retention note remains optional",
+  "release_video": "pending",
+  "release_tag": "pending",
+  "formal_pr_review_screenshot": "pending"
+}

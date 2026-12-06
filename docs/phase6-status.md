@@ -7,6 +7,12 @@ does not claim that the complete submission/evidence checklist is finished.
 
 ## Demo behavior
 
+The [e135575 review fixes](review-e135575.md) align identifier limits, protect
+Firestore client initialization, correct the model group's accessible label,
+block comparison on unapplied edits, and explicitly close owned HTTP transports.
+The updated offline suite has 199 passing tests; frozen benchmark results remain
+unchanged. Original 187-test deployment evidence below is retained historically.
+
 - Drag-and-drop PNG/JPEG/WebP upload, with local size/type checks and server-side
   byte/MIME/dimension validation.
 - Explicit Gemini Flash Lite / MiniMax M3.1 Flash segmented selector. The choice

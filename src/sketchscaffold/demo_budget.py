@@ -4,6 +4,7 @@ import os
 import sqlite3
 import time
 from pathlib import Path
+from threading import Lock
 
 from sketchscaffold.quota import RequestBudgetError
 
@@ -22,6 +23,15 @@ class DemoBudget:
             raise ValueError("Demo daily cap must be between 1 and 100")
         self.path, self.daily, self.project = path, daily, project
         self.client = None
+        self._client_lock = Lock()
+
+    def _get_cloud_client(self):
+        from google.cloud import firestore
+
+        with self._client_lock:
+            if self.client is None:
+                self.client = firestore.Client(project=self.project)
+            return self.client
 
     def reserve(self, scope: str = "attempts", now: float | None = None) -> None:
         timestamp = time.time() if now is None else now
@@ -44,9 +54,8 @@ class DemoBudget:
     def _reserve_cloud(self, scope: str, now: float, daily: int, minute: int) -> None:
         from google.cloud import firestore
 
-        if self.client is None:
-            self.client = firestore.Client(project=self.project)
-        ref = self.client.collection("sketchscaffold_demo_limits").document(scope)
+        client = self._get_cloud_client()
+        ref = client.collection("sketchscaffold_demo_limits").document(scope)
 
         @firestore.transactional
         def reserve(transaction):
@@ -56,7 +65,7 @@ class DemoBudget:
             check_limit(attempts, now, daily, minute)
             transaction.set(ref, {"attempts": [*attempts, now]})
 
-        reserve(self.client.transaction())
+        reserve(client.transaction())
 
 
 class CombinedQuota:

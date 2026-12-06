@@ -112,6 +112,43 @@ def test_invalid_models_images_and_graph_fields_never_reach_a_provider(web):
     assert not calls
 
 
+def test_regeneration_returns_422_for_an_id_that_exceeds_the_compose_limit(web):
+    client, calls, _ = web
+    graph = {"nodes": [{"id": "a" * 64, "label": "Too long", "kind": "fastapi"}], "edges": []}
+    response = client.post("/api/regenerate", json={"graph": graph})
+    assert response.status_code == 422
+    assert not calls
+
+
+@pytest.mark.parametrize("fails", [False, True])
+def test_web_closes_the_provider_on_success_and_provider_failure(tmp_path, monkeypatch, fails):
+    closed = []
+
+    class Provider:
+        last_provider = "gemini"
+        last_model = "offline-model"
+
+        async def generate_json(self, *args):
+            if fails:
+                raise RuntimeError("private provider detail")
+            return json.dumps(GRAPH)
+
+        def close(self):
+            closed.append(True)
+
+    monkeypatch.setattr("sketchscaffold.web.render_graph_png", lambda graph: b"offline-render")
+    app = create_app(
+        budget=DemoBudget(tmp_path / "db"),
+        provider_factory=lambda choice: Provider(),
+        live_enabled=True,
+    )
+    with TestClient(app, raise_server_exceptions=False) as client:
+        response = client.post("/api/parse", json=image_request("gemini"))
+    assert response.status_code == (503 if fails else 200)
+    assert "private provider detail" not in response.text
+    assert closed == [True]
+
+
 def test_manual_edits_regenerate_without_provider_calls_and_clear_diff(web):
     client, calls, _ = web
     response = client.post("/api/regenerate", json={"graph": GRAPH})

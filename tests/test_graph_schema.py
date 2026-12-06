@@ -27,6 +27,25 @@ def test_accepts_valid_graph() -> None:
     assert {edge.type for edge in graph.edges} == {"db-connection"}
 
 
+@pytest.mark.parametrize("kind", ["fastapi", "redis", "postgres"])
+def test_maximum_graph_id_is_accepted_by_compose_for_every_service_kind(kind):
+    from sketchscaffold.compose import generate_compose, validate_compose_yaml
+
+    node_id = "a" * 63
+    graph = DirectedGraph.model_validate(
+        {"nodes": [{"id": node_id, "label": "Boundary service", "kind": kind}], "edges": []}
+    )
+    document = validate_compose_yaml(generate_compose(graph).compose_yaml)
+    assert node_id in document.services
+
+
+def test_rejects_64_character_ids_before_generation():
+    with pytest.raises(ValidationError, match="at most 63"):
+        DirectedGraph.model_validate(
+            {"nodes": [{"id": "a" * 64, "label": "Too long", "kind": "fastapi"}], "edges": []}
+        )
+
+
 @pytest.mark.parametrize("extra", [{"image": "unsafe:latest"}, {"command": "sh"}])
 def test_rejects_unrecognized_node_fields(extra: dict) -> None:
     payload = graph_payload()

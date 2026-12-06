@@ -1,17 +1,19 @@
 "use strict";
 const $ = (id) => document.getElementById(id);
-const state = { model: "minimax", image: null, mime: null, graph: null, result: null, busy: false, live: false, available: {}, imageURL: null };
+const state = { model: "minimax", image: null, mime: null, graph: null, result: null, busy: false, live: false, available: {}, imageURL: null, pendingEdits: false };
 const modelNames = { minimax: "MiniMax M3.1 Flash", gemini: "Gemini Flash Lite" };
 function notice(text, error = false) { $("notice").textContent = text; $("notice").classList.toggle("error", error); $("notice").hidden = !text; }
 function controls() {
   $("parse").disabled = state.busy || !state.image || !state.live || !state.available[state.model];
-  $("compare").disabled = state.busy || !state.graph || !state.image || !state.live || !state.available[state.model];
+  $("compare").disabled = state.busy || state.pendingEdits || !state.graph || !state.image || !state.live || !state.available[state.model];
   $("regenerate").disabled = state.busy || !state.graph;
   $("download").disabled = state.busy || !state.result;
   $("upload").disabled = state.busy;
   $("remove-upload").disabled = state.busy;
   document.querySelectorAll("[data-model], .example").forEach(b => { b.disabled = state.busy; });
   $("workspace").setAttribute("aria-busy", String(state.busy));
+  $("graph-json").disabled = state.busy || !state.graph;
+  $("compare").title = state.pendingEdits ? "Validate and regenerate your pending JSON edits before comparing." : "";
 }
 async function api(path, data) {
   const response = await fetch(path, data === undefined ? {} : { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) });
@@ -53,7 +55,7 @@ document.querySelectorAll("[data-model]").forEach(button => button.addEventListe
   controls();
 }));
 function clearResult() {
-  state.graph = null; state.result = null;
+  state.graph = null; state.result = null; state.pendingEdits = false;
   $("graph-image").hidden = true; $("graph-image").removeAttribute("src"); $("empty").hidden = false;
   $("compose-code").textContent = "Your generated Compose will appear here.";
   $("graph-json").value = ""; $("graph-json").disabled = true;
@@ -92,7 +94,7 @@ $("remove-upload").addEventListener("click", () => {
   $("upload-preview").hidden = true; $("dropzone").hidden = false; clearResult(); notice("");
 });
 function showResult(result) {
-  state.result = result; state.graph = result.graph;
+  state.result = result; state.graph = result.graph; state.pendingEdits = false;
   $("graph-image").src = result.rendered_url || "data:image/png;base64," + result.rendered_base64;
   $("graph-image").hidden = false; $("empty").hidden = true;
   $("compose-code").textContent = result.compose_yaml;
@@ -130,20 +132,31 @@ $("parse").addEventListener("click", () => run(async () => {
   const result = await api("/api/parse", { image_base64: state.image, mime_type: state.mime, model: selected });
   showResult(result); tab("graph"); notice("Parsed with " + modelNames[selected] + ". Review the graph, then run a visual comparison.");
 }, "Parsing with " + modelNames[state.model] + "… This can take up to two minutes."));
-$("compare").addEventListener("click", () => run(async () => {
+$("compare").addEventListener("click", () => {
+  if (state.pendingEdits) { notice("Validate and regenerate your pending JSON edits before running a comparison.", true); tab("json"); return; }
+  run(async () => {
   const selected = state.model;
   const result = await api("/api/diff", { image_base64: state.image, mime_type: state.mime, model: selected, graph: state.graph });
   state.result.diff = result.report; state.result.diff_model = result.model;
   renderDiff(result.report); $("diff-model").textContent = result.model + " · live comparison";
   notice("Comparison complete. Claims are suggestions for your review.");
-}, "Comparing the original sketch with " + modelNames[state.model] + "…"));
+}, "Comparing the original sketch with " + modelNames[state.model] + "…");
+});
 $("regenerate").addEventListener("click", () => run(async () => {
   let graph;
   try { graph = JSON.parse($("graph-json").value); } catch { throw new Error("The graph must be valid JSON. Check commas, quotes, and brackets."); }
   const result = await api("/api/regenerate", { graph }); showResult(result); tab("graph");
   notice("Graph and Compose regenerated. The previous diff was cleared because the graph changed. No model calls used.");
 }, "Validating your graph and regenerating the preview…"));
-$("graph-json").addEventListener("input", () => { $("edit-status").textContent = "Edits are pending. Validate and regenerate to apply them."; });
+$("graph-json").addEventListener("input", () => {
+  const wasPending = state.pendingEdits;
+  try { state.pendingEdits = JSON.stringify(JSON.parse($("graph-json").value)) !== JSON.stringify(state.graph); }
+  catch { state.pendingEdits = true; }
+  $("edit-status").textContent = state.pendingEdits ? "Edits are pending. Validate and regenerate to apply them. Comparison uses the applied graph and is paused until you apply or revert these edits." : "";
+  if (state.pendingEdits && !wasPending) notice("Graph JSON has unapplied edits. Validate and regenerate before comparing.");
+  else if (!state.pendingEdits && wasPending) notice("Edits reverted. Comparison will use the applied graph.");
+  controls();
+});
 $("download").addEventListener("click", () => {
   const url = URL.createObjectURL(new Blob([state.result.compose_yaml], { type: "text/yaml" }));
   const anchor = document.createElement("a"); anchor.href = url; anchor.download = "compose.yaml"; anchor.click(); setTimeout(() => URL.revokeObjectURL(url), 1000);

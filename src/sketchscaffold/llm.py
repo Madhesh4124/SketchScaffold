@@ -51,6 +51,9 @@ class GeminiProvider:
         quota=None,
     ) -> None:
         live_client = client is None
+        self._owns_client = live_client
+        self._transport = None
+        self._closed = False
         self._quota = quota if quota is not None else (GeminiQuota() if live_client else None)
         resolved_key = api_key or os.environ.get("GEMINI_API_KEY")
         self.model = model or os.environ.get("GEMINI_MODEL", DEFAULT_GEMINI_MODEL)
@@ -71,6 +74,7 @@ class GeminiProvider:
                     event_hooks={"request": [lambda request: self._quota.reserve()]},
                     timeout=60,
                 )
+                self._transport = transport
 
                 client = genai.Client(
                     api_key=resolved_key,
@@ -81,10 +85,24 @@ class GeminiProvider:
                     ),
                 )
             except Exception:
+                if self._transport is not None:
+                    self._transport.close()
                 raise GeminiConfigurationError("Gemini client initialization failed") from None
         self._client = client
         self.last_model = self.model
         self.last_provider = "gemini"
+
+    def close(self) -> None:
+        """Release our SDK and custom transport without closing an injected client."""
+        if not self._owns_client or self._closed:
+            return
+        self._closed = True
+        try:
+            self._client.close()
+        finally:
+            # GenAI leaves caller-supplied httpx clients to their caller to close.
+            if self._transport is not None:
+                self._transport.close()
 
     async def generate_json(
         self,

@@ -2,6 +2,24 @@
 
 Record material design choices, evaluation fixes, safety decisions, quota decisions, and scope cuts here.
 
+## 2026-12-06: Address the e135575 verification review
+
+Align graph IDs/endpoints to Compose's existing 63-character bound, guard lazy
+Firestore client creation with a lock, name the model group through its visible
+label, and block live comparison until JSON edits are applied or reverted.
+Keep the editor stable during in-flight operations. Preserve all frozen metrics.
+
+Inspection confirmed that GenAI 2.33.0 does not close a custom synchronous HTTPX
+transport when its SDK client is closed. The provider now explicitly owns and
+closes resources it creates; initialization failures also release the transport.
+An injected SDK client stays owned by its caller. Web cleanup uses this public
+provider lifecycle rather than reaching into SDK private attributes.
+
+Firestore document TTL remains an explicitly documented optional retention
+improvement; no active ledger is deleted or reset. Record the user-provided
+review and actual fixes without inventing an independent reviewer, PR screenshot,
+recorded video, or completed release. Evidence: `docs/review-e135575.md`.
+
 ## 2026-12-06: Preview web workbench with explicit model choice
 
 The user requested Phase 6 with a model toggle, then explicitly authorized a new

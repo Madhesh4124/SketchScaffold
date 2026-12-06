@@ -23,14 +23,28 @@ Track the project evidence for the eight challenge lifecycle stages. Add links t
 
 | Stage | Evidence to collect | Status |
 |---|---|---|
-| Understand | Excalidraw format, VLM failure modes, Docker threat notes, license audit | Pending |
+| Understand | Excalidraw format, VLM failure modes, Docker threat notes, license audit | Source understanding linked below; original session/screenshot provenance is not claimed |
 | Plan | Approved specification, phase plan, architecture diagram | Specification available locally |
 | Build | Implementation pull requests and commit history | Phase 2 and Phase 3 pushed to `main`; Phase 3 commit `122c62a` |
 | Test | Unit test output, cached evaluation report, wiring checks | Phase 5: 153 tests passed, full 20-sketch evaluation; 18 valid wiring runs and 2 safely rejected parses. Final evidence linked below |
-| Review | Review findings and fixes | Pending |
+| Review | Review findings and fixes | User-supplied review of `e135575` reproduced and fixed; [findings and validation](review-e135575.md). PR review/screenshot still pending |
 | Document | README, AGENTS.md, DECISIONS.md, recorded demo | Core docs and Phase 5 evidence current; recorded video pending Phase 6 |
-| Ship | Public release and live demo URL | Pending |
-| Automate | CI workflow and run history, skill or scheduled task evidence | Strict cached CI workflow and equivalent local validation complete; remote run and skill/task evidence pending release work |
+| Ship | Public release and live demo URL | [Live demo](https://sketchscaffold-407023111120.asia-south1.run.app) deployed; tagged release and final public/incognito checklist pending |
+| Automate | CI workflow and run history, skill or scheduled task evidence | Cached [GitHub CI passed](https://github.com/Madhesh4124/SketchScaffold/actions/runs/47612712922); automatic deploy identity and skill/task evidence pending |
+
+### Understand: source records
+
+- [Excalidraw binding/graph extraction](../eval/excalidraw_utils.py),
+  [mined-scene audit](../eval/audit_mined.py),
+  [source/license manifest](../eval/mined/manifest.json), and preserved licenses.
+- [Parser and visual-diff failure analysis](phase5-status.md) and the
+  [separate accuracy iteration](accuracy-v3-status.md).
+- [Compose allowlist](../src/sketchscaffold/compose_models.py),
+  [restricted Docker shim](../src/sketchscaffold/docker_shim.py), and
+  [security decisions](../DECISIONS.md).
+
+These are inspectable project records, not substitutes for an original Codex
+session or screenshot if the challenge requires that particular evidence format.
 
 ### Phase 4 (in progress)
 

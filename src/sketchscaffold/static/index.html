@@ -16,8 +16,8 @@
     <section class="workspace" id="workspace" aria-label="Architecture workbench">
       <aside class="input-panel">
         <div class="panel-heading"><h2>Start here</h2><span class="quiet-label">01 / INPUT</span></div>
-        <div class="field-heading"><label for="model">Choose a model</label><span class="subtle">Applies to live runs</span></div>
-        <div class="model-switch" role="group" aria-label="Choose a model">
+        <div class="field-heading"><span id="model-label">Choose a model</span><span class="subtle">Applies to live runs</span></div>
+        <div class="model-switch" role="group" aria-labelledby="model-label">
           <button type="button" data-model="minimax" aria-pressed="true"><span class="model-icon" aria-hidden="true">M</span><span>MiniMax<small>M3.1 Flash</small></span></button>
           <button type="button" data-model="gemini" aria-pressed="false"><span class="model-icon gemini" aria-hidden="true">✧</span><span>Gemini<small>Flash Lite</small></span></button>
         </div>

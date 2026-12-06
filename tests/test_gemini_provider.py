@@ -75,12 +75,15 @@ def test_provider_rejects_empty_and_oversized_outputs() -> None:
 
 def test_http_hook_blocks_sixth_attempt_before_transmission(tmp_path, monkeypatch) -> None:
     import httpx
+    from google.genai import types
 
     from sketchscaffold import llm
 
     transmitted = []
     real_client = httpx.Client
     clients = []
+    # Resolve the SDK's client annotation before replacing the HTTP constructor.
+    types.HttpOptions()
 
     class OfflineClient(real_client):
         def __init__(self, **kwargs):
@@ -101,7 +104,54 @@ def test_http_hook_blocks_sixth_attempt_before_transmission(tmp_path, monkeypatc
             clients[0].get("https://offline.invalid/test")
         assert len(transmitted) == 5
     finally:
-        provider._client.close()
+        provider.close()
+    assert clients[0].is_closed
+
+
+def test_provider_explicitly_closes_its_custom_transport_without_network_calls():
+    provider = GeminiProvider(api_key="offline-test-key")
+    transport = provider._transport
+    try:
+        assert not transport.is_closed
+    finally:
+        provider.close()
+    assert transport.is_closed
+    provider.close()  # Cleanup is safe to repeat.
+
+
+def test_provider_does_not_close_an_injected_sdk_client():
+    closed = []
+    client = SimpleNamespace(close=lambda: closed.append(True))
+    GeminiProvider(client=client).close()
+    assert not closed
+
+
+def test_sdk_initialization_failure_closes_the_owned_transport(monkeypatch):
+    import httpx
+    from google import genai
+    from google.genai import types
+
+    real_client = httpx.Client
+    clients = []
+    initialization_attempts = []
+    types.HttpOptions()
+
+    def transport(**kwargs):
+        instance = real_client(**kwargs)
+        clients.append(instance)
+        return instance
+
+    def fail(**kwargs):
+        initialization_attempts.append(True)
+        raise RuntimeError("must not appear in the public error")
+
+    monkeypatch.setattr(httpx, "Client", transport)
+    monkeypatch.setattr(genai, "Client", fail)
+    with pytest.raises(GeminiConfigurationError, match="initialization failed"):
+        GeminiProvider(api_key="offline-test-key")
+    assert len(clients) == 1
+    assert clients[0].is_closed
+    assert initialization_attempts == [True]
 
 
 class StatusError(RuntimeError):
