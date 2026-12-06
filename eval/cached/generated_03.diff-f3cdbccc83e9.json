@@ -1,0 +1,23 @@
+{
+  "graph_sha256": "a2b0797e25c4a2be4ba9716b4afc89d5f38271c9f06377e6b3a446e9d9bdc08d",
+  "rendered_png_sha256": "e3825a947bb2e1df67d3637388789f4331726729b49d6d987c3c65682de3d0b1",
+  "renderer": "graphviz-v1",
+  "model": "minimaxai/minimax-m3.1-flash",
+  "provider": "nvidia",
+  "prompt_version": "visual-v1",
+  "report": {
+    "missed_nodes": [],
+    "extra_nodes": [],
+    "misread_arrows": [
+      "The original http-call arrow from Worker API 3 to Profile API 3 is missing in the rendering.",
+      "The original http-call arrow from Web API to Worker API 3 is rendered in the reverse direction, from Worker API 3 to Web API.",
+      "The original tcp-dep arrow from Profile API 3 to Session Cache is missing in the rendering.",
+      "The original db-connection arrow from Session Cache to Primary Store is missing in the rendering."
+    ],
+    "uncertain_observations": [
+      "The original sketch contains an unlabeled curved connection above Web API, Worker API 3, Profile API 3, and Session Cache, so its endpoints and edge type are not clear enough to compare reliably.",
+      "The original sketch's db-connection label near the top appears associated with the Profile API 3 to Session Cache connection, but the placement is ambiguous."
+    ],
+    "summary": "All five original nodes appear in the rendering with matching service kinds. The rendering preserves Web API to Worker API 3 as an http-call, but reverses its direction; preserves Worker API 3 to Profile API 3 as an http-call; and preserves Profile API 3 to Primary Store as a db-connection. The original Profile API 3 to Session Cache tcp-dep and Session Cache to Primary Store db-connection are missing from the rendering."
+  }
+}

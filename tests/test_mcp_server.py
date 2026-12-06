@@ -148,3 +148,65 @@ async def test_wiring_failure_report_emits_warning_without_container_logs(monkey
     assert messages[0].level == "warning"
     assert messages[0].data["status"] == "Compose wiring failed"
     assert "private logs" not in messages[0].model_dump_json()
+
+
+@pytest.mark.anyio
+async def test_mcp_diff_returns_versioned_claims_and_local_suppression_audit(monkeypatch):
+    import base64
+    import json
+    from io import BytesIO
+
+    from PIL import Image
+
+    from sketchscaffold.diff import get_round_trip_diff
+
+    class Provider:
+        async def generate_json(self, *args):
+            return json.dumps(
+                {
+                    "schema_version": "structured-v1",
+                    "missed_nodes": [],
+                    "extra_nodes": [],
+                    "misread_arrows": [
+                        {
+                            "source_id": "api",
+                            "target_id": "worker",
+                            "source_label": "API",
+                            "target_label": "Worker",
+                            "edge_type": "http-call",
+                            "issue": "missing",
+                            "observed_type": None,
+                            "evidence": "Model visual claim",
+                        }
+                    ],
+                    "uncertain_observations": [],
+                    "summary": "An arrow is missing",
+                }
+            )
+
+    async def compare(image, graph, mime):
+        return await get_round_trip_diff(image, graph, mime, Provider())
+
+    monkeypatch.setattr(server, "make_round_trip_diff", compare)
+    output = BytesIO()
+    Image.new("RGB", (20, 20), "white").save(output, format="PNG")
+    async with create_connected_server_and_client_session(server.mcp) as client:
+        result = await client.call_tool(
+            "get_round_trip_diff",
+            {
+                "original_image_base64": base64.b64encode(output.getvalue()).decode(),
+                "graph": {
+                    "nodes": [
+                        {"id": "api", "label": "API", "kind": "fastapi"},
+                        {"id": "worker", "label": "Worker", "kind": "fastapi"},
+                    ],
+                    "edges": [{"source": "api", "target": "worker", "type": "http-call"}],
+                },
+            },
+        )
+    assert not result.isError
+    report = result.structuredContent
+    assert report["schema_version"] == "structured-v1"
+    assert report["misread_arrows"] == []
+    assert report["discarded_claims"][0]["reason"] == "already_present"
+    assert report["model_summary"] == "An arrow is missing"

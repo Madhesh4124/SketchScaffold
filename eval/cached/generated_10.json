@@ -1,0 +1,120 @@
+{
+  "version": 1,
+  "sample_id": "generated_10",
+  "provenance": "live",
+  "evidence": "eval.collect",
+  "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+  "provider": "nvidia",
+  "captured_at": "2026-12-04T06:13:23.543591+00:00",
+  "image_sha256": "4e0c2cb50ac8c23f59522d78ad15b9b0951bb4efa3d5cdd74666b10a7c940f40",
+  "ground_truth_sha256": "6c57cb2fc7ba42fde63d2b21c078f8f98c40639453008d95c31457ef7a35e549",
+  "parsed_graph": {
+    "nodes": [
+      {
+        "id": "web_api_fastapi",
+        "label": "Web API fastapi",
+        "kind": "fastapi"
+      },
+      {
+        "id": "worker_api_10_fastapi",
+        "label": "Worker API 10 fastapi",
+        "kind": "fastapi"
+      },
+      {
+        "id": "session_cache_redis",
+        "label": "Session Cache redis",
+        "kind": "redis"
+      }
+    ],
+    "edges": [
+      {
+        "source": "web_api_fastapi",
+        "target": "session_cache_redis",
+        "type": "db-connection"
+      },
+      {
+        "source": "web_api_fastapi",
+        "target": "worker_api_10_fastapi",
+        "type": "http-call"
+      },
+      {
+        "source": "worker_api_10_fastapi",
+        "target": "session_cache_redis",
+        "type": "db-connection"
+      }
+    ]
+  },
+  "parse_error": null,
+  "diff": {
+    "graph_sha256": "b8b6f4f78bd062aea5585be63a5ab3b3370a11d5d736416b2f6b1f775e4a22c3",
+    "rendered_png_sha256": "589acaa22a5ad8a7377dd5b5b7532f726890db17aed9ee978a3f6b5c9d647d32",
+    "renderer": "graphviz-v1",
+    "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+    "provider": "nvidia",
+    "prompt_version": "visual-v2-graph-context",
+    "report": {
+      "missed_nodes": [],
+      "extra_nodes": [],
+      "misread_arrows": [],
+      "uncertain_observations": [
+        "The original sketch shows a curved arrow from the Web API to the Session Cache labeled \"db-connection\". The canonical graph shows a straight arrow from Web API to Session Cache with type \"db-connection\". The direction and type match, so this is not a misread arrow, but the curved vs. straight style is a visual difference not captured in the graph."
+      ],
+      "summary": "The original sketch and the canonical graph agree on all nodes and directed edges. The only difference is the visual style of the arrow from Web API to Session Cache (curved in the sketch vs. straight in the graph), which does not constitute a structural mismatch."
+    }
+  },
+  "wiring": {
+    "graph_sha256": "b8b6f4f78bd062aea5585be63a5ab3b3370a11d5d736416b2f6b1f775e4a22c3",
+    "compose_sha256": "dab61c6268196b1f6f0f942b567890ed5c69b1ecbe26176ca1d93b258bf822a7",
+    "report": {
+      "status": "Compose wiring validated",
+      "edges": [
+        {
+          "source": "web_api_fastapi",
+          "target": "session_cache_redis",
+          "type": "db-connection",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "source": "web_api_fastapi",
+          "target": "worker_api_10_fastapi",
+          "type": "http-call",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "source": "worker_api_10_fastapi",
+          "target": "session_cache_redis",
+          "type": "db-connection",
+          "ok": true,
+          "detail": ""
+        }
+      ],
+      "logs": "worker_api_10_fastapi-1  | 2026-12-04T06:13:49.669635799Z INFO:     Started server process [1]\nweb_api_fastapi-1        | 2026-12-04T06:13:49.941993480Z INFO:     Started server process [1]\nworker_api_10_fastapi-1  | 2026-12-04T06:13:49.669739469Z INFO:     Waiting for application startup.\nworker_api_10_fastapi-1  | 2026-12-04T06:13:49.727570404Z INFO:     Application startup complete.\nworker_api_10_fastapi-1  | 2026-12-04T06:13:49.727959229Z INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)\nweb_api_fastapi-1        | 2026-12-04T06:13:49.942057173Z INFO:     Waiting for application startup.\nweb_api_fastapi-1        | 2026-12-04T06:13:50.055745123Z INFO:     Application startup complete.\nweb_api_fastapi-1        | 2026-12-04T06:13:50.058249048Z INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)\nweb_api_fastapi-1        | 2026-12-04T06:13:50.111496689Z SKETCHSCAFFOLD_WIRE_RESULT {\"ok\": true, \"source\": \"web_api_fastapi\", \"target\": \"session_cache_redis\", \"type\": \"db-connection\"}\nweb_api_fastapi-1        | 2026-12-04T06:13:50.112406300Z HTTP Request: GET http://worker_api_10_fastapi:8000/health \"HTTP/1.1 200 OK\"\nweb_api_fastapi-1        | 2026-12-04T06:13:50.114405760Z SKETCHSCAFFOLD_WIRE_RESULT {\"ok\": true, \"source\": \"web_api_fastapi\", \"target\": \"worker_api_10_fastapi\", \"type\": \"http-call\"}\nweb_api_fastapi-1        | 2026-12-04T06:13:52.712809735Z INFO:     127.0.0.1:53600 - \"GET /health HTTP/1.1\" 200 OK\nworker_api_10_fastapi-1  | 2026-12-04T06:13:49.743004856Z SKETCHSCAFFOLD_WIRE_RESULT {\"ok\": true, \"source\": \"worker_api_10_fastapi\", \"target\": \"session_cache_redis\", \"type\": \"db-connection\"}\nworker_api_10_fastapi-1  | 2026-12-04T06:13:50.111459581Z INFO:     172.20.0.4:59812 - \"GET /health HTTP/1.1\" 200 OK\nworker_api_10_fastapi-1  | 2026-12-04T06:13:52.543538737Z INFO:     127.0.0.1:53584 - \"GET /health HTTP/1.1\" 200 OK\nsession_cache_redis-1    | 2026-12-04T06:13:46.987057955Z 1:C 04 Dec 2026 06:13:46.986 * oO0OoO0OoO0Oo Redis is starting oO0OoO0OoO0Oo\nsession_cache_redis-1    | 2026-12-04T06:13:46.987085186Z 1:C 04 Dec 2026 06:13:46.986 * Redis version=7.4.2, bits=64, commit=00000000, modified=0, pid=1, just started\nsession_cache_redis-1    | 2026-12-04T06:13:46.987087342Z 1:C 04 Dec 2026 06:13:46.986 * Configuration loaded\nsession_cache_redis-1    | 2026-12-04T06:13:46.987429181Z 1:M 04 Dec 2026 06:13:46.987 * monotonic clock: POSIX clock_gettime\nsession_cache_redis-1    | 2026-12-04T06:13:46.988948389Z 1:M 04 Dec 2026 06:13:46.988 * Running mode=standalone, port=6379.\nsession_cache_redis-1    | 2026-12-04T06:13:46.989173384Z 1:M 04 Dec 2026 06:13:46.989 * Server initialized\nsession_cache_redis-1    | 2026-12-04T06:13:46.989196752Z 1:M 04 Dec 2026 06:13:46.989 * Ready to accept connections tcp\n",
+      "duration_seconds": 7.953
+    }
+  },
+  "attempts": [
+    {
+      "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+      "provider": "nvidia",
+      "response": "{\n  \"nodes\": [\n    {\n      \"id\": \"web_api_fastapi\",\n      \"label\": \"Web API fastapi\",\n      \"kind\": \"fastapi\"\n    },\n    {\n      \"id\": \"worker_api_10_fastapi\",\n      \"label\": \"Worker API 10 fastapi\",\n      \"kind\": \"fastapi\"\n    },\n    {\n      \"id\": \"session_cache_redis\",\n      \"label\": \"Session Cache redis\",\n      \"kind\": \"redis\"\n    }\n  ],\n  \"edges\": [\n    {\n      \"source\": \"web_api_fastapi\",\n      \"target\": \"session_cache_redis\",\n      \"type\": \"db-connection\"\n    },\n    {\n      \"source\": \"web_api_fastapi\",\n      \"target\": \"worker_api_10_fastapi\",\n      \"type\": \"http-call\"\n    },\n    {\n      \"source\": \"worker_api_10_fastapi\",\n      \"target\": \"session_cache_redis\",\n      \"type\": \"db-connection\"\n    }\n  ]\n}",
+      "image_sha256": [
+        "4e0c2cb50ac8c23f59522d78ad15b9b0951bb4efa3d5cdd74666b10a7c940f40"
+      ],
+      "schema_sha256": "76367bc802549a0c3fa57a9fd0c307e45eff15230d44dac233dabcd3bc9c5695",
+      "prompt_sha256": "ec8a66ca0fe1536210f47311d2319afba2b1572dbe94a2fec6c2d81c51be2e92"
+    },
+    {
+      "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+      "provider": "nvidia",
+      "response": "{\n  \"missed_nodes\": [],\n  \"extra_nodes\": [],\n  \"misread_arrows\": [],\n  \"uncertain_observations\": [\n    \"The original sketch shows a curved arrow from the Web API to the Session Cache labeled \\\"db-connection\\\". The canonical graph shows a straight arrow from Web API to Session Cache with type \\\"db-connection\\\". The direction and type match, so this is not a misread arrow, but the curved vs. straight style is a visual difference not captured in the graph.\"\n  ],\n  \"summary\": \"The original sketch and the canonical graph agree on all nodes and directed edges. The only difference is the visual style of the arrow from Web API to Session Cache (curved in the sketch vs. straight in the graph), which does not constitute a structural mismatch.\"\n}",
+      "image_sha256": [
+        "4e0c2cb50ac8c23f59522d78ad15b9b0951bb4efa3d5cdd74666b10a7c940f40",
+        "589acaa22a5ad8a7377dd5b5b7532f726890db17aed9ee978a3f6b5c9d647d32"
+      ],
+      "schema_sha256": "b662650b878dd3738a62674f5022f70896d8cab6911c9ce2c505449c81535321",
+      "prompt_sha256": "12364ec9161b3b82386470ac6fc6ab24f8c7e9fc78c72cea1fe9730e6ddab063"
+    }
+  ]
+}

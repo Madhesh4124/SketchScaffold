@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "sample_id": "generated_07",
+  "provenance": "live",
+  "evidence": "eval.collect",
+  "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+  "provider": "nvidia",
+  "captured_at": "2026-12-04T06:13:01.900578+00:00",
+  "image_sha256": "b257dfe53f720d5c4835c6c1acf5019d4841c6840485333cf6f7287aafc233f2",
+  "ground_truth_sha256": "527cf797d1a23a98ec6621dd213541769de36da126eff34a4820555dd8a6f498",
+  "parsed_graph": null,
+  "parse_error": "GraphParseError",
+  "diff": null,
+  "wiring": null,
+  "attempts": [
+    {
+      "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+      "provider": "nvidia",
+      "response": "{\n  \"nodes\": [\n    {\n      \"id\": \"web_api_fastapi\",\n      \"label\": \"Web API fastapi\",\n      \"kind\": \"fastapi\"\n    },\n    {\n      \"id\": \"worker_api_fastapi\",\n      \"label\": \"Worker API 7 fastapi\",\n      \"kind\": \"fastapi\"\n    },\n    {\n      \"id\": \"profile_api_fastapi\",\n      \"label\": \"Profile API 7 fastapi\",\n      \"kind\": \"fastapi\"\n    },\n    {\n      \"id\": \"session_cache_redis\",\n      \"label\": \"Session Cache redis\",\n      \"kind\": \"redis\"\n    }\n  ],\n  \"edges\": [\n    {\n      \"source\": \"web_api_fastapi\",\n      \"target\": \"session_cache_redis\",\n      \"type\": \"db-connection\"\n    },\n    {\n      \"source\": \"worker_api_fastapi\",\n      \"target\": \"profile_api_fastapi\",\n      \"type\": \"http-call\"\n    },\n    {\n      \"source\": \"profile_api_fastapi\",\n      \"target\": \"session_cache_redis\",\n      \"type\": \"http-call\"\n    }\n  ]\n}",
+      "image_sha256": [
+        "b257dfe53f720d5c4835c6c1acf5019d4841c6840485333cf6f7287aafc233f2"
+      ],
+      "schema_sha256": "76367bc802549a0c3fa57a9fd0c307e45eff15230d44dac233dabcd3bc9c5695",
+      "prompt_sha256": "ec8a66ca0fe1536210f47311d2319afba2b1572dbe94a2fec6c2d81c51be2e92"
+    },
+    {
+      "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+      "provider": "nvidia",
+      "response": "{\n  \"nodes\": [\n    {\n      \"id\": \"web_api\",\n      \"label\": \"Web API fastapi\",\n      \"kind\": \"fastapi\"\n    },\n    {\n      \"id\": \"worker_api\",\n      \"label\": \"Worker API 7 fastapi\",\n      \"kind\": \"fastapi\"\n    },\n    {\n      \"id\": \"profile_api\",\n      \"label\": \"Profile API 7 fastapi\",\n      \"kind\": \"fastapi\"\n    },\n    {\n      \"id\": \"session_cache\",\n      \"label\": \"Session Cache redis\",\n      \"kind\": \"redis\"\n    }\n  ],\n  \"edges\": [\n    {\n      \"source\": \"web_api\",\n      \"target\": \"session_cache\",\n      \"type\": \"db-connection\"\n    },\n    {\n      \"source\": \"worker_api\",\n      \"target\": \"profile_api\",\n      \"type\": \"http-call\"\n    },\n    {\n      \"source\": \"profile_api\",\n      \"target\": \"session_cache\",\n      \"type\": \"http-call\"\n    }\n  ]\n}",
+      "image_sha256": [
+        "b257dfe53f720d5c4835c6c1acf5019d4841c6840485333cf6f7287aafc233f2"
+      ],
+      "schema_sha256": "76367bc802549a0c3fa57a9fd0c307e45eff15230d44dac233dabcd3bc9c5695",
+      "prompt_sha256": "e7372ec06493b19d1942d0e17d3d87fd58f5e0e514ef41a5fadad1e484c0b945"
+    }
+  ]
+}

@@ -7,6 +7,7 @@ import base64
 import logging
 import os
 from collections.abc import Sequence
+from typing import Protocol
 
 from sketchscaffold.quota import GeminiQuota, GeminiRateLimitError
 
@@ -21,6 +22,21 @@ class GeminiConfigurationError(RuntimeError):
 
 class GeminiRequestError(RuntimeError):
     """A sanitized provider error that does not expose credentials or payloads."""
+
+    def __init__(self, message: str, status_code: int | None = None) -> None:
+        super().__init__(message)
+        self.status_code = status_code
+
+
+class JsonProvider(Protocol):
+    """The same structured-output contract for live and offline providers."""
+
+    last_model: str
+    last_provider: str
+
+    async def generate_json(
+        self, prompt: str, images: Sequence[tuple[bytes, str]], response_schema: dict
+    ) -> str: ...
 
 
 class GeminiProvider:
@@ -66,6 +82,8 @@ class GeminiProvider:
             except Exception:
                 raise GeminiConfigurationError("Gemini client initialization failed") from None
         self._client = client
+        self.last_model = self.model
+        self.last_provider = "gemini"
 
     async def generate_json(
         self,
@@ -107,6 +125,7 @@ class GeminiProvider:
                     generation_config={"max_output_tokens": 4096},
                     store=False,
                 )
+                self.last_model = model
                 break
             except GeminiRateLimitError:
                 raise
@@ -123,10 +142,93 @@ class GeminiProvider:
                 raise GeminiRequestError(
                     "Gemini request failed"
                     + suffix
-                    + "; check model access and server configuration"
+                    + "; check model access and server configuration",
+                    status_code=status if isinstance(status, int) else None,
                 ) from None
 
         output = getattr(interaction, "output_text", None)
         if not isinstance(output, str) or not output.strip() or len(output) > 64_000:
             raise GeminiRequestError("Gemini returned an empty or oversized structured response")
+        return output
+
+
+def create_provider(
+    provider: str | None = None,
+    model: str | None = None,
+    *,
+    task: str = "parse",
+    allow_fallback: bool = True,
+) -> JsonProvider:
+    """Choose explicitly, or lazily route Gemini availability failures to NVIDIA."""
+    if task not in {"parse", "diff"}:
+        raise ValueError("Provider task must be parse or diff")
+    selected = (
+        provider
+        or os.environ.get(f"VLM_{task.upper()}_PROVIDER")
+        or os.environ.get("VLM_PROVIDER", "auto")
+    )
+    model = model or os.environ.get(f"VLM_{task.upper()}_MODEL")
+    options = {} if allow_fallback else {"fallback_model": ""}
+    if selected == "gemini":
+        return GeminiProvider(model=model, **options)
+    if selected == "nvidia":
+        from sketchscaffold.nvidia import NvidiaProvider
+
+        if model is None and task == "diff":
+            from sketchscaffold.nvidia import MINIMAX_MODEL
+
+            model = os.environ.get("NVIDIA_DIFF_MODEL") or os.environ.get(
+                "NVIDIA_MODEL", MINIMAX_MODEL
+            )
+        return NvidiaProvider(model=model, **options)
+    if selected == "auto":
+        return FallbackProvider(model=model, task=task, allow_fallback=allow_fallback)
+    raise ValueError("VLM_PROVIDER must be auto, gemini or nvidia")
+
+
+class FallbackProvider:
+    """Fallback across independently budgeted providers, without a correction loop."""
+
+    def __init__(self, model: str | None = None, task="parse", allow_fallback=True) -> None:
+        self.model = model
+        self.last_model = model or DEFAULT_GEMINI_MODEL
+        self.last_provider = "gemini"
+        self.task = task
+        self.allow_fallback = allow_fallback
+
+    async def generate_json(self, prompt, images, response_schema) -> str:
+        try:
+            options = {} if self.allow_fallback else {"fallback_model": ""}
+            provider = GeminiProvider(model=self.model, **options)
+            output = await provider.generate_json(prompt, images, response_schema)
+        except (GeminiConfigurationError, GeminiRateLimitError):
+            if not self.allow_fallback or not os.environ.get("NVIDIA_API_KEY"):
+                raise
+            return await self._nvidia(prompt, images, response_schema)
+        except GeminiRequestError as exc:
+            if (
+                not self.allow_fallback
+                or exc.status_code not in {500, 502, 503, 504}
+                or not os.environ.get("NVIDIA_API_KEY")
+            ):
+                raise
+            return await self._nvidia(prompt, images, response_schema)
+        self.last_model = provider.last_model
+        self.last_provider = "gemini"
+        return output
+
+    async def _nvidia(self, prompt, images, response_schema) -> str:
+        from sketchscaffold.nvidia import MINIMAX_MODEL, NvidiaProvider
+
+        provider = (
+            NvidiaProvider(
+                model=os.environ.get("NVIDIA_DIFF_MODEL")
+                or os.environ.get("NVIDIA_MODEL", MINIMAX_MODEL)
+            )
+            if self.task == "diff"
+            else NvidiaProvider()
+        )
+        output = await provider.generate_json(prompt, images, response_schema)
+        self.last_model = provider.last_model
+        self.last_provider = "nvidia"
         return output

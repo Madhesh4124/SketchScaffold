@@ -1,0 +1,90 @@
+{
+  "version": 1,
+  "sample_id": "generated_01",
+  "provenance": "imported-live",
+  "evidence": "docs/phase4-status.md; docs/phase4-parsed.json; docs/phase4-live-wiring.json",
+  "model": "gemini-3.5-flash-lite",
+  "provider": "gemini",
+  "captured_at": "2026-12-03T14:19:45+00:00",
+  "image_sha256": "c7b75a573b1271f269818d1921051d5aa9d430ec266fe13c07cd0bdcd8517230",
+  "ground_truth_sha256": "246790a8621ba6215bc732ce21da869954a3e111d7f4459d04599128a1bfe0e4",
+  "parsed_graph": {
+    "nodes": [
+      {
+        "id": "web-api",
+        "label": "Web API fastapi",
+        "kind": "fastapi"
+      },
+      {
+        "id": "session-cache",
+        "label": "Session Cache redis",
+        "kind": "redis"
+      }
+    ],
+    "edges": [
+      {
+        "source": "web-api",
+        "target": "session-cache",
+        "type": "db-connection"
+      }
+    ]
+  },
+  "parse_error": null,
+  "diff": {
+    "graph_sha256": "084405dda980d8fabd3a0ebcae5053a8fbc77006b94b900c9037b4015c75f8f1",
+    "rendered_png_sha256": "b654329b477e84b01ff59bdee1411fcd6014f54d412acc74ee4abc8a7e2c6331",
+    "renderer": "graphviz-v1",
+    "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+    "provider": "nvidia",
+    "prompt_version": "visual-v2-graph-context",
+    "report": {
+      "missed_nodes": [],
+      "extra_nodes": [],
+      "misread_arrows": [],
+      "uncertain_observations": [
+        "The original sketch shows a 'db-connection' label with an arrow pointing from Web API fastapi to Session Cache redis. The canonical graph confirms this edge exists with type 'db-connection' from 'web-api' to 'session-cache', so no arrow is missing or misread."
+      ],
+      "summary": "The original sketch and canonical graph are fully consistent: the 'Web API fastapi' node connects to 'Session Cache redis' via a 'db-connection' edge, with no missed nodes, extra nodes, misread arrows, or uncertain observations."
+    }
+  },
+  "wiring": {
+    "graph_sha256": "084405dda980d8fabd3a0ebcae5053a8fbc77006b94b900c9037b4015c75f8f1",
+    "compose_sha256": "667b5f999c861da6a7b6f1081e501300508abfff0cb49f6471700420ac3dddc2",
+    "report": {
+      "status": "Compose wiring validated",
+      "edges": [
+        {
+          "source": "web-api",
+          "target": "session-cache",
+          "type": "db-connection",
+          "ok": true,
+          "detail": ""
+        }
+      ],
+      "logs": "session-cache-1  | 2026-12-03T14:19:39.653136218Z 1:C 03 Dec 2026 14:19:39.652 * oO0OoO0OoO0Oo Redis is starting oO0OoO0OoO0Oo\nweb-api-1        | 2026-12-03T14:19:41.332701023Z INFO:     Started server process [1]\nweb-api-1        | 2026-12-03T14:19:41.332751313Z INFO:     Waiting for application startup.\nweb-api-1        | 2026-12-03T14:19:41.335208992Z INFO:     Application startup complete.\nsession-cache-1  | 2026-12-03T14:19:39.653185912Z 1:C 03 Dec 2026 14:19:39.653 * Redis version=7.4.2, bits=64, commit=00000000, modified=0, pid=1, just started\nweb-api-1        | 2026-12-03T14:19:41.335690417Z INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)\nsession-cache-1  | 2026-12-03T14:19:39.653187745Z 1:C 03 Dec 2026 14:19:39.653 * Configuration loaded\nsession-cache-1  | 2026-12-03T14:19:39.653540261Z 1:M 03 Dec 2026 14:19:39.653 * monotonic clock: POSIX clock_gettime\nweb-api-1        | 2026-12-03T14:19:41.345345666Z SKETCHSCAFFOLD_WIRE_RESULT {\"ok\": true, \"source\": \"web-api\", \"target\": \"session-cache\", \"type\": \"db-connection\"}\nsession-cache-1  | 2026-12-03T14:19:39.654345813Z 1:M 03 Dec 2026 14:19:39.654 * Running mode=standalone, port=6379.\nsession-cache-1  | 2026-12-03T14:19:39.654601101Z 1:M 03 Dec 2026 14:19:39.654 * Server initialized\nsession-cache-1  | 2026-12-03T14:19:39.654607506Z 1:M 03 Dec 2026 14:19:39.654 * Ready to accept connections tcp\nweb-api-1        | 2026-12-03T14:19:45.030356503Z INFO:     127.0.0.1:43884 - \"GET /health HTTP/1.1\" 200 OK\n",
+      "duration_seconds": 7.437
+    }
+  },
+  "attempts": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "response": "{\n  \"missed_nodes\": [],\n  \"extra_nodes\": [],\n  \"misread_arrows\": [],\n  \"uncertain_observations\": [],\n  \"summary\": \"The architecture diagram sketch and its rendered version match correctly in terms of nodes, labels, connection endpoints, arrow direction, and edge type.\"\n}",
+      "image_sha256": [
+        "c7b75a573b1271f269818d1921051d5aa9d430ec266fe13c07cd0bdcd8517230",
+        "b654329b477e84b01ff59bdee1411fcd6014f54d412acc74ee4abc8a7e2c6331"
+      ],
+      "schema_sha256": "b662650b878dd3738a62674f5022f70896d8cab6911c9ce2c505449c81535321"
+    },
+    {
+      "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+      "provider": "nvidia",
+      "response": "{\n  \"missed_nodes\": [],\n  \"extra_nodes\": [],\n  \"misread_arrows\": [],\n  \"uncertain_observations\": [\n    \"The original sketch shows a 'db-connection' label with an arrow pointing from Web API fastapi to Session Cache redis. The canonical graph confirms this edge exists with type 'db-connection' from 'web-api' to 'session-cache', so no arrow is missing or misread.\"\n  ],\n  \"summary\": \"The original sketch and canonical graph are fully consistent: the 'Web API fastapi' node connects to 'Session Cache redis' via a 'db-connection' edge, with no missed nodes, extra nodes, misread arrows, or uncertain observations.\"\n}",
+      "image_sha256": [
+        "c7b75a573b1271f269818d1921051d5aa9d430ec266fe13c07cd0bdcd8517230",
+        "b654329b477e84b01ff59bdee1411fcd6014f54d412acc74ee4abc8a7e2c6331"
+      ],
+      "schema_sha256": "b662650b878dd3738a62674f5022f70896d8cab6911c9ce2c505449c81535321",
+      "prompt_sha256": "f2d5c17aa1bb8ec89ec49637a1e1ce4a1e746ae1689521b4db9d0f219492b434"
+    }
+  ]
+}

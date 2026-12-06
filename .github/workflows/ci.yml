@@ -18,9 +18,21 @@ jobs:
           cache: pip
       - name: Install project and development tools
         run: python -m pip install -e ".[dev]"
+      - name: Install Graphviz
+        run: sudo apt-get update && sudo apt-get install -y graphviz
       - name: Lint
         run: ruff check .
       - name: Test
         run: pytest
+      - name: Evaluate cached VLM evidence (no credentials or Docker)
+        run: |
+          python -m eval.run --require-complete --require-diff-version visual-v2-graph-context --require-wiring-pass --output "${{ runner.temp }}/cached.json" --check-report eval/results/cached.json
+          python -m eval.run --cache-dir eval/cached/nvidia-omni --output "${{ runner.temp }}/omni.json" --check-report eval/results/nvidia-omni.json
+          python -m eval.fault_injection
+          python -m eval.fault_injection --directory docs/evidence/phase5/graph-context-glm
+      - name: Replay frozen accuracy diagnostic (cached only)
+        run: python -m eval.compare_accuracy
+      - name: Replay matched Gemini and MiniMax diagnostic (cached only)
+        run: python -m eval.compare_providers
       - name: Compile package
         run: python -m compileall -q src

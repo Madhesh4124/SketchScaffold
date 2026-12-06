@@ -1,0 +1,10 @@
+{
+  "recorded_at": "2026-12-04T06:25:13.432796+00:00",
+  "source": "generated_03",
+  "model": "z-ai/glm-5.3-flash",
+  "provider": "nvidia",
+  "prompt_version": "visual-v2-graph-context",
+  "status": "transport/timeout before a model response",
+  "evidence": "The explicit eval.fault_injection live command exited with NvidiaRequestError (transport/timeout). No response was returned and no diff quality score is assigned.",
+  "improvement_claimed": false
+}

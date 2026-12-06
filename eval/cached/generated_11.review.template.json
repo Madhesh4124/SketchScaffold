@@ -1,0 +1,20 @@
+{
+  "diff_sha256": "0c43e3150cba655a70544e4b865b2b9accd63c55ae038a7e25360025b0826df0",
+  "reviewer": "",
+  "verdicts": [
+    {
+      "category": "misread_arrows",
+      "index": 0,
+      "text": "Profile API 11 \u2192 Session Cache (db-connection) should be Session Cache \u2192 Profile API 11 (db-connection)",
+      "real_error": null,
+      "note": ""
+    },
+    {
+      "category": "misread_arrows",
+      "index": 1,
+      "text": "Web API \u2192 Session Cache (db-connection) should be Session Cache \u2192 Web API (db-connection)",
+      "real_error": null,
+      "note": ""
+    }
+  ]
+}

@@ -1,0 +1,97 @@
+{
+  "version": 1,
+  "sample_id": "generated_15",
+  "provenance": "live",
+  "evidence": "eval.collect",
+  "model": "gemini-3.5-flash-lite",
+  "provider": "gemini",
+  "captured_at": "2026-12-06T04:08:40.944550+00:00",
+  "image_sha256": "41bacdd46d6afed1fa8fe237b61fe353496ae86b12c3d110b1d42c53affab87f",
+  "ground_truth_sha256": "f6bf25d9292d41cffd803b88f2be0737ab9634f1a047aecb17e049f6e48c52df",
+  "parsed_graph": {
+    "nodes": [
+      {
+        "id": "web_api",
+        "label": "Web API",
+        "kind": "fastapi"
+      },
+      {
+        "id": "worker_api_15",
+        "label": "Worker API 15",
+        "kind": "fastapi"
+      },
+      {
+        "id": "profile_api_15",
+        "label": "Profile API 15",
+        "kind": "fastapi"
+      },
+      {
+        "id": "session_cache",
+        "label": "Session Cache",
+        "kind": "redis"
+      },
+      {
+        "id": "primary_store",
+        "label": "Primary Store",
+        "kind": "postgres"
+      }
+    ],
+    "edges": [
+      {
+        "source": "web_api",
+        "target": "session_cache",
+        "type": "db-connection"
+      },
+      {
+        "source": "worker_api_15",
+        "target": "session_cache",
+        "type": "tcp-dep"
+      },
+      {
+        "source": "profile_api_15",
+        "target": "session_cache",
+        "type": "tcp-dep"
+      },
+      {
+        "source": "web_api",
+        "target": "worker_api_15",
+        "type": "http-call"
+      },
+      {
+        "source": "worker_api_15",
+        "target": "profile_api_15",
+        "type": "http-call"
+      },
+      {
+        "source": "profile_api_15",
+        "target": "primary_store",
+        "type": "db-connection"
+      }
+    ]
+  },
+  "parse_error": null,
+  "diff": null,
+  "wiring": null,
+  "attempts": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "provider": "gemini",
+      "response": "{\n  \"nodes\": [\n    {\n      \"id\": \"web_api\",\n      \"label\": \"Web API\",\n      \"kind\": \"fastapi\"\n    },\n    {\n      \"id\": \"worker_api_15\",\n      \"label\": \"Worker API 15\",\n      \"kind\": \"fastapi\"\n    },\n    {\n      \"id\": \"profile_api_15\",\n      \"label\": \"Profile API 15\",\n      \"kind\": \"fastapi\"\n    },\n    {\n      \"id\": \"session_cache\",\n      \"label\": \"Session Cache\",\n      \"kind\": \"redis\"\n    },\n    {\n      \"id\": \"primary_store\",\n      \"label\": \"Primary Store\",\n      \"kind\": \"postgres\"\n    }\n  ],\n  \"edges\": [\n    {\n      \"source\": \"web_api\",\n      \"target\": \"worker_api_15\",\n      \"type\": \"http-call\"\n    },\n    {\n      \"source\": \"worker_api_15\",\n      \"target\": \"profile_api_15\",\n      \"type\": \"http-call\"\n    },\n    {\n      \"source\": \"profile_api_15\",\n      \"target\": \"primary_store\",\n      \"type\": \"db-connection\"\n    },\n    {\n      \"source\": \"profile_api_15\",\n      \"target\": \"session_cache\",\n      \"type\": \"db-connection\"\n    },\n    {\n      \"source\": \"session_cache\",\n      \"target\": \"web_api\",\n      \"type\": \"db-connection\"\n    },\n    {\n      \"source\": \"session_cache\",\n      \"target\": \"worker_api_15\",\n      \"type\": \"tcp-dep\"\n    }\n  ]\n}",
+      "image_sha256": [
+        "41bacdd46d6afed1fa8fe237b61fe353496ae86b12c3d110b1d42c53affab87f"
+      ],
+      "schema_sha256": "76367bc802549a0c3fa57a9fd0c307e45eff15230d44dac233dabcd3bc9c5695",
+      "prompt_sha256": "6df73e51e4d152b070d6048abcf1bd2eb0487fbecde653a482249196e7998b5c"
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "provider": "gemini",
+      "response": "{\"nodes\": [{\"id\": \"web_api\", \"label\": \"Web API\", \"kind\": \"fastapi\"}, {\"id\": \"worker_api_15\", \"label\": \"Worker API 15\", \"kind\": \"fastapi\"}, {\"id\": \"profile_api_15\", \"label\": \"Profile API 15\", \"kind\": \"fastapi\"}, {\"id\": \"session_cache\", \"label\": \"Session Cache\", \"kind\": \"redis\"}, {\"id\": \"primary_store\", \"label\": \"Primary Store\", \"kind\": \"postgres\"}], \"edges\": [{\"source\": \"web_api\", \"target\": \"session_cache\", \"type\": \"db-connection\"}, {\"source\": \"worker_api_15\", \"target\": \"session_cache\", \"type\": \"tcp-dep\"}, {\"source\": \"profile_api_15\", \"target\": \"session_cache\", \"type\": \"tcp-dep\"}, {\"source\": \"web_api\", \"target\": \"worker_api_15\", \"type\": \"http-call\"}, {\"source\": \"worker_api_15\", \"target\": \"profile_api_15\", \"type\": \"http-call\"}, {\"source\": \"profile_api_15\", \"target\": \"primary_store\", \"type\": \"db-connection\"}]}",
+      "image_sha256": [
+        "41bacdd46d6afed1fa8fe237b61fe353496ae86b12c3d110b1d42c53affab87f"
+      ],
+      "schema_sha256": "76367bc802549a0c3fa57a9fd0c307e45eff15230d44dac233dabcd3bc9c5695",
+      "prompt_sha256": "fec56bd9a9557c7cf98430dafefde595d87c47e084ce944d167e340f6bd37ad8"
+    }
+  ]
+}

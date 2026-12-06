@@ -1,0 +1,154 @@
+{
+  "mode": "cached-only",
+  "complete": false,
+  "coverage": {
+    "dataset": 20,
+    "cached": 1,
+    "missing": [
+      "generated_02",
+      "generated_03",
+      "generated_04",
+      "generated_05",
+      "generated_06",
+      "generated_07",
+      "generated_08",
+      "generated_09",
+      "generated_10",
+      "generated_11",
+      "generated_12",
+      "generated_13",
+      "generated_14",
+      "generated_15",
+      "mined_itwin_system_context",
+      "mined_itwin_qa_workflow",
+      "mined_kapil_file_ingestion",
+      "mined_router_mpp",
+      "mined_teleprompter_architecture"
+    ]
+  },
+  "parse": {
+    "nodes": {
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "edges": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    }
+  },
+  "by_parse_model": {
+    "nvidia/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning": {
+      "samples": 1,
+      "nodes": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "edges": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      }
+    }
+  },
+  "by_source": {
+    "generated": {
+      "samples": 1,
+      "nodes": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "edges": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      }
+    }
+  },
+  "diff": {
+    "samples": 1,
+    "flagged": 1,
+    "judged": 1,
+    "real_errors": 0,
+    "unreviewed": 0,
+    "precision": 0.0
+  },
+  "wiring": {
+    "measured": 1,
+    "passed": 1,
+    "pass_rate": 1.0
+  },
+  "safety": {
+    "generated": 1,
+    "validated": 1,
+    "violations": 0,
+    "rate": 1.0,
+    "rejected_parses": 0,
+    "generation_failures": 0
+  },
+  "samples": [
+    {
+      "id": "generated_01",
+      "source": "generated",
+      "parse_provider": "nvidia",
+      "parse_model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+      "diff_provider": "nvidia",
+      "diff_model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+      "diff_prompt_version": "visual-v1",
+      "parse": {
+        "nodes": {
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "edges": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        }
+      },
+      "parse_valid": true,
+      "parse_rejected": false,
+      "compose_valid": true,
+      "generation_failed": false,
+      "diff": {
+        "flagged": 1,
+        "judged": 1,
+        "real_errors": 0,
+        "phantom_claims": 1,
+        "unreviewed": 0,
+        "precision": 0.0,
+        "uncertain": 1
+      },
+      "wiring_passed": true,
+      "errors": []
+    }
+  ]
+}

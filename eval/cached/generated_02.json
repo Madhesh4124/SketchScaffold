@@ -1,0 +1,117 @@
+{
+  "version": 1,
+  "sample_id": "generated_02",
+  "provenance": "live",
+  "evidence": "eval.collect",
+  "model": "minimaxai/minimax-m3.1-flash",
+  "provider": "nvidia",
+  "captured_at": "2026-12-04T05:58:43.998187+00:00",
+  "image_sha256": "230722df0a5e76499ff9c5d75588998bf5c47a0d15084a42793e604ebd311d4b",
+  "ground_truth_sha256": "bb6b5a6ccc821cf5d160e30af824c5ec4f11ae1d8f9c35d4e25538bb9d17760f",
+  "parsed_graph": {
+    "nodes": [
+      {
+        "id": "web-api",
+        "label": "Web API",
+        "kind": "fastapi"
+      },
+      {
+        "id": "worker-api-2",
+        "label": "Worker API 2",
+        "kind": "fastapi"
+      },
+      {
+        "id": "primary-store",
+        "label": "Primary Store",
+        "kind": "postgres"
+      }
+    ],
+    "edges": [
+      {
+        "source": "web-api",
+        "target": "worker-api-2",
+        "type": "http-call"
+      },
+      {
+        "source": "worker-api-2",
+        "target": "primary-store",
+        "type": "db-connection"
+      }
+    ]
+  },
+  "parse_error": null,
+  "diff": {
+    "graph_sha256": "1d4a2eb3aeb022bf5017f884c16e7c96765d84d89786e416d9f5d877ad709399",
+    "rendered_png_sha256": "da37c9dc776fdac666c71c1be0477e95566974615b917e775fd6ff9658a58628",
+    "renderer": "graphviz-v1",
+    "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+    "provider": "nvidia",
+    "prompt_version": "visual-v2-graph-context",
+    "report": {
+      "missed_nodes": [],
+      "extra_nodes": [],
+      "misread_arrows": [],
+      "uncertain_observations": [],
+      "summary": "The original architecture sketch and the canonical parsed graph are identical in terms of nodes and directed edges. All services and connections are correctly represented with no missed nodes, extra nodes, misread arrows, or uncertain observations."
+    }
+  },
+  "wiring": {
+    "graph_sha256": "1d4a2eb3aeb022bf5017f884c16e7c96765d84d89786e416d9f5d877ad709399",
+    "compose_sha256": "5b597e51c5274e989ce52d4da77df76488357b9c166dcc09c1e37bffda62509e",
+    "report": {
+      "status": "Compose wiring validated",
+      "edges": [
+        {
+          "source": "web-api",
+          "target": "worker-api-2",
+          "type": "http-call",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "source": "worker-api-2",
+          "target": "primary-store",
+          "type": "db-connection",
+          "ok": true,
+          "detail": ""
+        }
+      ],
+      "logs": "primary-store-1  | 2026-12-04T06:01:14.544358828Z chmod: changing permissions of '/var/run/postgresql': Operation not permitted\nprimary-store-1  | 2026-12-04T06:01:14.627162858Z The files belonging to this database system will be owned by user \"postgres\".\nprimary-store-1  | 2026-12-04T06:01:14.627190240Z This user must also own the server process.\nprimary-store-1  | 2026-12-04T06:01:14.627193706Z \nprimary-store-1  | 2026-12-04T06:01:14.629460194Z The database cluster will be initialized with locale \"en_US.utf8\".\nprimary-store-1  | 2026-12-04T06:01:14.629475852Z The default database encoding has accordingly been set to \"UTF8\".\nprimary-store-1  | 2026-12-04T06:01:14.629477504Z The default text search configuration will be set to \"english\".\nprimary-store-1  | 2026-12-04T06:01:14.629479394Z \nprimary-store-1  | 2026-12-04T06:01:14.629480288Z Data page checksums are disabled.\nprimary-store-1  | 2026-12-04T06:01:14.629534635Z \nprimary-store-1  | 2026-12-04T06:01:14.629541502Z fixing permissions on existing directory /data ... ok\nprimary-store-1  | 2026-12-04T06:01:14.629716871Z creating subdirectories ... ok\nprimary-store-1  | 2026-12-04T06:01:14.629745809Z selecting dynamic shared memory implementation ... posix\nprimary-store-1  | 2026-12-04T06:01:14.649277594Z selecting default \"max_connections\" ... 100\nprimary-store-1  | 2026-12-04T06:01:14.708587417Z selecting default \"shared_buffers\" ... 128MB\nprimary-store-1  | 2026-12-04T06:01:14.722538366Z selecting default time zone ... Etc/UTC\nprimary-store-1  | 2026-12-04T06:01:14.727472874Z creating configuration files ... ok\nprimary-store-1  | 2026-12-04T06:01:15.016018579Z running bootstrap script ... ok\nprimary-store-1  | 2026-12-04T06:01:15.814967202Z performing post-bootstrap initialization ... ok\nprimary-store-1  | 2026-12-04T06:01:15.817689625Z initdb: warning: enabling \"trust\" authentication for local connections\nprimary-store-1  | 2026-12-04T06:01:15.817712481Z initdb: hint: You can change this by editing pg_hba.conf or using the option -A, or --auth-local and --auth-host, the next time you run initdb.\nprimary-store-1  | 2026-12-04T06:01:15.817701314Z syncing data to disk ... ok\nprimary-store-1  | 2026-12-04T06:01:15.817718199Z \nprimary-store-1  | 2026-12-04T06:01:15.817719068Z \nprimary-store-1  | 2026-12-04T06:01:15.817719695Z Success. You can now start the database server using:\nprimary-store-1  | 2026-12-04T06:01:15.817720585Z \nprimary-store-1  | 2026-12-04T06:01:15.817721187Z     pg_ctl -D /data -l logfile start\nprimary-store-1  | 2026-12-04T06:01:15.817722205Z \nprimary-store-1  | 2026-12-04T06:01:15.919339198Z waiting for server to start....2026-12-04 06:01:15.918 UTC [35] LOG:  starting PostgreSQL 17.2 (Debian 17.2-1.pgdg120+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 12.2.0-14) 12.2.0, 64-bit\nprimary-store-1  | 2026-12-04T06:01:15.919375656Z 2026-12-04 06:01:15.919 UTC [35] LOG:  listening on Unix socket \"/var/run/postgresql/.s.PGSQL.5432\"\nprimary-store-1  | 2026-12-04T06:01:15.922309680Z 2026-12-04 06:01:15.921 UTC [38] LOG:  database system was shut down at 2026-12-04 06:01:15 UTC\nprimary-store-1  | 2026-12-04T06:01:15.926945500Z 2026-12-04 06:01:15.926 UTC [35] LOG:  database system is ready to accept connections\nprimary-store-1  | 2026-12-04T06:01:15.994891037Z  done\nprimary-store-1  | 2026-12-04T06:01:15.994907977Z server started\nprimary-store-1  | 2026-12-04T06:01:16.189074901Z CREATE DATABASE\nprimary-store-1  | 2026-12-04T06:01:16.189528191Z \nprimary-store-1  | 2026-12-04T06:01:16.189613067Z \nprimary-store-1  | 2026-12-04T06:01:16.189617367Z /usr/local/bin/docker-entrypoint.sh: ignoring /docker-entrypoint-initdb.d/*\nprimary-store-1  | 2026-12-04T06:01:16.189618916Z \nprimary-store-1  | 2026-12-04T06:01:16.190571357Z waiting for server to shut down....2026-12-04 06:01:16.190 UTC [35] LOG:  received fast shutdown request\nprimary-store-1  | 2026-12-04T06:01:16.190590230Z 2026-12-04 06:01:16.190 UTC [35] LOG:  aborting any active transactions\nprimary-store-1  | 2026-12-04T06:01:16.191760727Z 2026-12-04 06:01:16.191 UTC [35] LOG:  background worker \"logical replication launcher\" (PID 41) exited with exit code 1\nprimary-store-1  | 2026-12-04T06:01:16.192898685Z 2026-12-04 06:01:16.192 UTC [36] LOG:  shutting down\nprimary-store-1  | 2026-12-04T06:01:16.192911246Z 2026-12-04 06:01:16.192 UTC [36] LOG:  checkpoint starting: shutdown immediate\nprimary-store-1  | 2026-12-04T06:01:16.196712444Z 2026-12-04 06:01:16.196 UTC [36] LOG:  checkpoint complete: wrote 921 buffers (5.6%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.004 s, sync=0.001 s, total=0.004 s; sync files=301, longest=0.001 s, average=0.000 s; distance=4238 kB, estimate=4238 kB; lsn=0/1908980, redo lsn=0/1908980\nprimary-store-1  | 2026-12-04T06:01:16.199521501Z 2026-12-04 06:01:16.199 UTC [35] LOG:  database system is shut down\nprimary-store-1  | 2026-12-04T06:01:16.290715738Z  done\nprimary-store-1  | 2026-12-04T06:01:16.290731174Z server stopped\nprimary-store-1  | 2026-12-04T06:01:16.292079733Z \nprimary-store-1  | 2026-12-04T06:01:16.292087976Z PostgreSQL init process complete; ready for start up.\nprimary-store-1  | 2026-12-04T06:01:16.292089297Z \nprimary-store-1  | 2026-12-04T06:01:16.306688680Z 2026-12-04 06:01:16.306 UTC [1] LOG:  starting PostgreSQL 17.2 (Debian 17.2-1.pgdg120+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 12.2.0-14) 12.2.0, 64-bit\nprimary-store-1  | 2026-12-04T06:01:16.307197061Z 2026-12-04 06:01:16.307 UTC [1] LOG:  listening on IPv4 address \"0.0.0.0\", port 5432\nprimary-store-1  | 2026-12-04T06:01:16.307214073Z 2026-12-04 06:01:16.307 UTC [1] LOG:  listening on IPv6 address \"::\", port 5432\nprimary-store-1  | 2026-12-04T06:01:16.307215446Z 2026-12-04 06:01:16.307 UTC [1] LOG:  listening on Unix socket \"/var/run/postgresql/.s.PGSQL.5432\"\nprimary-store-1  | 2026-12-04T06:01:16.309340061Z 2026-12-04 06:01:16.309 UTC [51] LOG:  database system was shut down at 2026-12-04 06:01:16 UTC\nprimary-store-1  | 2026-12-04T06:01:16.312591295Z 2026-12-04 06:01:16.312 UTC [1] LOG:  database system is ready to accept connections\nweb-api-1        | 2026-12-04T06:01:16.266841195Z INFO:     Started server process [1]\nweb-api-1        | 2026-12-04T06:01:16.266883231Z INFO:     Waiting for application startup.\nweb-api-1        | 2026-12-04T06:01:16.319562171Z INFO:     Application startup complete.\nweb-api-1        | 2026-12-04T06:01:16.321883702Z INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)\nweb-api-1        | 2026-12-04T06:01:17.378385690Z HTTP Request: GET http://worker-api-2:8000/health \"HTTP/1.1 200 OK\"\nweb-api-1        | 2026-12-04T06:01:17.379353443Z SKETCHSCAFFOLD_WIRE_RESULT {\"ok\": true, \"source\": \"web-api\", \"target\": \"worker-api-2\", \"type\": \"http-call\"}\nweb-api-1        | 2026-12-04T06:01:19.460809041Z INFO:     127.0.0.1:40234 - \"GET /health HTTP/1.1\" 200 OK\nworker-api-2-1   | 2026-12-04T06:01:16.512270701Z INFO:     Started server process [1]\nworker-api-2-1   | 2026-12-04T06:01:16.512346196Z INFO:     Waiting for application startup.\nworker-api-2-1   | 2026-12-04T06:01:16.515885767Z INFO:     Application startup complete.\nworker-api-2-1   | 2026-12-04T06:01:16.518633614Z INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)\nworker-api-2-1   | 2026-12-04T06:01:16.534830187Z SKETCHSCAFFOLD_WIRE_RESULT {\"ok\": true, \"source\": \"worker-api-2\", \"target\": \"primary-store\", \"type\": \"db-connection\"}\nworker-api-2-1   | 2026-12-04T06:01:17.377562126Z INFO:     172.20.0.2:46076 - \"GET /health HTTP/1.1\" 200 OK\nworker-api-2-1   | 2026-12-04T06:01:19.597962960Z INFO:     127.0.0.1:40246 - \"GET /health HTTP/1.1\" 200 OK\n",
+      "duration_seconds": 7.953
+    }
+  },
+  "attempts": [
+    {
+      "model": "minimaxai/minimax-m3.1-flash",
+      "provider": "nvidia",
+      "response": "{\"nodes\":[{\"id\":\"web-api\",\"label\":\"Web API\",\"kind\":\"fastapi\"},{\"id\":\"worker-api-2\",\"label\":\"Worker API 2\",\"kind\":\"fastapi\"},{\"id\":\"primary-store\",\"label\":\"Primary Store\",\"kind\":\"postgres\"}],\"edges\":[{\"source\":\"web-api\",\"target\":\"worker-api-2\",\"type\":\"http-call\"},{\"source\":\"worker-api-2\",\"target\":\"primary-store\",\"type\":\"db-connection\"}]}",
+      "image_sha256": [
+        "230722df0a5e76499ff9c5d75588998bf5c47a0d15084a42793e604ebd311d4b"
+      ],
+      "schema_sha256": "76367bc802549a0c3fa57a9fd0c307e45eff15230d44dac233dabcd3bc9c5695",
+      "prompt_sha256": "ec8a66ca0fe1536210f47311d2319afba2b1572dbe94a2fec6c2d81c51be2e92"
+    },
+    {
+      "model": "minimaxai/minimax-m3.1-flash",
+      "provider": "nvidia",
+      "response": "{\n  \"missed_nodes\": [],\n  \"extra_nodes\": [],\n  \"misread_arrows\": [],\n  \"uncertain_observations\": [],\n  \"summary\": \"The parsed graph preserves all three intended services and both directed edges. Web API [fastapi] points to Worker API 2 [fastapi] via http-call, and Worker API 2 [fastapi] points to Primary Store [postgres] via db-connection. The original sketch's tcp-dep labeling appears to read \\\"db-connection\\\" on the Worker API 2 to Primary Store edge, matching the rendering. No Redis service is visible in either image. This comparison reports only what is visible in the two images and does not validate the architecture.\"\n}",
+      "image_sha256": [
+        "230722df0a5e76499ff9c5d75588998bf5c47a0d15084a42793e604ebd311d4b",
+        "da37c9dc776fdac666c71c1be0477e95566974615b917e775fd6ff9658a58628"
+      ],
+      "schema_sha256": "b662650b878dd3738a62674f5022f70896d8cab6911c9ce2c505449c81535321",
+      "prompt_sha256": "a2d27a00163f26d27878ad58eaa3b4fbe37fb780a737dee792c203d1a2c9b55c"
+    },
+    {
+      "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+      "provider": "nvidia",
+      "response": "{\n  \"missed_nodes\": [],\n  \"extra_nodes\": [],\n  \"misread_arrows\": [],\n  \"uncertain_observations\": [],\n  \"summary\": \"The original architecture sketch and the canonical parsed graph are identical in terms of nodes and directed edges. All services and connections are correctly represented with no missed nodes, extra nodes, misread arrows, or uncertain observations.\"\n}",
+      "image_sha256": [
+        "230722df0a5e76499ff9c5d75588998bf5c47a0d15084a42793e604ebd311d4b",
+        "da37c9dc776fdac666c71c1be0477e95566974615b917e775fd6ff9658a58628"
+      ],
+      "schema_sha256": "b662650b878dd3738a62674f5022f70896d8cab6911c9ce2c505449c81535321",
+      "prompt_sha256": "a523d320f5f6fa0a40992f3d1d520a7c207f2d68261fc1eb3ac81b493d975d08"
+    }
+  ]
+}

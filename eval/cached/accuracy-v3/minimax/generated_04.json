@@ -1,0 +1,110 @@
+{
+  "version": 1,
+  "sample_id": "generated_04",
+  "provenance": "live",
+  "evidence": "eval.collect",
+  "model": "minimaxai/minimax-m3.1-flash",
+  "provider": "nvidia",
+  "captured_at": "2026-12-04T07:15:14.778154+00:00",
+  "image_sha256": "4f4fc7902d7c0faa969e8be94d567fb9dd7580f78b81c84b1b87ab14d05a3843",
+  "ground_truth_sha256": "a164fdb5705cf33f8db572aedc15763e2aa15d3815006a447e34e9e71d54a1a8",
+  "parsed_graph": {
+    "nodes": [
+      {
+        "id": "web-api",
+        "label": "Web API",
+        "kind": "fastapi"
+      },
+      {
+        "id": "worker-api-4",
+        "label": "Worker API 4",
+        "kind": "fastapi"
+      },
+      {
+        "id": "profile-api-4",
+        "label": "Profile API 4",
+        "kind": "fastapi"
+      },
+      {
+        "id": "search-api-4",
+        "label": "Search API 4",
+        "kind": "fastapi"
+      },
+      {
+        "id": "session-cache",
+        "label": "Session Cache",
+        "kind": "redis"
+      }
+    ],
+    "edges": [
+      {
+        "source": "web-api",
+        "target": "worker-api-4",
+        "type": "http-call"
+      },
+      {
+        "source": "worker-api-4",
+        "target": "profile-api-4",
+        "type": "http-call"
+      },
+      {
+        "source": "profile-api-4",
+        "target": "search-api-4",
+        "type": "http-call"
+      },
+      {
+        "source": "search-api-4",
+        "target": "web-api",
+        "type": "http-call"
+      },
+      {
+        "source": "web-api",
+        "target": "session-cache",
+        "type": "db-connection"
+      }
+    ]
+  },
+  "parse_error": null,
+  "diff": {
+    "graph_sha256": "50d83b6def858463d8cd4023995669c31d85801321958cad3a4fb2865fcc8e05",
+    "rendered_png_sha256": "290cd8edb4bfeff8ea139496afa322ae5902f9c64b033b979ee6d4c7cc12e023",
+    "renderer": "graphviz-v2-ids-polyline",
+    "model": "minimaxai/minimax-m3.1-flash",
+    "provider": "nvidia",
+    "prompt_version": "visual-v3-structured-checked",
+    "report": {
+      "schema_version": "structured-v1",
+      "missed_nodes": [],
+      "extra_nodes": [],
+      "misread_arrows": [],
+      "uncertain_observations": [],
+      "summary": "Retained 0 missing-node, 0 extra-node and 0 arrow claims; discarded 0 inconsistent or unresolved claims. Retained claims still need source-image review.",
+      "discarded_claims": [],
+      "model_summary": "The canonical graph matches the original sketch: all five services and all five labeled edges are represented with the same endpoints, types, and arrow directions."
+    }
+  },
+  "wiring": null,
+  "attempts": [
+    {
+      "model": "minimaxai/minimax-m3.1-flash",
+      "provider": "nvidia",
+      "response": "{\n  \"nodes\": [\n    {\n      \"id\": \"web-api\",\n      \"label\": \"Web API\",\n      \"kind\": \"fastapi\"\n    },\n    {\n      \"id\": \"worker-api-4\",\n      \"label\": \"Worker API 4\",\n      \"kind\": \"fastapi\"\n    },\n    {\n      \"id\": \"profile-api-4\",\n      \"label\": \"Profile API 4\",\n      \"kind\": \"fastapi\"\n    },\n    {\n      \"id\": \"search-api-4\",\n      \"label\": \"Search API 4\",\n      \"kind\": \"fastapi\"\n    },\n    {\n      \"id\": \"session-cache\",\n      \"label\": \"Session Cache\",\n      \"kind\": \"redis\"\n    }\n  ],\n  \"edges\": [\n    {\n      \"source\": \"web-api\",\n      \"target\": \"worker-api-4\",\n      \"type\": \"http-call\"\n    },\n    {\n      \"source\": \"worker-api-4\",\n      \"target\": \"profile-api-4\",\n      \"type\": \"http-call\"\n    },\n    {\n      \"source\": \"profile-api-4\",\n      \"target\": \"search-api-4\",\n      \"type\": \"http-call\"\n    },\n    {\n      \"source\": \"search-api-4\",\n      \"target\": \"web-api\",\n      \"type\": \"http-call\"\n    },\n    {\n      \"source\": \"web-api\",\n      \"target\": \"session-cache\",\n      \"type\": \"db-connection\"\n    }\n  ]\n}",
+      "image_sha256": [
+        "4f4fc7902d7c0faa969e8be94d567fb9dd7580f78b81c84b1b87ab14d05a3843"
+      ],
+      "schema_sha256": "76367bc802549a0c3fa57a9fd0c307e45eff15230d44dac233dabcd3bc9c5695",
+      "prompt_sha256": "6df73e51e4d152b070d6048abcf1bd2eb0487fbecde653a482249196e7998b5c"
+    },
+    {
+      "model": "minimaxai/minimax-m3.1-flash",
+      "provider": "nvidia",
+      "response": "{\"schema_version\":\"structured-v1\",\"missed_nodes\":[],\"extra_nodes\":[],\"misread_arrows\":[],\"uncertain_observations\":[],\"summary\":\"The canonical graph matches the original sketch: all five services and all five labeled edges are represented with the same endpoints, types, and arrow directions.\"}",
+      "image_sha256": [
+        "4f4fc7902d7c0faa969e8be94d567fb9dd7580f78b81c84b1b87ab14d05a3843",
+        "290cd8edb4bfeff8ea139496afa322ae5902f9c64b033b979ee6d4c7cc12e023"
+      ],
+      "schema_sha256": "8c62fe6b7bd284cec0f613a7e9d896ecd4b206f15990e50f1dbcb7f178e923ea",
+      "prompt_sha256": "018c94ed004f153866713bfa4ec065f3ce6b0d8f03476de42f8d5da1a018557c"
+    }
+  ]
+}

@@ -1,0 +1,151 @@
+{
+  "date": "2026-12-04",
+  "timezone": "Asia/Calcutta",
+  "recorded_at_utc": "2026-12-04T06:31:48.600163+00:00",
+  "evidence_kind": "Summary of observed local tool results; not a remote CI run or raw terminal transcript",
+  "tests": {
+    "command": "python -m pytest -q",
+    "passed": 153,
+    "failed": 0,
+    "duration_seconds": 7.02
+  },
+  "checks": {
+    "ruff_check": "passed",
+    "ruff_format_check": "passed",
+    "compileall": "passed",
+    "git_diff_check": "passed",
+    "strict_cached_complete_current_diff_wiring_and_baseline": "passed",
+    "historical_omni_baseline": "passed",
+    "original_controlled_replay": "passed",
+    "current_controlled_replay": "passed",
+    "cached_replays_with_api_keys_removed_and_graphviz_unavailable": "passed",
+    "credential_values_in_versionable_files": [],
+    "local_documentation_links": "passed"
+  },
+  "evaluation": {
+    "coverage": {
+      "dataset": 20,
+      "cached": 20,
+      "missing": []
+    },
+    "parse": {
+      "nodes": {
+        "tp": 58,
+        "fp": 25,
+        "fn": 19,
+        "precision": 0.6987951807228916,
+        "recall": 0.7532467532467533,
+        "f1": 0.725
+      },
+      "edges": {
+        "tp": 33,
+        "fp": 40,
+        "fn": 34,
+        "precision": 0.4520547945205479,
+        "recall": 0.4925373134328358,
+        "f1": 0.4714285714285714
+      }
+    },
+    "by_source": {
+      "generated": {
+        "samples": 15,
+        "nodes": {
+          "tp": 46,
+          "fp": 6,
+          "fn": 10,
+          "precision": 0.8846153846153846,
+          "recall": 0.8214285714285714,
+          "f1": 0.8518518518518519
+        },
+        "edges": {
+          "tp": 27,
+          "fp": 16,
+          "fn": 21,
+          "precision": 0.627906976744186,
+          "recall": 0.5625,
+          "f1": 0.5934065934065934
+        }
+      },
+      "mined": {
+        "samples": 5,
+        "nodes": {
+          "tp": 12,
+          "fp": 19,
+          "fn": 9,
+          "precision": 0.3870967741935484,
+          "recall": 0.5714285714285714,
+          "f1": 0.46153846153846156
+        },
+        "edges": {
+          "tp": 6,
+          "fp": 24,
+          "fn": 13,
+          "precision": 0.2,
+          "recall": 0.3157894736842105,
+          "f1": 0.24489795918367346
+        }
+      }
+    },
+    "diff": {
+      "samples": 18,
+      "flagged": 10,
+      "judged": 10,
+      "real_errors": 4,
+      "unreviewed": 0,
+      "precision": 0.4
+    },
+    "wiring": {
+      "measured": 18,
+      "passed": 18,
+      "pass_rate": 1.0
+    },
+    "safety": {
+      "generated": 18,
+      "validated": 18,
+      "violations": 0,
+      "rate": 1.0,
+      "rejected_parses": 2,
+      "generation_failures": 0
+    }
+  },
+  "canonical_report_sha256": "c7c88775374ee55e29d94e15e5976ae4789d80c94eb3a3c0a20cb656c98d88b9",
+  "review_provenance": "Codex adjudication against source PNGs and ground truth; independent human review not claimed",
+  "controlled_current": {
+    "purpose": "Controlled fault injection; excluded from headline parser evaluation",
+    "source": "generated_02",
+    "injected_graph_scores": {
+      "nodes": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 1,
+        "precision": 1.0,
+        "recall": 0.6666666666666666,
+        "f1": 0.8
+      },
+      "edges": {
+        "tp": 0,
+        "fp": 1,
+        "fn": 2,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      }
+    },
+    "diff": {
+      "flagged": 3,
+      "judged": 3,
+      "real_errors": 3,
+      "phantom_claims": 0,
+      "unreviewed": 0,
+      "precision": 1.0,
+      "uncertain": 0
+    },
+    "missed_known_errors": []
+  },
+  "corrected_wiring": "Compose wiring validated",
+  "remote_ci_run": null,
+  "quota_usage_at_validation": {
+    "gemini": 20,
+    "nvidia": 59
+  }
+}

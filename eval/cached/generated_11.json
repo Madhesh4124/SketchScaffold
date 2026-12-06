@@ -1,0 +1,167 @@
+{
+  "version": 1,
+  "sample_id": "generated_11",
+  "provenance": "live",
+  "evidence": "eval.collect",
+  "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+  "provider": "nvidia",
+  "captured_at": "2026-12-04T06:13:54.393534+00:00",
+  "image_sha256": "f3518caa7f630aaa37c27a040863248d37a01f29239e3ca8a9695fa6c6b5b021",
+  "ground_truth_sha256": "990c874aa39e47becf2fbce534b2d853db3ca82cedf3b4cc10bd40e1e97df2b2",
+  "parsed_graph": {
+    "nodes": [
+      {
+        "id": "web_api",
+        "label": "Web API",
+        "kind": "fastapi"
+      },
+      {
+        "id": "worker_api",
+        "label": "Worker API 11",
+        "kind": "fastapi"
+      },
+      {
+        "id": "profile_api",
+        "label": "Profile API 11",
+        "kind": "fastapi"
+      },
+      {
+        "id": "session_cache",
+        "label": "Session Cache",
+        "kind": "redis"
+      },
+      {
+        "id": "primary_store",
+        "label": "Primary Store",
+        "kind": "postgres"
+      }
+    ],
+    "edges": [
+      {
+        "source": "web_api",
+        "target": "worker_api",
+        "type": "http-call"
+      },
+      {
+        "source": "worker_api",
+        "target": "profile_api",
+        "type": "http-call"
+      },
+      {
+        "source": "profile_api",
+        "target": "primary_store",
+        "type": "db-connection"
+      },
+      {
+        "source": "web_api",
+        "target": "session_cache",
+        "type": "db-connection"
+      },
+      {
+        "source": "profile_api",
+        "target": "session_cache",
+        "type": "db-connection"
+      }
+    ]
+  },
+  "parse_error": null,
+  "diff": {
+    "graph_sha256": "f65fdd582b7c164a4481cdd272b5e58bb0dbede0899bfc3ef62159d86329c68b",
+    "rendered_png_sha256": "6327c10e409a9d4660bbe8d0ffa1e15b7c469e29ac6957c2534d0b9a4c5a65f7",
+    "renderer": "graphviz-v1",
+    "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+    "provider": "nvidia",
+    "prompt_version": "visual-v2-graph-context",
+    "report": {
+      "missed_nodes": [],
+      "extra_nodes": [],
+      "misread_arrows": [
+        "Profile API 11 → Session Cache (db-connection) should be Session Cache → Profile API 11 (db-connection)",
+        "Web API → Session Cache (db-connection) should be Session Cache → Web API (db-connection)"
+      ],
+      "uncertain_observations": [
+        "The original sketch shows a curved arrow from Web API to Session Cache labeled 'db-connection', but the canonical graph shows a direct edge from Web API to Session Cache. It is unclear whether the original intended a direct connection or a different topology due to the curved line."
+      ],
+      "summary": "The original architecture sketch contains two misread arrows: the direction of the db-connection between Profile API 11 and Session Cache is reversed, and the direction of the db-connection between Web API and Session Cache is also reversed. No nodes are missed or extra in the parsed graph compared to the original sketch."
+    }
+  },
+  "wiring": {
+    "graph_sha256": "f65fdd582b7c164a4481cdd272b5e58bb0dbede0899bfc3ef62159d86329c68b",
+    "compose_sha256": "c9c3f4748fde12187e53399054976ae133d8b65fe5d2a9dcfe94533ed62d7b55",
+    "report": {
+      "status": "Compose wiring validated",
+      "edges": [
+        {
+          "source": "web_api",
+          "target": "worker_api",
+          "type": "http-call",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "source": "worker_api",
+          "target": "profile_api",
+          "type": "http-call",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "source": "profile_api",
+          "target": "primary_store",
+          "type": "db-connection",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "source": "web_api",
+          "target": "session_cache",
+          "type": "db-connection",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "source": "profile_api",
+          "target": "session_cache",
+          "type": "db-connection",
+          "ok": true,
+          "detail": ""
+        }
+      ],
+      "logs": "primary_store-1  | 2026-12-04T06:14:18.758435802Z chmod: changing permissions of '/var/run/postgresql': Operation not permitted\nprimary_store-1  | 2026-12-04T06:14:18.829126917Z The files belonging to this database system will be owned by user \"postgres\".\nprimary_store-1  | 2026-12-04T06:14:18.829148205Z This user must also own the server process.\nprimary_store-1  | 2026-12-04T06:14:18.829149877Z \nprimary_store-1  | 2026-12-04T06:14:18.829151013Z The database cluster will be initialized with locale \"en_US.utf8\".\nprimary_store-1  | 2026-12-04T06:14:18.829151922Z The default database encoding has accordingly been set to \"UTF8\".\nprimary_store-1  | 2026-12-04T06:14:18.829152798Z The default text search configuration will be set to \"english\".\nprimary_store-1  | 2026-12-04T06:14:18.829153929Z \nprimary_store-1  | 2026-12-04T06:14:18.829154662Z Data page checksums are disabled.\nprimary_store-1  | 2026-12-04T06:14:18.829238195Z \nprimary_store-1  | 2026-12-04T06:14:18.829277425Z fixing permissions on existing directory /data ... ok\nprimary_store-1  | 2026-12-04T06:14:18.829368937Z creating subdirectories ... ok\nprimary_store-1  | 2026-12-04T06:14:18.829474067Z selecting dynamic shared memory implementation ... posix\nprimary_store-1  | 2026-12-04T06:14:18.850649959Z selecting default \"max_connections\" ... 100\nprimary_store-1  | 2026-12-04T06:14:18.925505626Z selecting default \"shared_buffers\" ... 128MB\nprimary_store-1  | 2026-12-04T06:14:18.938681920Z selecting default time zone ... Etc/UTC\nprimary_store-1  | 2026-12-04T06:14:18.939281313Z creating configuration files ... ok\nprimary_store-1  | 2026-12-04T06:14:19.158567220Z running bootstrap script ... ok\nprimary_store-1  | 2026-12-04T06:14:19.824203730Z performing post-bootstrap initialization ... ok\nprimary_store-1  | 2026-12-04T06:14:19.826808648Z syncing data to disk ... ok\nprimary_store-1  | 2026-12-04T06:14:19.826826439Z \nprimary_store-1  | 2026-12-04T06:14:19.826827425Z \nprimary_store-1  | 2026-12-04T06:14:19.826828231Z Success. You can now start the database server using:\nprimary_store-1  | 2026-12-04T06:14:19.826829151Z \nprimary_store-1  | 2026-12-04T06:14:19.826829729Z     pg_ctl -D /data -l logfile start\nprimary_store-1  | 2026-12-04T06:14:19.826830543Z \nprimary_store-1  | 2026-12-04T06:14:19.826854151Z initdb: warning: enabling \"trust\" authentication for local connections\nprimary_store-1  | 2026-12-04T06:14:19.826861282Z initdb: hint: You can change this by editing pg_hba.conf or using the option -A, or --auth-local and --auth-host, the next time you run initdb.\nprimary_store-1  | 2026-12-04T06:14:19.917237643Z waiting for server to start....2026-12-04 06:14:19.916 UTC [35] LOG:  starting PostgreSQL 17.2 (Debian 17.2-1.pgdg120+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 12.2.0-14) 12.2.0, 64-bit\nprimary_store-1  | 2026-12-04T06:14:19.917275932Z 2026-12-04 06:14:19.917 UTC [35] LOG:  listening on Unix socket \"/var/run/postgresql/.s.PGSQL.5432\"\nprimary_store-1  | 2026-12-04T06:14:19.919357035Z 2026-12-04 06:14:19.918 UTC [38] LOG:  database system was shut down at 2026-12-04 06:14:19 UTC\nprimary_store-1  | 2026-12-04T06:14:19.922627130Z 2026-12-04 06:14:19.922 UTC [35] LOG:  database system is ready to accept connections\nprimary_store-1  | 2026-12-04T06:14:19.952805142Z  done\nprimary_store-1  | 2026-12-04T06:14:19.952828383Z server started\nprimary_store-1  | 2026-12-04T06:14:20.125377147Z CREATE DATABASE\nprimary_store-1  | 2026-12-04T06:14:20.126062072Z \nprimary_store-1  | 2026-12-04T06:14:20.126073069Z \nprimary_store-1  | 2026-12-04T06:14:20.126074338Z /usr/local/bin/docker-entrypoint.sh: ignoring /docker-entrypoint-initdb.d/*\nprimary_store-1  | 2026-12-04T06:14:20.126076115Z \nprimary_store-1  | 2026-12-04T06:14:20.127402518Z waiting for server to shut down...2026-12-04 06:14:20.127 UTC [35] LOG:  received fast shutdown request\nprimary_store-1  | 2026-12-04T06:14:20.127414023Z .2026-12-04 06:14:20.127 UTC [35] LOG:  aborting any active transactions\nprimary_store-1  | 2026-12-04T06:14:20.129221060Z 2026-12-04 06:14:20.128 UTC [35] LOG:  background worker \"logical replication launcher\" (PID 41) exited with exit code 1\nprimary_store-1  | 2026-12-04T06:14:20.129238251Z 2026-12-04 06:14:20.129 UTC [36] LOG:  shutting down\nprimary_store-1  | 2026-12-04T06:14:20.129386267Z 2026-12-04 06:14:20.129 UTC [36] LOG:  checkpoint starting: shutdown immediate\nprimary_store-1  | 2026-12-04T06:14:20.135905383Z 2026-12-04 06:14:20.135 UTC [36] LOG:  checkpoint complete: wrote 921 buffers (5.6%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.006 s, sync=0.001 s, total=0.007 s; sync files=301, longest=0.001 s, average=0.000 s; distance=4238 kB, estimate=4238 kB; lsn=0/1908980, redo lsn=0/1908980\nprimary_store-1  | 2026-12-04T06:14:20.140600757Z 2026-12-04 06:14:20.140 UTC [35] LOG:  database system is shut down\nprimary_store-1  | 2026-12-04T06:14:20.227610700Z  done\nprimary_store-1  | 2026-12-04T06:14:20.227629598Z server stopped\nprimary_store-1  | 2026-12-04T06:14:20.228952858Z \nprimary_store-1  | 2026-12-04T06:14:20.228978792Z PostgreSQL init process complete; ready for start up.\nprimary_store-1  | 2026-12-04T06:14:20.228981748Z \nprimary_store-1  | 2026-12-04T06:14:20.243481986Z 2026-12-04 06:14:20.243 UTC [1] LOG:  starting PostgreSQL 17.2 (Debian 17.2-1.pgdg120+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 12.2.0-14) 12.2.0, 64-bit\nprimary_store-1  | 2026-12-04T06:14:20.243615144Z 2026-12-04 06:14:20.243 UTC [1] LOG:  listening on IPv4 address \"0.0.0.0\", port 5432\nprimary_store-1  | 2026-12-04T06:14:20.243622218Z 2026-12-04 06:14:20.243 UTC [1] LOG:  listening on IPv6 address \"::\", port 5432\nprimary_store-1  | 2026-12-04T06:14:20.243689028Z 2026-12-04 06:14:20.243 UTC [1] LOG:  listening on Unix socket \"/var/run/postgresql/.s.PGSQL.5432\"\nprimary_store-1  | 2026-12-04T06:14:20.245969913Z 2026-12-04 06:14:20.245 UTC [51] LOG:  database system was shut down at 2026-12-04 06:14:20 UTC\nprimary_store-1  | 2026-12-04T06:14:20.249307410Z 2026-12-04 06:14:20.248 UTC [1] LOG:  database system is ready to accept connections\nworker_api-1     | 2026-12-04T06:14:21.024399446Z INFO:     Started server process [1]\nworker_api-1     | 2026-12-04T06:14:21.024463288Z INFO:     Waiting for application startup.\nworker_api-1     | 2026-12-04T06:14:21.108303016Z INFO:     Application startup complete.\nworker_api-1     | 2026-12-04T06:14:21.111340879Z INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)\nworker_api-1     | 2026-12-04T06:14:22.006556014Z INFO:     172.20.0.3:53370 - \"GET /health HTTP/1.1\" 200 OK\nworker_api-1     | 2026-12-04T06:14:22.128303707Z HTTP Request: GET http://profile_api:8000/health \"HTTP/1.1 200 OK\"\nworker_api-1     | 2026-12-04T06:14:22.129194341Z SKETCHSCAFFOLD_WIRE_RESULT {\"ok\": true, \"source\": \"worker_api\", \"target\": \"profile_api\", \"type\": \"http-call\"}\nworker_api-1     | 2026-12-04T06:14:24.436717385Z INFO:     127.0.0.1:36216 - \"GET /health HTTP/1.1\" 200 OK\nsession_cache-1  | 2026-12-04T06:14:19.319056402Z 1:C 04 Dec 2026 06:14:19.318 * oO0OoO0OoO0Oo Redis is starting oO0OoO0OoO0Oo\nsession_cache-1  | 2026-12-04T06:14:19.319115970Z 1:C 04 Dec 2026 06:14:19.318 * Redis version=7.4.2, bits=64, commit=00000000, modified=0, pid=1, just started\nsession_cache-1  | 2026-12-04T06:14:19.319119941Z 1:C 04 Dec 2026 06:14:19.318 * Configuration loaded\nsession_cache-1  | 2026-12-04T06:14:19.319404404Z 1:M 04 Dec 2026 06:14:19.319 * monotonic clock: POSIX clock_gettime\nsession_cache-1  | 2026-12-04T06:14:19.320666544Z 1:M 04 Dec 2026 06:14:19.320 * Running mode=standalone, port=6379.\nsession_cache-1  | 2026-12-04T06:14:19.321850286Z 1:M 04 Dec 2026 06:14:19.321 * Server initialized\nsession_cache-1  | 2026-12-04T06:14:19.321885076Z 1:M 04 Dec 2026 06:14:19.321 * Ready to accept connections tcp\nprofile_api-1    | 2026-12-04T06:14:21.167403066Z INFO:     Started server process [1]\nprofile_api-1    | 2026-12-04T06:14:21.167446014Z INFO:     Waiting for application startup.\nprofile_api-1    | 2026-12-04T06:14:21.170697820Z INFO:     Application startup complete.\nprofile_api-1    | 2026-12-04T06:14:21.172920157Z INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)\nprofile_api-1    | 2026-12-04T06:14:21.178558659Z SKETCHSCAFFOLD_WIRE_RESULT {\"ok\": true, \"source\": \"profile_api\", \"target\": \"session_cache\", \"type\": \"db-connection\"}\nprofile_api-1    | 2026-12-04T06:14:21.186343817Z SKETCHSCAFFOLD_WIRE_RESULT {\"ok\": true, \"source\": \"profile_api\", \"target\": \"primary_store\", \"type\": \"db-connection\"}\nprofile_api-1    | 2026-12-04T06:14:22.127487016Z INFO:     172.20.0.4:53676 - \"GET /health HTTP/1.1\" 200 OK\nprofile_api-1    | 2026-12-04T06:14:24.760860328Z INFO:     127.0.0.1:36220 - \"GET /health HTTP/1.1\" 200 OK\nweb_api-1        | 2026-12-04T06:14:20.900244509Z INFO:     Started server process [1]\nweb_api-1        | 2026-12-04T06:14:20.900374235Z INFO:     Waiting for application startup.\nweb_api-1        | 2026-12-04T06:14:20.983773857Z INFO:     Application startup complete.\nweb_api-1        | 2026-12-04T06:14:20.989170297Z INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)\nweb_api-1        | 2026-12-04T06:14:20.991065963Z SKETCHSCAFFOLD_WIRE_RESULT {\"ok\": true, \"source\": \"web_api\", \"target\": \"session_cache\", \"type\": \"db-connection\"}\nweb_api-1        | 2026-12-04T06:14:22.007234116Z HTTP Request: GET http://worker_api:8000/health \"HTTP/1.1 200 OK\"\nweb_api-1        | 2026-12-04T06:14:22.008161915Z SKETCHSCAFFOLD_WIRE_RESULT {\"ok\": true, \"source\": \"web_api\", \"target\": \"worker_api\", \"type\": \"http-call\"}\nweb_api-1        | 2026-12-04T06:14:24.181906946Z INFO:     127.0.0.1:36200 - \"GET /health HTTP/1.1\" 200 OK\n",
+      "duration_seconds": 8.656
+    }
+  },
+  "attempts": [
+    {
+      "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+      "provider": "nvidia",
+      "response": "{\n  \"nodes\": [\n    {\n      \"id\": \"web_api\",\n      \"label\": \"Web API\",\n      \"kind\": \"fastapi\"\n    },\n    {\n      \"id\": \"worker_api\",\n      \"label\": \"Worker API 11\",\n      \"kind\": \"fastapi\"\n    },\n    {\n      \"id\": \"profile_api\",\n      \"label\": \"Profile API 11\",\n      \"kind\": \"fastapi\"\n    },\n    {\n      \"id\": \"session_cache\",\n      \"label\": \"Session Cache\",\n      \"kind\": \"redis\"\n    },\n    {\n      \"id\": \"primary_store\",\n      \"label\": \"Primary Store\",\n      \"kind\": \"postgres\"\n    }\n  ],\n  \"edges\": [\n    {\n      \"source\": \"web_api\",\n      \"target\": \"worker_api\",\n      \"type\": \"http-call\"\n    },\n    {\n      \"source\": \"web_api\",\n      \"target\": \"profile_api\",\n      \"type\": \"http-call\"\n    },\n    {\n      \"source\": \"profile_api\",\n      \"target\": \"primary_store\",\n      \"type\": \"db-connection\"\n    },\n    {\n      \"source\": \"session_cache\",\n      \"target\": \"web_api\",\n      \"type\": \"db-connection\"\n    },\n    {\n      \"source\": \"session_cache\",\n      \"target\": \"profile_api\",\n      \"type\": \"db-connection\"\n    }\n  ]\n}",
+      "image_sha256": [
+        "f3518caa7f630aaa37c27a040863248d37a01f29239e3ca8a9695fa6c6b5b021"
+      ],
+      "schema_sha256": "76367bc802549a0c3fa57a9fd0c307e45eff15230d44dac233dabcd3bc9c5695",
+      "prompt_sha256": "ec8a66ca0fe1536210f47311d2319afba2b1572dbe94a2fec6c2d81c51be2e92"
+    },
+    {
+      "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+      "provider": "nvidia",
+      "response": "{\n  \"nodes\": [\n    {\n      \"id\": \"web_api\",\n      \"label\": \"Web API\",\n      \"kind\": \"fastapi\"\n    },\n    {\n      \"id\": \"worker_api\",\n      \"label\": \"Worker API 11\",\n      \"kind\": \"fastapi\"\n    },\n    {\n      \"id\": \"profile_api\",\n      \"label\": \"Profile API 11\",\n      \"kind\": \"fastapi\"\n    },\n    {\n      \"id\": \"session_cache\",\n      \"label\": \"Session Cache\",\n      \"kind\": \"redis\"\n    },\n    {\n      \"id\": \"primary_store\",\n      \"label\": \"Primary Store\",\n      \"kind\": \"postgres\"\n    }\n  ],\n  \"edges\": [\n    {\n      \"source\": \"web_api\",\n      \"target\": \"worker_api\",\n      \"type\": \"http-call\"\n    },\n    {\n      \"source\": \"worker_api\",\n      \"target\": \"profile_api\",\n      \"type\": \"http-call\"\n    },\n    {\n      \"source\": \"profile_api\",\n      \"target\": \"primary_store\",\n      \"type\": \"db-connection\"\n    },\n    {\n      \"source\": \"web_api\",\n      \"target\": \"session_cache\",\n      \"type\": \"db-connection\"\n    },\n    {\n      \"source\": \"profile_api\",\n      \"target\": \"session_cache\",\n      \"type\": \"db-connection\"\n    }\n  ]\n}",
+      "image_sha256": [
+        "f3518caa7f630aaa37c27a040863248d37a01f29239e3ca8a9695fa6c6b5b021"
+      ],
+      "schema_sha256": "76367bc802549a0c3fa57a9fd0c307e45eff15230d44dac233dabcd3bc9c5695",
+      "prompt_sha256": "e7372ec06493b19d1942d0e17d3d87fd58f5e0e514ef41a5fadad1e484c0b945"
+    },
+    {
+      "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+      "provider": "nvidia",
+      "response": "{\n  \"missed_nodes\": [],\n  \"extra_nodes\": [],\n  \"misread_arrows\": [\n    \"Profile API 11 → Session Cache (db-connection) should be Session Cache → Profile API 11 (db-connection)\",\n    \"Web API → Session Cache (db-connection) should be Session Cache → Web API (db-connection)\"\n  ],\n  \"uncertain_observations\": [\n    \"The original sketch shows a curved arrow from Web API to Session Cache labeled 'db-connection', but the canonical graph shows a direct edge from Web API to Session Cache. It is unclear whether the original intended a direct connection or a different topology due to the curved line.\"\n  ],\n  \"summary\": \"The original architecture sketch contains two misread arrows: the direction of the db-connection between Profile API 11 and Session Cache is reversed, and the direction of the db-connection between Web API and Session Cache is also reversed. No nodes are missed or extra in the parsed graph compared to the original sketch.\"\n}",
+      "image_sha256": [
+        "f3518caa7f630aaa37c27a040863248d37a01f29239e3ca8a9695fa6c6b5b021",
+        "6327c10e409a9d4660bbe8d0ffa1e15b7c469e29ac6957c2534d0b9a4c5a65f7"
+      ],
+      "schema_sha256": "b662650b878dd3738a62674f5022f70896d8cab6911c9ce2c505449c81535321",
+      "prompt_sha256": "fad6c894a922b564f0d3e9c87ed9235c41b8b6f7a70a926f3ebe6b1ad07a51fd"
+    }
+  ]
+}

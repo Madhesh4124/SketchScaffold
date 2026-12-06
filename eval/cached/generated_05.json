@@ -1,0 +1,117 @@
+{
+  "version": 1,
+  "sample_id": "generated_05",
+  "provenance": "live",
+  "evidence": "eval.collect",
+  "model": "minimaxai/minimax-m3.1-flash",
+  "provider": "nvidia",
+  "captured_at": "2026-12-04T06:10:01.604571+00:00",
+  "image_sha256": "39f41d90dfa9d8cc84fe576be4e612a56be0fd3b57e9d94eb1ea34cbc45a60ca",
+  "ground_truth_sha256": "c935c99782e2e78a7f0782fed71bac0539c71bf9e3d36896adfc793d4b4eebca",
+  "parsed_graph": {
+    "nodes": [
+      {
+        "id": "web-api",
+        "label": "Web API",
+        "kind": "fastapi"
+      },
+      {
+        "id": "session-cache",
+        "label": "Session Cache",
+        "kind": "redis"
+      },
+      {
+        "id": "primary-store",
+        "label": "Primary Store",
+        "kind": "postgres"
+      }
+    ],
+    "edges": [
+      {
+        "source": "web-api",
+        "target": "session-cache",
+        "type": "db-connection"
+      },
+      {
+        "source": "web-api",
+        "target": "primary-store",
+        "type": "db-connection"
+      }
+    ]
+  },
+  "parse_error": null,
+  "diff": {
+    "graph_sha256": "9f714debc20128ae34fa4d2ce9fb785d1e50f8887f51a47352e80773dce70f41",
+    "rendered_png_sha256": "b6e62b820bacd20fc2f86f130c0975668381ccb28e1c050914706d25717a333f",
+    "renderer": "graphviz-v1",
+    "model": "minimaxai/minimax-m3.1-flash",
+    "provider": "nvidia",
+    "prompt_version": "visual-v2-graph-context",
+    "report": {
+      "missed_nodes": [],
+      "extra_nodes": [],
+      "misread_arrows": [],
+      "uncertain_observations": [],
+      "summary": "The original sketch contains the same three supported services as the canonical graph: Web API (FastAPI), Session Cache (Redis), and Primary Store (Postgres). Both original db-connection arrows run from Web API toward Session Cache and Primary Store, matching the canonical graph's edge directions and types. No clear mismatches are visible."
+    }
+  },
+  "wiring": {
+    "graph_sha256": "9f714debc20128ae34fa4d2ce9fb785d1e50f8887f51a47352e80773dce70f41",
+    "compose_sha256": "1efc87c5ff0a5968483ce403b48b5682c0a42d02a5ef61498287be182d8c12ed",
+    "report": {
+      "status": "Compose wiring validated",
+      "edges": [
+        {
+          "source": "web-api",
+          "target": "session-cache",
+          "type": "db-connection",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "source": "web-api",
+          "target": "primary-store",
+          "type": "db-connection",
+          "ok": true,
+          "detail": ""
+        }
+      ],
+      "logs": "web-api-1        | 2026-12-04T06:10:37.683503478Z INFO:     Started server process [1]\nweb-api-1        | 2026-12-04T06:10:37.683532022Z INFO:     Waiting for application startup.\nweb-api-1        | 2026-12-04T06:10:37.689892602Z INFO:     Application startup complete.\nweb-api-1        | 2026-12-04T06:10:37.690208918Z INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)\nsession-cache-1  | 2026-12-04T06:10:36.113331950Z 1:C 04 Dec 2026 06:10:36.113 * oO0OoO0OoO0Oo Redis is starting oO0OoO0OoO0Oo\nsession-cache-1  | 2026-12-04T06:10:36.113361912Z 1:C 04 Dec 2026 06:10:36.113 * Redis version=7.4.2, bits=64, commit=00000000, modified=0, pid=1, just started\nsession-cache-1  | 2026-12-04T06:10:36.113474763Z 1:C 04 Dec 2026 06:10:36.113 * Configuration loaded\nsession-cache-1  | 2026-12-04T06:10:36.114141288Z 1:M 04 Dec 2026 06:10:36.113 * monotonic clock: POSIX clock_gettime\nsession-cache-1  | 2026-12-04T06:10:36.116163782Z 1:M 04 Dec 2026 06:10:36.115 * Running mode=standalone, port=6379.\nsession-cache-1  | 2026-12-04T06:10:36.116878236Z 1:M 04 Dec 2026 06:10:36.116 * Server initialized\nsession-cache-1  | 2026-12-04T06:10:36.117157731Z 1:M 04 Dec 2026 06:10:36.116 * Ready to accept connections tcp\nweb-api-1        | 2026-12-04T06:10:37.693485498Z SKETCHSCAFFOLD_WIRE_RESULT {\"ok\": true, \"source\": \"web-api\", \"target\": \"session-cache\", \"type\": \"db-connection\"}\nweb-api-1        | 2026-12-04T06:10:37.699540125Z SKETCHSCAFFOLD_WIRE_RESULT {\"ok\": true, \"source\": \"web-api\", \"target\": \"primary-store\", \"type\": \"db-connection\"}\nweb-api-1        | 2026-12-04T06:10:41.491169268Z INFO:     127.0.0.1:59612 - \"GET /health HTTP/1.1\" 200 OK\nprimary-store-1  | 2026-12-04T06:10:35.990096743Z chmod: changing permissions of '/var/run/postgresql': Operation not permitted\nprimary-store-1  | 2026-12-04T06:10:36.082636847Z The files belonging to this database system will be owned by user \"postgres\".\nprimary-store-1  | 2026-12-04T06:10:36.082692326Z This user must also own the server process.\nprimary-store-1  | 2026-12-04T06:10:36.082697213Z \nprimary-store-1  | 2026-12-04T06:10:36.084178421Z The database cluster will be initialized with locale \"en_US.utf8\".\nprimary-store-1  | 2026-12-04T06:10:36.084198051Z The default database encoding has accordingly been set to \"UTF8\".\nprimary-store-1  | 2026-12-04T06:10:36.084200357Z The default text search configuration will be set to \"english\".\nprimary-store-1  | 2026-12-04T06:10:36.084202290Z \nprimary-store-1  | 2026-12-04T06:10:36.084203447Z Data page checksums are disabled.\nprimary-store-1  | 2026-12-04T06:10:36.084205001Z \nprimary-store-1  | 2026-12-04T06:10:36.084209569Z fixing permissions on existing directory /data ... ok\nprimary-store-1  | 2026-12-04T06:10:36.084210821Z creating subdirectories ... ok\nprimary-store-1  | 2026-12-04T06:10:36.084295323Z selecting dynamic shared memory implementation ... posix\nprimary-store-1  | 2026-12-04T06:10:36.101757138Z selecting default \"max_connections\" ... 100\nprimary-store-1  | 2026-12-04T06:10:36.125961338Z selecting default \"shared_buffers\" ... 128MB\nprimary-store-1  | 2026-12-04T06:10:36.133752198Z selecting default time zone ... Etc/UTC\nprimary-store-1  | 2026-12-04T06:10:36.135666320Z creating configuration files ... ok\nprimary-store-1  | 2026-12-04T06:10:36.335802957Z running bootstrap script ... ok\nprimary-store-1  | 2026-12-04T06:10:36.824049141Z performing post-bootstrap initialization ... ok\nprimary-store-1  | 2026-12-04T06:10:36.826274325Z syncing data to disk ... ok\nprimary-store-1  | 2026-12-04T06:10:36.826279667Z \nprimary-store-1  | 2026-12-04T06:10:36.826280528Z \nprimary-store-1  | 2026-12-04T06:10:36.826281169Z Success. You can now start the database server using:\nprimary-store-1  | 2026-12-04T06:10:36.826282154Z \nprimary-store-1  | 2026-12-04T06:10:36.826282769Z     pg_ctl -D /data -l logfile start\nprimary-store-1  | 2026-12-04T06:10:36.826283513Z \nprimary-store-1  | 2026-12-04T06:10:36.826284322Z initdb: warning: enabling \"trust\" authentication for local connections\nprimary-store-1  | 2026-12-04T06:10:36.826287042Z initdb: hint: You can change this by editing pg_hba.conf or using the option -A, or --auth-local and --auth-host, the next time you run initdb.\nprimary-store-1  | 2026-12-04T06:10:36.914010217Z waiting for server to start....2026-12-04 06:10:36.913 UTC [35] LOG:  starting PostgreSQL 17.2 (Debian 17.2-1.pgdg120+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 12.2.0-14) 12.2.0, 64-bit\nprimary-store-1  | 2026-12-04T06:10:36.914032877Z 2026-12-04 06:10:36.913 UTC [35] LOG:  listening on Unix socket \"/var/run/postgresql/.s.PGSQL.5432\"\nprimary-store-1  | 2026-12-04T06:10:36.915785144Z 2026-12-04 06:10:36.915 UTC [38] LOG:  database system was shut down at 2026-12-04 06:10:36 UTC\nprimary-store-1  | 2026-12-04T06:10:36.919845877Z 2026-12-04 06:10:36.919 UTC [35] LOG:  database system is ready to accept connections\nprimary-store-1  | 2026-12-04T06:10:37.001202694Z  done\nprimary-store-1  | 2026-12-04T06:10:37.001222955Z server started\nprimary-store-1  | 2026-12-04T06:10:37.114112151Z CREATE DATABASE\nprimary-store-1  | 2026-12-04T06:10:37.114560200Z \nprimary-store-1  | 2026-12-04T06:10:37.114570779Z \nprimary-store-1  | 2026-12-04T06:10:37.114572371Z /usr/local/bin/docker-entrypoint.sh: ignoring /docker-entrypoint-initdb.d/*\nprimary-store-1  | 2026-12-04T06:10:37.114578621Z \nprimary-store-1  | 2026-12-04T06:10:37.115654461Z waiting for server to shut down....2026-12-04 06:10:37.115 UTC [35] LOG:  received fast shutdown request\nprimary-store-1  | 2026-12-04T06:10:37.115670938Z 2026-12-04 06:10:37.115 UTC [35] LOG:  aborting any active transactions\nprimary-store-1  | 2026-12-04T06:10:37.116825557Z 2026-12-04 06:10:37.116 UTC [35] LOG:  background worker \"logical replication launcher\" (PID 41) exited with exit code 1\nprimary-store-1  | 2026-12-04T06:10:37.116903053Z 2026-12-04 06:10:37.116 UTC [36] LOG:  shutting down\nprimary-store-1  | 2026-12-04T06:10:37.116905290Z 2026-12-04 06:10:37.116 UTC [36] LOG:  checkpoint starting: shutdown immediate\nprimary-store-1  | 2026-12-04T06:10:37.120476954Z 2026-12-04 06:10:37.120 UTC [36] LOG:  checkpoint complete: wrote 921 buffers (5.6%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.004 s, sync=0.001 s, total=0.004 s; sync files=301, longest=0.001 s, average=0.000 s; distance=4238 kB, estimate=4238 kB; lsn=0/1908980, redo lsn=0/1908980\nprimary-store-1  | 2026-12-04T06:10:37.123491253Z 2026-12-04 06:10:37.123 UTC [35] LOG:  database system is shut down\nprimary-store-1  | 2026-12-04T06:10:37.215870758Z  done\nprimary-store-1  | 2026-12-04T06:10:37.215888423Z server stopped\nprimary-store-1  | 2026-12-04T06:10:37.217341408Z \nprimary-store-1  | 2026-12-04T06:10:37.217348529Z PostgreSQL init process complete; ready for start up.\nprimary-store-1  | 2026-12-04T06:10:37.217349760Z \nprimary-store-1  | 2026-12-04T06:10:37.228964368Z 2026-12-04 06:10:37.228 UTC [1] LOG:  starting PostgreSQL 17.2 (Debian 17.2-1.pgdg120+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 12.2.0-14) 12.2.0, 64-bit\nprimary-store-1  | 2026-12-04T06:10:37.229336462Z 2026-12-04 06:10:37.229 UTC [1] LOG:  listening on IPv4 address \"0.0.0.0\", port 5432\nprimary-store-1  | 2026-12-04T06:10:37.229342233Z 2026-12-04 06:10:37.229 UTC [1] LOG:  listening on IPv6 address \"::\", port 5432\nprimary-store-1  | 2026-12-04T06:10:37.229394432Z 2026-12-04 06:10:37.229 UTC [1] LOG:  listening on Unix socket \"/var/run/postgresql/.s.PGSQL.5432\"\nprimary-store-1  | 2026-12-04T06:10:37.230453145Z 2026-12-04 06:10:37.230 UTC [51] LOG:  database system was shut down at 2026-12-04 06:10:37 UTC\nprimary-store-1  | 2026-12-04T06:10:37.232371707Z 2026-12-04 06:10:37.232 UTC [1] LOG:  database system is ready to accept connections\n",
+      "duration_seconds": 7.5
+    }
+  },
+  "attempts": [
+    {
+      "model": "minimaxai/minimax-m3.1-flash",
+      "provider": "nvidia",
+      "response": "{\"nodes\":[{\"id\":\"web-api\",\"label\":\"Web API\",\"kind\":\"fastapi\"},{\"id\":\"session-cache\",\"label\":\"Session Cache\",\"kind\":\"redis\"},{\"id\":\"primary-store\",\"label\":\"Primary Store\",\"kind\":\"postgres\"}],\"edges\":[{\"source\":\"web-api\",\"target\":\"session-cache\",\"type\":\"db-connection\"},{\"source\":\"web-api\",\"target\":\"primary-store\",\"type\":\"db-connection\"}]}",
+      "image_sha256": [
+        "39f41d90dfa9d8cc84fe576be4e612a56be0fd3b57e9d94eb1ea34cbc45a60ca"
+      ],
+      "schema_sha256": "76367bc802549a0c3fa57a9fd0c307e45eff15230d44dac233dabcd3bc9c5695",
+      "prompt_sha256": "ec8a66ca0fe1536210f47311d2319afba2b1572dbe94a2fec6c2d81c51be2e92"
+    },
+    {
+      "model": "minimaxai/minimax-m3.1-flash",
+      "provider": "nvidia",
+      "response": "{\n  \"missed_nodes\": [],\n  \"extra_nodes\": [],\n  \"misread_arrows\": [],\n  \"uncertain_observations\": [\n    \"The original sketch appears to show a curved connection between Web API and Primary Store labeled db-connection, with the arrowhead at Primary Store; the rendering represents this as Web API -> Primary Store labeled db-connection.\",\n    \"The original sketch appears to show a connection between Web API and Session Cache labeled db-connection, with the arrowhead at Session Cache; the rendering represents this as Web API -> Session Cache labeled db-connection.\",\n    \"No tcp-dep edge is visibly labeled in either image, and no clearly identifiable http-call edge is visibly labeled in either image.\"\n  ],\n  \"summary\": \"Both images contain the same three services: Web API (FastAPI), Session Cache (Redis), and Primary Store (Postgres). The rendering preserves the two Web API-originated db-connection edges to Session Cache and Primary Store. No original-only or rendering-only service nodes are evident, and no missing, reversed, or incorrectly labeled edge is clearly established.\"\n}",
+      "image_sha256": [
+        "39f41d90dfa9d8cc84fe576be4e612a56be0fd3b57e9d94eb1ea34cbc45a60ca",
+        "b6e62b820bacd20fc2f86f130c0975668381ccb28e1c050914706d25717a333f"
+      ],
+      "schema_sha256": "b662650b878dd3738a62674f5022f70896d8cab6911c9ce2c505449c81535321",
+      "prompt_sha256": "a2d27a00163f26d27878ad58eaa3b4fbe37fb780a737dee792c203d1a2c9b55c"
+    },
+    {
+      "model": "minimaxai/minimax-m3.1-flash",
+      "provider": "nvidia",
+      "response": "{\n  \"missed_nodes\": [],\n  \"extra_nodes\": [],\n  \"misread_arrows\": [],\n  \"uncertain_observations\": [],\n  \"summary\": \"The original sketch contains the same three supported services as the canonical graph: Web API (FastAPI), Session Cache (Redis), and Primary Store (Postgres). Both original db-connection arrows run from Web API toward Session Cache and Primary Store, matching the canonical graph's edge directions and types. No clear mismatches are visible.\"\n}",
+      "image_sha256": [
+        "39f41d90dfa9d8cc84fe576be4e612a56be0fd3b57e9d94eb1ea34cbc45a60ca",
+        "b6e62b820bacd20fc2f86f130c0975668381ccb28e1c050914706d25717a333f"
+      ],
+      "schema_sha256": "b662650b878dd3738a62674f5022f70896d8cab6911c9ce2c505449c81535321",
+      "prompt_sha256": "856d1de13ffdf885c452d40263b5bafe3e81bdbb231e625860ca88168725318a"
+    }
+  ]
+}

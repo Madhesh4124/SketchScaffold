@@ -1,0 +1,32 @@
+{
+  "api_1": {
+    "role": "fastapi",
+    "edges": [
+      {
+        "source": "api_1",
+        "target": "api_2",
+        "target_kind": "fastapi",
+        "type": "http-call",
+        "password": null
+      }
+    ],
+    "image": "ghcr.io/madhesh4124/sketchscaffold-stub:0.1.0"
+  },
+  "api_2": {
+    "role": "fastapi",
+    "edges": [
+      {
+        "source": "api_2",
+        "target": "database",
+        "target_kind": "postgres",
+        "type": "db-connection",
+        "password": "sketchscaffold-local-only"
+      }
+    ],
+    "image": "ghcr.io/madhesh4124/sketchscaffold-stub:0.1.0"
+  },
+  "database": {
+    "role": "postgres",
+    "image": "postgres:17.2"
+  }
+}

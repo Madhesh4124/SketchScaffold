@@ -1,0 +1,977 @@
+{
+  "mode": "cached-only",
+  "complete": true,
+  "coverage": {
+    "dataset": 20,
+    "cached": 20,
+    "missing": []
+  },
+  "parse": {
+    "nodes": {
+      "tp": 58,
+      "fp": 25,
+      "fn": 19,
+      "precision": 0.6987951807228916,
+      "recall": 0.7532467532467533,
+      "f1": 0.725
+    },
+    "edges": {
+      "tp": 33,
+      "fp": 40,
+      "fn": 34,
+      "precision": 0.4520547945205479,
+      "recall": 0.4925373134328358,
+      "f1": 0.4714285714285714
+    }
+  },
+  "by_parse_model": {
+    "gemini/gemini-3.5-flash-lite": {
+      "samples": 1,
+      "nodes": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "edges": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      }
+    },
+    "nvidia/minimaxai/minimax-m3.1-flash": {
+      "samples": 4,
+      "nodes": {
+        "tp": 13,
+        "fp": 3,
+        "fn": 3,
+        "precision": 0.8125,
+        "recall": 0.8125,
+        "f1": 0.8125
+      },
+      "edges": {
+        "tp": 8,
+        "fp": 3,
+        "fn": 6,
+        "precision": 0.7272727272727273,
+        "recall": 0.5714285714285714,
+        "f1": 0.64
+      }
+    },
+    "nvidia/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning": {
+      "samples": 15,
+      "nodes": {
+        "tp": 43,
+        "fp": 22,
+        "fn": 16,
+        "precision": 0.6615384615384615,
+        "recall": 0.7288135593220338,
+        "f1": 0.6935483870967742
+      },
+      "edges": {
+        "tp": 24,
+        "fp": 37,
+        "fn": 28,
+        "precision": 0.39344262295081966,
+        "recall": 0.46153846153846156,
+        "f1": 0.4247787610619469
+      }
+    }
+  },
+  "by_source": {
+    "generated": {
+      "samples": 15,
+      "nodes": {
+        "tp": 46,
+        "fp": 6,
+        "fn": 10,
+        "precision": 0.8846153846153846,
+        "recall": 0.8214285714285714,
+        "f1": 0.8518518518518519
+      },
+      "edges": {
+        "tp": 27,
+        "fp": 16,
+        "fn": 21,
+        "precision": 0.627906976744186,
+        "recall": 0.5625,
+        "f1": 0.5934065934065934
+      }
+    },
+    "mined": {
+      "samples": 5,
+      "nodes": {
+        "tp": 12,
+        "fp": 19,
+        "fn": 9,
+        "precision": 0.3870967741935484,
+        "recall": 0.5714285714285714,
+        "f1": 0.46153846153846156
+      },
+      "edges": {
+        "tp": 6,
+        "fp": 24,
+        "fn": 13,
+        "precision": 0.2,
+        "recall": 0.3157894736842105,
+        "f1": 0.24489795918367346
+      }
+    }
+  },
+  "diff": {
+    "samples": 18,
+    "flagged": 10,
+    "judged": 10,
+    "real_errors": 4,
+    "unreviewed": 0,
+    "precision": 0.4
+  },
+  "wiring": {
+    "measured": 18,
+    "passed": 18,
+    "pass_rate": 1.0
+  },
+  "safety": {
+    "generated": 18,
+    "validated": 18,
+    "violations": 0,
+    "rate": 1.0,
+    "rejected_parses": 2,
+    "generation_failures": 0
+  },
+  "samples": [
+    {
+      "id": "generated_01",
+      "source": "generated",
+      "parse_provider": "gemini",
+      "parse_model": "gemini-3.5-flash-lite",
+      "diff_provider": "nvidia",
+      "diff_model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+      "diff_prompt_version": "visual-v2-graph-context",
+      "parse": {
+        "nodes": {
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "edges": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        }
+      },
+      "parse_valid": true,
+      "parse_rejected": false,
+      "compose_valid": true,
+      "generation_failed": false,
+      "diff": {
+        "flagged": 0,
+        "judged": 0,
+        "real_errors": 0,
+        "phantom_claims": 0,
+        "unreviewed": 0,
+        "precision": null,
+        "uncertain": 1
+      },
+      "wiring_passed": true,
+      "errors": []
+    },
+    {
+      "id": "generated_02",
+      "source": "generated",
+      "parse_provider": "nvidia",
+      "parse_model": "minimaxai/minimax-m3.1-flash",
+      "diff_provider": "nvidia",
+      "diff_model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+      "diff_prompt_version": "visual-v2-graph-context",
+      "parse": {
+        "nodes": {
+          "tp": 3,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "edges": {
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        }
+      },
+      "parse_valid": true,
+      "parse_rejected": false,
+      "compose_valid": true,
+      "generation_failed": false,
+      "diff": {
+        "flagged": 0,
+        "judged": 0,
+        "real_errors": 0,
+        "phantom_claims": 0,
+        "unreviewed": 0,
+        "precision": null,
+        "uncertain": 0
+      },
+      "wiring_passed": true,
+      "errors": []
+    },
+    {
+      "id": "generated_03",
+      "source": "generated",
+      "parse_provider": "nvidia",
+      "parse_model": "minimaxai/minimax-m3.1-flash",
+      "diff_provider": "nvidia",
+      "diff_model": "minimaxai/minimax-m3.1-flash",
+      "diff_prompt_version": "visual-v2-graph-context",
+      "parse": {
+        "nodes": {
+          "tp": 5,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "edges": {
+          "tp": 3,
+          "fp": 0,
+          "fn": 2,
+          "precision": 1.0,
+          "recall": 0.6,
+          "f1": 0.75
+        }
+      },
+      "parse_valid": true,
+      "parse_rejected": false,
+      "compose_valid": true,
+      "generation_failed": false,
+      "diff": {
+        "flagged": 0,
+        "judged": 0,
+        "real_errors": 0,
+        "phantom_claims": 0,
+        "unreviewed": 0,
+        "precision": null,
+        "uncertain": 1
+      },
+      "wiring_passed": true,
+      "errors": []
+    },
+    {
+      "id": "generated_04",
+      "source": "generated",
+      "parse_provider": "nvidia",
+      "parse_model": "minimaxai/minimax-m3.1-flash",
+      "diff_provider": "nvidia",
+      "diff_model": "minimaxai/minimax-m3.1-flash",
+      "diff_prompt_version": "visual-v2-graph-context",
+      "parse": {
+        "nodes": {
+          "tp": 2,
+          "fp": 3,
+          "fn": 3,
+          "precision": 0.4,
+          "recall": 0.4,
+          "f1": 0.4
+        },
+        "edges": {
+          "tp": 1,
+          "fp": 3,
+          "fn": 4,
+          "precision": 0.25,
+          "recall": 0.2,
+          "f1": 0.2222222222222222
+        }
+      },
+      "parse_valid": true,
+      "parse_rejected": false,
+      "compose_valid": true,
+      "generation_failed": false,
+      "diff": {
+        "flagged": 0,
+        "judged": 0,
+        "real_errors": 0,
+        "phantom_claims": 0,
+        "unreviewed": 0,
+        "precision": null,
+        "uncertain": 0
+      },
+      "wiring_passed": true,
+      "errors": []
+    },
+    {
+      "id": "generated_05",
+      "source": "generated",
+      "parse_provider": "nvidia",
+      "parse_model": "minimaxai/minimax-m3.1-flash",
+      "diff_provider": "nvidia",
+      "diff_model": "minimaxai/minimax-m3.1-flash",
+      "diff_prompt_version": "visual-v2-graph-context",
+      "parse": {
+        "nodes": {
+          "tp": 3,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "edges": {
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        }
+      },
+      "parse_valid": true,
+      "parse_rejected": false,
+      "compose_valid": true,
+      "generation_failed": false,
+      "diff": {
+        "flagged": 0,
+        "judged": 0,
+        "real_errors": 0,
+        "phantom_claims": 0,
+        "unreviewed": 0,
+        "precision": null,
+        "uncertain": 0
+      },
+      "wiring_passed": true,
+      "errors": []
+    },
+    {
+      "id": "generated_06",
+      "source": "generated",
+      "parse_provider": "nvidia",
+      "parse_model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+      "diff_provider": "nvidia",
+      "diff_model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+      "diff_prompt_version": "visual-v2-graph-context",
+      "parse": {
+        "nodes": {
+          "tp": 3,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "edges": {
+          "tp": 2,
+          "fp": 1,
+          "fn": 1,
+          "precision": 0.6666666666666666,
+          "recall": 0.6666666666666666,
+          "f1": 0.6666666666666666
+        }
+      },
+      "parse_valid": true,
+      "parse_rejected": false,
+      "compose_valid": true,
+      "generation_failed": false,
+      "diff": {
+        "flagged": 0,
+        "judged": 0,
+        "real_errors": 0,
+        "phantom_claims": 0,
+        "unreviewed": 0,
+        "precision": null,
+        "uncertain": 1
+      },
+      "wiring_passed": true,
+      "errors": []
+    },
+    {
+      "id": "generated_07",
+      "source": "generated",
+      "parse_provider": "nvidia",
+      "parse_model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+      "diff_provider": null,
+      "diff_model": null,
+      "diff_prompt_version": null,
+      "parse": {
+        "nodes": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 4,
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "edges": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 3,
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0
+        }
+      },
+      "parse_valid": false,
+      "parse_rejected": true,
+      "compose_valid": null,
+      "generation_failed": false,
+      "diff": null,
+      "wiring_passed": null,
+      "errors": [
+        "GraphParseError"
+      ]
+    },
+    {
+      "id": "generated_08",
+      "source": "generated",
+      "parse_provider": "nvidia",
+      "parse_model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+      "diff_provider": "nvidia",
+      "diff_model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+      "diff_prompt_version": "visual-v2-graph-context",
+      "parse": {
+        "nodes": {
+          "tp": 5,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "edges": {
+          "tp": 3,
+          "fp": 1,
+          "fn": 2,
+          "precision": 0.75,
+          "recall": 0.6,
+          "f1": 0.6666666666666666
+        }
+      },
+      "parse_valid": true,
+      "parse_rejected": false,
+      "compose_valid": true,
+      "generation_failed": false,
+      "diff": {
+        "flagged": 2,
+        "judged": 2,
+        "real_errors": 0,
+        "phantom_claims": 2,
+        "unreviewed": 0,
+        "precision": 0.0,
+        "uncertain": 1
+      },
+      "wiring_passed": true,
+      "errors": []
+    },
+    {
+      "id": "generated_09",
+      "source": "generated",
+      "parse_provider": "nvidia",
+      "parse_model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+      "diff_provider": "nvidia",
+      "diff_model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+      "diff_prompt_version": "visual-v2-graph-context",
+      "parse": {
+        "nodes": {
+          "tp": 3,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "edges": {
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        }
+      },
+      "parse_valid": true,
+      "parse_rejected": false,
+      "compose_valid": true,
+      "generation_failed": false,
+      "diff": {
+        "flagged": 0,
+        "judged": 0,
+        "real_errors": 0,
+        "phantom_claims": 0,
+        "unreviewed": 0,
+        "precision": null,
+        "uncertain": 1
+      },
+      "wiring_passed": true,
+      "errors": []
+    },
+    {
+      "id": "generated_10",
+      "source": "generated",
+      "parse_provider": "nvidia",
+      "parse_model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+      "diff_provider": "nvidia",
+      "diff_model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+      "diff_prompt_version": "visual-v2-graph-context",
+      "parse": {
+        "nodes": {
+          "tp": 3,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "edges": {
+          "tp": 2,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.6666666666666666,
+          "recall": 1.0,
+          "f1": 0.8
+        }
+      },
+      "parse_valid": true,
+      "parse_rejected": false,
+      "compose_valid": true,
+      "generation_failed": false,
+      "diff": {
+        "flagged": 0,
+        "judged": 0,
+        "real_errors": 0,
+        "phantom_claims": 0,
+        "unreviewed": 0,
+        "precision": null,
+        "uncertain": 1
+      },
+      "wiring_passed": true,
+      "errors": []
+    },
+    {
+      "id": "generated_11",
+      "source": "generated",
+      "parse_provider": "nvidia",
+      "parse_model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+      "diff_provider": "nvidia",
+      "diff_model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+      "diff_prompt_version": "visual-v2-graph-context",
+      "parse": {
+        "nodes": {
+          "tp": 5,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "edges": {
+          "tp": 4,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.8,
+          "recall": 1.0,
+          "f1": 0.8888888888888888
+        }
+      },
+      "parse_valid": true,
+      "parse_rejected": false,
+      "compose_valid": true,
+      "generation_failed": false,
+      "diff": {
+        "flagged": 2,
+        "judged": 2,
+        "real_errors": 0,
+        "phantom_claims": 2,
+        "unreviewed": 0,
+        "precision": 0.0,
+        "uncertain": 1
+      },
+      "wiring_passed": true,
+      "errors": []
+    },
+    {
+      "id": "generated_12",
+      "source": "generated",
+      "parse_provider": "nvidia",
+      "parse_model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+      "diff_provider": "nvidia",
+      "diff_model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+      "diff_prompt_version": "visual-v2-graph-context",
+      "parse": {
+        "nodes": {
+          "tp": 2,
+          "fp": 3,
+          "fn": 3,
+          "precision": 0.4,
+          "recall": 0.4,
+          "f1": 0.4
+        },
+        "edges": {
+          "tp": 0,
+          "fp": 5,
+          "fn": 6,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        }
+      },
+      "parse_valid": true,
+      "parse_rejected": false,
+      "compose_valid": true,
+      "generation_failed": false,
+      "diff": {
+        "flagged": 0,
+        "judged": 0,
+        "real_errors": 0,
+        "phantom_claims": 0,
+        "unreviewed": 0,
+        "precision": null,
+        "uncertain": 1
+      },
+      "wiring_passed": true,
+      "errors": []
+    },
+    {
+      "id": "generated_13",
+      "source": "generated",
+      "parse_provider": "nvidia",
+      "parse_model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+      "diff_provider": "nvidia",
+      "diff_model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+      "diff_prompt_version": "visual-v2-graph-context",
+      "parse": {
+        "nodes": {
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "edges": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        }
+      },
+      "parse_valid": true,
+      "parse_rejected": false,
+      "compose_valid": true,
+      "generation_failed": false,
+      "diff": {
+        "flagged": 0,
+        "judged": 0,
+        "real_errors": 0,
+        "phantom_claims": 0,
+        "unreviewed": 0,
+        "precision": null,
+        "uncertain": 1
+      },
+      "wiring_passed": true,
+      "errors": []
+    },
+    {
+      "id": "generated_14",
+      "source": "generated",
+      "parse_provider": "nvidia",
+      "parse_model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+      "diff_provider": "nvidia",
+      "diff_model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+      "diff_prompt_version": "visual-v2-graph-context",
+      "parse": {
+        "nodes": {
+          "tp": 3,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "edges": {
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        }
+      },
+      "parse_valid": true,
+      "parse_rejected": false,
+      "compose_valid": true,
+      "generation_failed": false,
+      "diff": {
+        "flagged": 0,
+        "judged": 0,
+        "real_errors": 0,
+        "phantom_claims": 0,
+        "unreviewed": 0,
+        "precision": null,
+        "uncertain": 0
+      },
+      "wiring_passed": true,
+      "errors": []
+    },
+    {
+      "id": "generated_15",
+      "source": "generated",
+      "parse_provider": "nvidia",
+      "parse_model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+      "diff_provider": "nvidia",
+      "diff_model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+      "diff_prompt_version": "visual-v2-graph-context",
+      "parse": {
+        "nodes": {
+          "tp": 5,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "edges": {
+          "tp": 2,
+          "fp": 4,
+          "fn": 3,
+          "precision": 0.3333333333333333,
+          "recall": 0.4,
+          "f1": 0.36363636363636365
+        }
+      },
+      "parse_valid": true,
+      "parse_rejected": false,
+      "compose_valid": true,
+      "generation_failed": false,
+      "diff": {
+        "flagged": 6,
+        "judged": 6,
+        "real_errors": 4,
+        "phantom_claims": 2,
+        "unreviewed": 0,
+        "precision": 0.6666666666666666,
+        "uncertain": 1
+      },
+      "wiring_passed": true,
+      "errors": []
+    },
+    {
+      "id": "mined_itwin_system_context",
+      "source": "mined",
+      "parse_provider": "nvidia",
+      "parse_model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+      "diff_provider": "nvidia",
+      "diff_model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+      "diff_prompt_version": "visual-v2-graph-context",
+      "parse": {
+        "nodes": {
+          "tp": 4,
+          "fp": 5,
+          "fn": 0,
+          "precision": 0.4444444444444444,
+          "recall": 1.0,
+          "f1": 0.6153846153846154
+        },
+        "edges": {
+          "tp": 3,
+          "fp": 5,
+          "fn": 0,
+          "precision": 0.375,
+          "recall": 1.0,
+          "f1": 0.5454545454545454
+        }
+      },
+      "parse_valid": true,
+      "parse_rejected": false,
+      "compose_valid": true,
+      "generation_failed": false,
+      "diff": {
+        "flagged": 0,
+        "judged": 0,
+        "real_errors": 0,
+        "phantom_claims": 0,
+        "unreviewed": 0,
+        "precision": null,
+        "uncertain": 1
+      },
+      "wiring_passed": true,
+      "errors": []
+    },
+    {
+      "id": "mined_itwin_qa_workflow",
+      "source": "mined",
+      "parse_provider": "nvidia",
+      "parse_model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+      "diff_provider": "nvidia",
+      "diff_model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+      "diff_prompt_version": "visual-v2-graph-context",
+      "parse": {
+        "nodes": {
+          "tp": 6,
+          "fp": 4,
+          "fn": 1,
+          "precision": 0.6,
+          "recall": 0.8571428571428571,
+          "f1": 0.7058823529411765
+        },
+        "edges": {
+          "tp": 3,
+          "fp": 9,
+          "fn": 4,
+          "precision": 0.25,
+          "recall": 0.42857142857142855,
+          "f1": 0.3157894736842105
+        }
+      },
+      "parse_valid": true,
+      "parse_rejected": false,
+      "compose_valid": true,
+      "generation_failed": false,
+      "diff": {
+        "flagged": 0,
+        "judged": 0,
+        "real_errors": 0,
+        "phantom_claims": 0,
+        "unreviewed": 0,
+        "precision": null,
+        "uncertain": 2
+      },
+      "wiring_passed": true,
+      "errors": []
+    },
+    {
+      "id": "mined_kapil_file_ingestion",
+      "source": "mined",
+      "parse_provider": "nvidia",
+      "parse_model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+      "diff_provider": null,
+      "diff_model": null,
+      "diff_prompt_version": null,
+      "parse": {
+        "nodes": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 6,
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "edges": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 5,
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0
+        }
+      },
+      "parse_valid": false,
+      "parse_rejected": true,
+      "compose_valid": null,
+      "generation_failed": false,
+      "diff": null,
+      "wiring_passed": null,
+      "errors": [
+        "GraphParseError"
+      ]
+    },
+    {
+      "id": "mined_router_mpp",
+      "source": "mined",
+      "parse_provider": "nvidia",
+      "parse_model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+      "diff_provider": "nvidia",
+      "diff_model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+      "diff_prompt_version": "visual-v2-graph-context",
+      "parse": {
+        "nodes": {
+          "tp": 0,
+          "fp": 4,
+          "fn": 2,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "edges": {
+          "tp": 0,
+          "fp": 3,
+          "fn": 2,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        }
+      },
+      "parse_valid": true,
+      "parse_rejected": false,
+      "compose_valid": true,
+      "generation_failed": false,
+      "diff": {
+        "flagged": 0,
+        "judged": 0,
+        "real_errors": 0,
+        "phantom_claims": 0,
+        "unreviewed": 0,
+        "precision": null,
+        "uncertain": 3
+      },
+      "wiring_passed": true,
+      "errors": []
+    },
+    {
+      "id": "mined_teleprompter_architecture",
+      "source": "mined",
+      "parse_provider": "nvidia",
+      "parse_model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+      "diff_provider": "nvidia",
+      "diff_model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+      "diff_prompt_version": "visual-v2-graph-context",
+      "parse": {
+        "nodes": {
+          "tp": 2,
+          "fp": 6,
+          "fn": 0,
+          "precision": 0.25,
+          "recall": 1.0,
+          "f1": 0.4
+        },
+        "edges": {
+          "tp": 0,
+          "fp": 7,
+          "fn": 2,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        }
+      },
+      "parse_valid": true,
+      "parse_rejected": false,
+      "compose_valid": true,
+      "generation_failed": false,
+      "diff": {
+        "flagged": 0,
+        "judged": 0,
+        "real_errors": 0,
+        "phantom_claims": 0,
+        "unreviewed": 0,
+        "precision": null,
+        "uncertain": 1
+      },
+      "wiring_passed": true,
+      "errors": []
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "recorded_at": "2026-12-04T07:54:55.111168+00:00",
+  "tests": {
+    "passed": 174,
+    "duration_seconds": 18.19,
+    "live_api_calls": false
+  },
+  "lint": "passed",
+  "format": "passed",
+  "compile_src_eval": "passed",
+  "git_diff_check": "passed",
+  "local_markdown_links": "passed",
+  "configured_api_key_values_in_versionable_files": 0,
+  "baseline_replay": {
+    "complete": true,
+    "pinned_diff_version": "visual-v2-graph-context",
+    "recorded_wiring_required": true,
+    "matches_original_report": true,
+    "canonical_sha256": "c7c88775374ee55e29d94e15e5976ae4789d80c94eb3a3c0a20cb656c98d88b9"
+  },
+  "legacy_omni_replay_matches": true,
+  "legacy_controlled_replays": {
+    "flash_lite_precision": 0.5,
+    "v2_glm_precision": 1.0
+  },
+  "frozen_comparison_replay": "passed",
+  "cohorts": {
+    "minimax": {
+      "complete": true,
+      "parse_complete": true,
+      "measured": 7,
+      "planned": 7,
+      "pending": []
+    },
+    "glm": {
+      "complete": false,
+      "parse_complete": false,
+      "measured": 2,
+      "planned": 7,
+      "pending": [
+        "generated_07",
+        "generated_12",
+        "generated_15",
+        "mined_router_mpp",
+        "mined_kapil_file_ingestion"
+      ]
+    }
+  },
+  "live_experiment_limits": [
+    "Initial MiniMax HTTP 429 stopped collection; explicit same-model retry after cooldown succeeded",
+    "GLM sample 04 diff, new structured controlled check and next parse-only request timed out",
+    "No quota increase, automatic 429 retry or fallback substitution",
+    "Seven selected known-failure/control cases are not a random holdout",
+    "Structured claim adjudication was performed by Codex, not an independent human reviewer"
+  ],
+  "new_live_docker_runs": 0,
+  "remote_ci_run": false
+}

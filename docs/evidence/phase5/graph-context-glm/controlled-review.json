@@ -1,0 +1,28 @@
+{
+  "diff_sha256": "01cae398872bb1cf419e3b4de2c1beab408fd825f3a0145d6abf0ead9e44096e",
+  "reviewer": "Codex: source PNG, canonical injected graph, and programmatic ground truth adjudication. Independent human review not claimed.",
+  "verdicts": [
+    {
+      "category": "missed_nodes",
+      "index": 0,
+      "text": "Primary Store (postgres)",
+      "real_error": true,
+      "note": "Source generated_02 PNG and ground truth contain Primary Store (postgres); the injected graph omits it."
+    },
+    {
+      "category": "misread_arrows",
+      "index": 0,
+      "text": "Original draws an arrow labeled 'http-call' from 'Web API' to 'Worker API 2' (arrowhead pointing into 'Worker API 2'); the canonical graph contains only the opposite edge 'Worker API 2' -> 'Web API' (http-call), so the direction is reversed.",
+      "real_error": true,
+      "note": "The source PNG arrowhead points Web API -> Worker API 2 (http-call). The injected graph contains only Worker API 2 -> Web API, proving the flagged reversal."
+    },
+    {
+      "category": "misread_arrows",
+      "index": 1,
+      "text": "Original draws an arrow labeled 'db-connection' from 'Worker API 2' to 'Primary Store' (arrowhead pointing into 'Primary Store'); the canonical graph has no 'Worker API 2' -> 'Primary Store' db-connection edge.",
+      "real_error": true,
+      "note": "Ground truth has Worker API 2 -> Primary Store (db-connection); removing Primary Store removed this edge in the injected graph."
+    }
+  ],
+  "missed_known_errors": []
+}

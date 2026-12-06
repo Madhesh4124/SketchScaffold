@@ -1,0 +1,130 @@
+{
+  "version": 1,
+  "sample_id": "generated_06",
+  "provenance": "live",
+  "evidence": "eval.collect",
+  "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+  "provider": "nvidia",
+  "captured_at": "2026-12-04T06:12:42.442162+00:00",
+  "image_sha256": "ebda278195eb5af62ecbfee9374e5ab135c5dcf12f937ed8ee30f3f82f4dd7e4",
+  "ground_truth_sha256": "5ccb2dba666be0deb3a47483a44299e01f16b35ed48352ec09a80bd0f452a277",
+  "parsed_graph": {
+    "nodes": [
+      {
+        "id": "web_api",
+        "label": "Web API",
+        "kind": "fastapi"
+      },
+      {
+        "id": "worker_api_6",
+        "label": "Worker API 6",
+        "kind": "fastapi"
+      },
+      {
+        "id": "primary_store",
+        "label": "Primary Store",
+        "kind": "postgres"
+      }
+    ],
+    "edges": [
+      {
+        "source": "web_api",
+        "target": "worker_api_6",
+        "type": "http-call"
+      },
+      {
+        "source": "worker_api_6",
+        "target": "primary_store",
+        "type": "db-connection"
+      },
+      {
+        "source": "worker_api_6",
+        "target": "primary_store",
+        "type": "tcp-dep"
+      }
+    ]
+  },
+  "parse_error": null,
+  "diff": {
+    "graph_sha256": "45bd4cdf14ef4a88760b4570d899a6b9e29bf5ebe1c6c83e86cda904b1242554",
+    "rendered_png_sha256": "b86e739746c782097b270c75db4862f6c73944e0fec2b20fc8e6f44deaff2e2c",
+    "renderer": "graphviz-v1",
+    "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+    "provider": "nvidia",
+    "prompt_version": "visual-v2-graph-context",
+    "report": {
+      "missed_nodes": [],
+      "extra_nodes": [],
+      "misread_arrows": [],
+      "uncertain_observations": [
+        "The original sketch shows a curved arrow labeled \"tcp-dep\" from \"Worker API 6\" to \"Primary Store\", which matches the canonical graph's second \"tcp-dep\" edge. However, the original sketch also shows a curved arrow labeled \"top-dep\" from \"Web API\" to \"Primary Store\", which is not present in the canonical graph. This may indicate an extra dependency that was omitted or misinterpreted during parsing."
+      ],
+      "summary": "The original sketch includes a \"top-dep\" arrow from \"Web API\" to \"Primary Store\" that is not present in the canonical graph. All other nodes and edges appear consistent between the original and the canonical representation."
+    }
+  },
+  "wiring": {
+    "graph_sha256": "45bd4cdf14ef4a88760b4570d899a6b9e29bf5ebe1c6c83e86cda904b1242554",
+    "compose_sha256": "fe915c0198a4a31100ee47def4b2da14473d89fd43df7b9afb64b6a1ea609940",
+    "report": {
+      "status": "Compose wiring validated",
+      "edges": [
+        {
+          "source": "web_api",
+          "target": "worker_api_6",
+          "type": "http-call",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "source": "worker_api_6",
+          "target": "primary_store",
+          "type": "db-connection",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "source": "worker_api_6",
+          "target": "primary_store",
+          "type": "tcp-dep",
+          "ok": true,
+          "detail": ""
+        }
+      ],
+      "logs": "web_api-1        | 2026-12-04T06:12:57.167037239Z INFO:     Started server process [1]\nweb_api-1        | 2026-12-04T06:12:57.167096305Z INFO:     Waiting for application startup.\nweb_api-1        | 2026-12-04T06:12:57.266129924Z INFO:     Application startup complete.\nweb_api-1        | 2026-12-04T06:12:57.269186044Z INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)\nweb_api-1        | 2026-12-04T06:12:57.272476897Z HTTP Request: GET http://worker_api_6:8000/health \"HTTP/1.1 200 OK\"\nweb_api-1        | 2026-12-04T06:12:57.273274136Z SKETCHSCAFFOLD_WIRE_RESULT {\"ok\": true, \"source\": \"web_api\", \"target\": \"worker_api_6\", \"type\": \"http-call\"}\nweb_api-1        | 2026-12-04T06:13:00.067084765Z INFO:     127.0.0.1:43418 - \"GET /health HTTP/1.1\" 200 OK\nprimary_store-1  | 2026-12-04T06:12:55.334628757Z chmod: changing permissions of '/var/run/postgresql': Operation not permitted\nprimary_store-1  | 2026-12-04T06:12:55.474349104Z The files belonging to this database system will be owned by user \"postgres\".\nprimary_store-1  | 2026-12-04T06:12:55.474371601Z This user must also own the server process.\nprimary_store-1  | 2026-12-04T06:12:55.474373539Z \nprimary_store-1  | 2026-12-04T06:12:55.477132697Z The database cluster will be initialized with locale \"en_US.utf8\".\nprimary_store-1  | 2026-12-04T06:12:55.477147830Z The default database encoding has accordingly been set to \"UTF8\".\nprimary_store-1  | 2026-12-04T06:12:55.477148762Z The default text search configuration will be set to \"english\".\nprimary_store-1  | 2026-12-04T06:12:55.477149892Z \nprimary_store-1  | 2026-12-04T06:12:55.477150518Z Data page checksums are disabled.\nprimary_store-1  | 2026-12-04T06:12:55.477151887Z \nprimary_store-1  | 2026-12-04T06:12:55.477152451Z fixing permissions on existing directory /data ... ok\nprimary_store-1  | 2026-12-04T06:12:55.477153071Z creating subdirectories ... ok\nprimary_store-1  | 2026-12-04T06:12:55.477313781Z selecting dynamic shared memory implementation ... posix\nprimary_store-1  | 2026-12-04T06:12:55.493190177Z selecting default \"max_connections\" ... 100\nprimary_store-1  | 2026-12-04T06:12:55.553656077Z selecting default \"shared_buffers\" ... 128MB\nprimary_store-1  | 2026-12-04T06:12:55.568536386Z selecting default time zone ... Etc/UTC\nprimary_store-1  | 2026-12-04T06:12:55.571264492Z creating configuration files ... ok\nprimary_store-1  | 2026-12-04T06:12:55.785829846Z running bootstrap script ... ok\nprimary_store-1  | 2026-12-04T06:12:56.443395531Z performing post-bootstrap initialization ... ok\nprimary_store-1  | 2026-12-04T06:12:56.446993114Z initdb: warning: enabling \"trust\" authentication for local connections\nprimary_store-1  | 2026-12-04T06:12:56.447027269Z initdb: hint: You can change this by editing pg_hba.conf or using the option -A, or --auth-local and --auth-host, the next time you run initdb.\nprimary_store-1  | 2026-12-04T06:12:56.447072484Z syncing data to disk ... ok\nprimary_store-1  | 2026-12-04T06:12:56.447089931Z \nprimary_store-1  | 2026-12-04T06:12:56.447091513Z \nprimary_store-1  | 2026-12-04T06:12:56.447092961Z Success. You can now start the database server using:\nprimary_store-1  | 2026-12-04T06:12:56.447094297Z \nprimary_store-1  | 2026-12-04T06:12:56.447095363Z     pg_ctl -D /data -l logfile start\nprimary_store-1  | 2026-12-04T06:12:56.447097423Z \nprimary_store-1  | 2026-12-04T06:12:56.482278207Z waiting for server to start....2026-12-04 06:12:56.482 UTC [35] LOG:  starting PostgreSQL 17.2 (Debian 17.2-1.pgdg120+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 12.2.0-14) 12.2.0, 64-bit\nprimary_store-1  | 2026-12-04T06:12:56.482293927Z 2026-12-04 06:12:56.482 UTC [35] LOG:  listening on Unix socket \"/var/run/postgresql/.s.PGSQL.5432\"\nprimary_store-1  | 2026-12-04T06:12:56.483516892Z 2026-12-04 06:12:56.483 UTC [38] LOG:  database system was shut down at 2026-12-04 06:12:56 UTC\nprimary_store-1  | 2026-12-04T06:12:56.485793133Z 2026-12-04 06:12:56.485 UTC [35] LOG:  database system is ready to accept connections\nprimary_store-1  | 2026-12-04T06:12:56.568701611Z  done\nprimary_store-1  | 2026-12-04T06:12:56.568720176Z server started\nprimary_store-1  | 2026-12-04T06:12:56.684842116Z CREATE DATABASE\nprimary_store-1  | 2026-12-04T06:12:56.685277678Z \nprimary_store-1  | 2026-12-04T06:12:56.685284436Z \nprimary_store-1  | 2026-12-04T06:12:56.685286107Z /usr/local/bin/docker-entrypoint.sh: ignoring /docker-entrypoint-initdb.d/*\nprimary_store-1  | 2026-12-04T06:12:56.685289346Z \nprimary_store-1  | 2026-12-04T06:12:56.686542200Z waiting for server to shut down....2026-12-04 06:12:56.686 UTC [35] LOG:  received fast shutdown request\nprimary_store-1  | 2026-12-04T06:12:56.686613202Z 2026-12-04 06:12:56.686 UTC [35] LOG:  aborting any active transactions\nprimary_store-1  | 2026-12-04T06:12:56.742855691Z 2026-12-04 06:12:56.742 UTC [35] LOG:  background worker \"logical replication launcher\" (PID 41) exited with exit code 1\nprimary_store-1  | 2026-12-04T06:12:56.743382026Z 2026-12-04 06:12:56.743 UTC [36] LOG:  shutting down\nprimary_store-1  | 2026-12-04T06:12:56.743391412Z 2026-12-04 06:12:56.743 UTC [36] LOG:  checkpoint starting: shutdown immediate\nprimary_store-1  | 2026-12-04T06:12:56.747670703Z 2026-12-04 06:12:56.747 UTC [36] LOG:  checkpoint complete: wrote 921 buffers (5.6%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.004 s, sync=0.001 s, total=0.005 s; sync files=301, longest=0.001 s, average=0.000 s; distance=4238 kB, estimate=4238 kB; lsn=0/1908980, redo lsn=0/1908980\nprimary_store-1  | 2026-12-04T06:12:56.750884169Z 2026-12-04 06:12:56.750 UTC [35] LOG:  database system is shut down\nprimary_store-1  | 2026-12-04T06:12:56.786745424Z  done\nprimary_store-1  | 2026-12-04T06:12:56.786762717Z server stopped\nprimary_store-1  | 2026-12-04T06:12:56.788241664Z \nprimary_store-1  | 2026-12-04T06:12:56.788247191Z PostgreSQL init process complete; ready for start up.\nprimary_store-1  | 2026-12-04T06:12:56.788248658Z \nprimary_store-1  | 2026-12-04T06:12:56.802703651Z 2026-12-04 06:12:56.802 UTC [1] LOG:  starting PostgreSQL 17.2 (Debian 17.2-1.pgdg120+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 12.2.0-14) 12.2.0, 64-bit\nprimary_store-1  | 2026-12-04T06:12:56.803139584Z 2026-12-04 06:12:56.803 UTC [1] LOG:  listening on IPv4 address \"0.0.0.0\", port 5432\nprimary_store-1  | 2026-12-04T06:12:56.803150781Z 2026-12-04 06:12:56.803 UTC [1] LOG:  listening on IPv6 address \"::\", port 5432\nprimary_store-1  | 2026-12-04T06:12:56.803153046Z 2026-12-04 06:12:56.803 UTC [1] LOG:  listening on Unix socket \"/var/run/postgresql/.s.PGSQL.5432\"\nprimary_store-1  | 2026-12-04T06:12:56.804754722Z 2026-12-04 06:12:56.804 UTC [51] LOG:  database system was shut down at 2026-12-04 06:12:56 UTC\nprimary_store-1  | 2026-12-04T06:12:56.809660022Z 2026-12-04 06:12:56.809 UTC [1] LOG:  database system is ready to accept connections\nworker_api_6-1   | 2026-12-04T06:12:57.209608392Z INFO:     Started server process [1]\nworker_api_6-1   | 2026-12-04T06:12:57.209642308Z INFO:     Waiting for application startup.\nworker_api_6-1   | 2026-12-04T06:12:57.213101760Z INFO:     Application startup complete.\nworker_api_6-1   | 2026-12-04T06:12:57.213532988Z INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)\nworker_api_6-1   | 2026-12-04T06:12:57.222103441Z SKETCHSCAFFOLD_WIRE_RESULT {\"ok\": true, \"source\": \"worker_api_6\", \"target\": \"primary_store\", \"type\": \"tcp-dep\"}\nworker_api_6-1   | 2026-12-04T06:12:57.230896060Z SKETCHSCAFFOLD_WIRE_RESULT {\"ok\": true, \"source\": \"worker_api_6\", \"target\": \"primary_store\", \"type\": \"db-connection\"}\nworker_api_6-1   | 2026-12-04T06:12:57.271599811Z INFO:     172.20.0.2:39600 - \"GET /health HTTP/1.1\" 200 OK\nworker_api_6-1   | 2026-12-04T06:13:00.418652330Z INFO:     127.0.0.1:43426 - \"GET /health HTTP/1.1\" 200 OK\n",
+      "duration_seconds": 7.719
+    }
+  },
+  "attempts": [
+    {
+      "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+      "provider": "nvidia",
+      "response": "{\n  \"nodes\": [\n    {\n      \"id\": \"web_api\",\n      \"label\": \"Web API\",\n      \"kind\": \"fastapi\"\n    },\n    {\n      \"id\": \"worker_api_6\",\n      \"label\": \"Worker API 6\",\n      \"kind\": \"fastapi\"\n    },\n    {\n      \"id\": \"primary_store\",\n      \"label\": \"Primary Store\",\n      \"kind\": \"postgres\"\n    }\n  ],\n  \"edges\": [\n    {\n      \"source\": \"web_api\",\n      \"target\": \"worker_api_6\",\n      \"type\": \"http-call\"\n    },\n    {\n      \"source\": \"worker_api_6\",\n      \"target\": \"primary_store\",\n      \"type\": \"db-connection\"\n    },\n    {\n      \"source\": \"primary_store\",\n      \"target\": \"worker_api_6\",\n      \"type\": \"tcp-dep\"\n    }\n  ]\n}",
+      "image_sha256": [
+        "ebda278195eb5af62ecbfee9374e5ab135c5dcf12f937ed8ee30f3f82f4dd7e4"
+      ],
+      "schema_sha256": "76367bc802549a0c3fa57a9fd0c307e45eff15230d44dac233dabcd3bc9c5695",
+      "prompt_sha256": "ec8a66ca0fe1536210f47311d2319afba2b1572dbe94a2fec6c2d81c51be2e92"
+    },
+    {
+      "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+      "provider": "nvidia",
+      "response": "{\n  \"nodes\": [\n    {\n      \"id\": \"web_api\",\n      \"label\": \"Web API\",\n      \"kind\": \"fastapi\"\n    },\n    {\n      \"id\": \"worker_api_6\",\n      \"label\": \"Worker API 6\",\n      \"kind\": \"fastapi\"\n    },\n    {\n      \"id\": \"primary_store\",\n      \"label\": \"Primary Store\",\n      \"kind\": \"postgres\"\n    }\n  ],\n  \"edges\": [\n    {\n      \"source\": \"web_api\",\n      \"target\": \"worker_api_6\",\n      \"type\": \"http-call\"\n    },\n    {\n      \"source\": \"worker_api_6\",\n      \"target\": \"primary_store\",\n      \"type\": \"db-connection\"\n    },\n    {\n      \"source\": \"worker_api_6\",\n      \"target\": \"primary_store\",\n      \"type\": \"tcp-dep\"\n    }\n  ]\n}",
+      "image_sha256": [
+        "ebda278195eb5af62ecbfee9374e5ab135c5dcf12f937ed8ee30f3f82f4dd7e4"
+      ],
+      "schema_sha256": "76367bc802549a0c3fa57a9fd0c307e45eff15230d44dac233dabcd3bc9c5695",
+      "prompt_sha256": "e7372ec06493b19d1942d0e17d3d87fd58f5e0e514ef41a5fadad1e484c0b945"
+    },
+    {
+      "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+      "provider": "nvidia",
+      "response": "{\n  \"missed_nodes\": [],\n  \"extra_nodes\": [],\n  \"misread_arrows\": [],\n  \"uncertain_observations\": [\n    \"The original sketch shows a curved arrow labeled \\\"tcp-dep\\\" from \\\"Worker API 6\\\" to \\\"Primary Store\\\", which matches the canonical graph's second \\\"tcp-dep\\\" edge. However, the original sketch also shows a curved arrow labeled \\\"top-dep\\\" from \\\"Web API\\\" to \\\"Primary Store\\\", which is not present in the canonical graph. This may indicate an extra dependency that was omitted or misinterpreted during parsing.\"\n  ],\n  \"summary\": \"The original sketch includes a \\\"top-dep\\\" arrow from \\\"Web API\\\" to \\\"Primary Store\\\" that is not present in the canonical graph. All other nodes and edges appear consistent between the original and the canonical representation.\"\n}",
+      "image_sha256": [
+        "ebda278195eb5af62ecbfee9374e5ab135c5dcf12f937ed8ee30f3f82f4dd7e4",
+        "b86e739746c782097b270c75db4862f6c73944e0fec2b20fc8e6f44deaff2e2c"
+      ],
+      "schema_sha256": "b662650b878dd3738a62674f5022f70896d8cab6911c9ce2c505449c81535321",
+      "prompt_sha256": "92d389f0889f8ab2d19e972773dcb5340861d12a001fb8ce443c7c1a378a0973"
+    }
+  ]
+}

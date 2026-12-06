@@ -1,0 +1,48 @@
+{
+  "diff_sha256": "b4926891115077008d7218a58de9b2c8dd75b447269eee95a91739c070883914",
+  "reviewer": "",
+  "verdicts": [
+    {
+      "category": "misread_arrows",
+      "index": 0,
+      "text": "Web API fastapi \u2192 Profile API 15 fastapi (http-call)",
+      "real_error": null,
+      "note": ""
+    },
+    {
+      "category": "misread_arrows",
+      "index": 1,
+      "text": "Worker API 15 fastapi \u2192 Profile API 15 fastapi (http-call)",
+      "real_error": null,
+      "note": ""
+    },
+    {
+      "category": "misread_arrows",
+      "index": 2,
+      "text": "Profile API 15 fastapi \u2192 Session Cache redis (tcp-dep)",
+      "real_error": null,
+      "note": ""
+    },
+    {
+      "category": "misread_arrows",
+      "index": 3,
+      "text": "Web API fastapi \u2192 Session Cache redis (tcp-dep)",
+      "real_error": null,
+      "note": ""
+    },
+    {
+      "category": "misread_arrows",
+      "index": 4,
+      "text": "Profile API 15 fastapi \u2192 Primary Store postgres (db-connection)",
+      "real_error": null,
+      "note": ""
+    },
+    {
+      "category": "misread_arrows",
+      "index": 5,
+      "text": "Worker API 15 fastapi \u2192 Primary Store postgres (db-connection)",
+      "real_error": null,
+      "note": ""
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "diff_sha256": "8058ab1593ea15bd7ce3caefaa0636b28c28dfe31fd35007f18ef90adf09bae6",
+  "reviewer": "",
+  "verdicts": [
+    {
+      "category": "misread_arrows",
+      "index": 0,
+      "text": "The original http-call arrow from Worker API 3 to Profile API 3 is missing in the rendering.",
+      "real_error": null,
+      "note": ""
+    },
+    {
+      "category": "misread_arrows",
+      "index": 1,
+      "text": "The original http-call arrow from Web API to Worker API 3 is rendered in the reverse direction, from Worker API 3 to Web API.",
+      "real_error": null,
+      "note": ""
+    },
+    {
+      "category": "misread_arrows",
+      "index": 2,
+      "text": "The original tcp-dep arrow from Profile API 3 to Session Cache is missing in the rendering.",
+      "real_error": null,
+      "note": ""
+    },
+    {
+      "category": "misread_arrows",
+      "index": 3,
+      "text": "The original db-connection arrow from Session Cache to Primary Store is missing in the rendering.",
+      "real_error": null,
+      "note": ""
+    }
+  ]
+}

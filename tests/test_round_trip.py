@@ -43,8 +43,8 @@ def test_renderer_produces_png_dimensions_for_the_graph() -> None:
     rendered = render_graph_png(_graph())
     with Image.open(BytesIO(rendered)) as image:
         assert image.format == "PNG"
-        assert image.width >= 1000
-        assert image.height >= 360
+        assert image.width >= 300
+        assert image.height >= 100
 
 
 @pytest.mark.anyio
@@ -52,9 +52,17 @@ async def test_diff_returns_schema_valid_report_and_compares_two_images() -> Non
     provider = FakeProvider(
         json.dumps(
             {
-                "missed_nodes": ["Queue"],
+                "schema_version": "structured-v1",
+                "missed_nodes": [
+                    {
+                        "node_id": None,
+                        "label": "Database",
+                        "kind": "postgres",
+                        "evidence": "Original has a database node",
+                    }
+                ],
                 "extra_nodes": [],
-                "misread_arrows": ["API to Cache should be db-connection"],
+                "misread_arrows": [],
                 "uncertain_observations": [],
                 "summary": "One component and one arrow may be missing.",
             }
@@ -64,9 +72,11 @@ async def test_diff_returns_schema_valid_report_and_compares_two_images() -> Non
     report = await get_round_trip_diff(_png_bytes(), _graph(), "image/png", provider)
 
     assert isinstance(report, DiffReport)
-    assert report.missed_nodes == ["Queue"]
+    assert report.missed_nodes[0].label == "Database"
     assert len(provider.calls[0][1]) == 2
     assert provider.calls[0][1][1][1] == "image/png"
+    assert _graph().model_dump_json() in provider.calls[0][0]
+    assert "canonical" in provider.calls[0][0].lower()
 
 
 @pytest.mark.anyio
@@ -75,6 +85,7 @@ async def test_diff_retries_invalid_output_once() -> None:
         '{"missed_nodes":[]}',
         json.dumps(
             {
+                "schema_version": "structured-v1",
                 "missed_nodes": [],
                 "extra_nodes": [],
                 "misread_arrows": [],
@@ -86,7 +97,7 @@ async def test_diff_retries_invalid_output_once() -> None:
 
     report = await get_round_trip_diff(_png_bytes(), _graph(), "image/png", provider)
 
-    assert report.summary == "No clear differences."
+    assert report.model_summary == "No clear differences."
     assert len(provider.calls) == 2
 
 

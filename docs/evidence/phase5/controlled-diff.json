@@ -1,0 +1,54 @@
+{
+  "purpose": "Controlled fault injection; excluded from headline parser evaluation",
+  "source": "generated_03",
+  "captured_at": "2026-12-04T05:30:32.108854+00:00",
+  "image_sha256": "37378594c27aacefb6f9b78fa5e86ebfa05ddae6c942059fc3d39424bbeceb12",
+  "graph_sha256": "547c89b93313df924ee5f63e8f4df09e5de4dfd9ca670c836f1aac5f46e63dc4",
+  "renderer": "graphviz-v1",
+  "rendered_png_sha256": "f8fa39a09899b5ba3ae664ef3e4ddb11f587b9905224fa3365f7463912c60498",
+  "model": "gemini-3.5-flash-lite",
+  "report": {
+    "missed_nodes": [
+      "Session Cache"
+    ],
+    "extra_nodes": [],
+    "misread_arrows": [
+      "The connection from Web API to Session Cache labeled db-connection is missing in the rendered graph.",
+      "The connection from Worker API 3 to Session Cache labeled db-connection is missing in the rendered graph.",
+      "The connection from Profile API 3 to Session Cache labeled tcp-dep is missing in the rendered graph."
+    ],
+    "uncertain_observations": [
+      "It is uncertain whether the arrowheads on the top connections towards Session Cache in the sketch were fully intended as incoming or outgoing due to overlapping lines."
+    ],
+    "summary": "The rendered graph missed the Session Cache node and all connections pointing to it, while retaining the Worker API 3, Web API, Profile API 3, and Primary Store nodes along with their correct inner connections."
+  },
+  "injected_graph_scores": {
+    "nodes": {
+      "tp": 4,
+      "fp": 0,
+      "fn": 1,
+      "precision": 1.0,
+      "recall": 0.8,
+      "f1": 0.8888888888888888
+    },
+    "edges": {
+      "tp": 2,
+      "fp": 1,
+      "fn": 3,
+      "precision": 0.6666666666666666,
+      "recall": 0.4,
+      "f1": 0.5
+    }
+  },
+  "attempts": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "response": "{\n  \"missed_nodes\": [\n    \"Session Cache\"\n  ],\n  \"extra_nodes\": [],\n  \"misread_arrows\": [\n    \"The connection from Web API to Session Cache labeled db-connection is missing in the rendered graph.\",\n    \"The connection from Worker API 3 to Session Cache labeled db-connection is missing in the rendered graph.\",\n    \"The connection from Profile API 3 to Session Cache labeled tcp-dep is missing in the rendered graph.\"\n  ],\n  \"uncertain_observations\": [\n    \"It is uncertain whether the arrowheads on the top connections towards Session Cache in the sketch were fully intended as incoming or outgoing due to overlapping lines.\"\n  ],\n  \"summary\": \"The rendered graph missed the Session Cache node and all connections pointing to it, while retaining the Worker API 3, Web API, Profile API 3, and Primary Store nodes along with their correct inner connections.\"\n}",
+      "image_sha256": [
+        "37378594c27aacefb6f9b78fa5e86ebfa05ddae6c942059fc3d39424bbeceb12",
+        "f8fa39a09899b5ba3ae664ef3e4ddb11f587b9905224fa3365f7463912c60498"
+      ],
+      "schema_sha256": "b662650b878dd3738a62674f5022f70896d8cab6911c9ce2c505449c81535321"
+    }
+  ]
+}

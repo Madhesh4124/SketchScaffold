@@ -1,0 +1,12 @@
+{
+  "recorded_at": "2026-12-04T07:48:23.585582+00:00",
+  "source": "generated_02",
+  "model": "z-ai/glm-5.3-flash",
+  "provider": "nvidia",
+  "diff_version": "visual-v3-structured-checked",
+  "error_type": "NvidiaRequestError",
+  "error": "NVIDIA request failed (transport/timeout)",
+  "quality_score": null,
+  "raw_response_retained": false,
+  "note": "Observed controlled CLI failure before a valid report was returned; no claim precision is assigned and no raw response is invented. Future failures now preserve available attempts."
+}

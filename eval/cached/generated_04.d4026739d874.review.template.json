@@ -1,0 +1,41 @@
+{
+  "diff_sha256": "4e60ea885e432b9ab9532f2b1405eaf7af16d75474143204618f2ee142668593",
+  "reviewer": "",
+  "verdicts": [
+    {
+      "category": "misread_arrows",
+      "index": 0,
+      "text": "The original http-call arrow from Web API to Profile API is missing; the rendering instead shows Web API -> Worker API.",
+      "real_error": null,
+      "note": ""
+    },
+    {
+      "category": "misread_arrows",
+      "index": 1,
+      "text": "The original http-call arrow from Worker API to Profile API is missing; the rendering instead shows Profile API -> Worker API.",
+      "real_error": null,
+      "note": ""
+    },
+    {
+      "category": "misread_arrows",
+      "index": 2,
+      "text": "The original http-call arrow from Profile API to Search API is missing; the rendering instead shows Search API -> Profile API.",
+      "real_error": null,
+      "note": ""
+    },
+    {
+      "category": "misread_arrows",
+      "index": 3,
+      "text": "The original http-call arrow from Search API back to Web API is missing; the rendering shows no arrow from Search API to Web API.",
+      "real_error": null,
+      "note": ""
+    },
+    {
+      "category": "misread_arrows",
+      "index": 4,
+      "text": "The original db-connection arrow from Web API to Session Cache is rendered as Web API -> Session Cache but is mislabeled db-connection; it should be a tcp-dep edge for the Redis dependency.",
+      "real_error": null,
+      "note": ""
+    }
+  ]
+}

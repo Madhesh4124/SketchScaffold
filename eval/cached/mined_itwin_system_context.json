@@ -1,0 +1,210 @@
+{
+  "version": 1,
+  "sample_id": "mined_itwin_system_context",
+  "provenance": "live",
+  "evidence": "eval.collect",
+  "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+  "provider": "nvidia",
+  "captured_at": "2026-12-04T06:14:53.352290+00:00",
+  "image_sha256": "72a189f3292f0fd511271bf7175ee2401d79d22042d66325f4c63c0597ed7fcf",
+  "ground_truth_sha256": "72b1acc6ea3baeb2953be9f8cbeae355a2407b24bab8f33cf8f52bafb8ff0af6",
+  "parsed_graph": {
+    "nodes": [
+      {
+        "id": "dt_application",
+        "label": "DT application",
+        "kind": "fastapi"
+      },
+      {
+        "id": "thematic_module_1",
+        "label": "Thematic module",
+        "kind": "fastapi"
+      },
+      {
+        "id": "thematic_module_2",
+        "label": "Thematic module",
+        "kind": "fastapi"
+      },
+      {
+        "id": "thematic_module_3",
+        "label": "Thematic module",
+        "kind": "fastapi"
+      },
+      {
+        "id": "quality_verification",
+        "label": "Quality verification",
+        "kind": "fastapi"
+      },
+      {
+        "id": "workflow_composition",
+        "label": "Workflow Composition",
+        "kind": "fastapi"
+      },
+      {
+        "id": "real_time_data_acquisition_and_processing",
+        "label": "Real-time data acquisition and processing",
+        "kind": "fastapi"
+      },
+      {
+        "id": "orchestration",
+        "label": "Orchestration",
+        "kind": "fastapi"
+      },
+      {
+        "id": "federated_data_management",
+        "label": "Federated data management",
+        "kind": "fastapi"
+      }
+    ],
+    "edges": [
+      {
+        "source": "dt_application",
+        "target": "thematic_module_1",
+        "type": "http-call"
+      },
+      {
+        "source": "dt_application",
+        "target": "thematic_module_2",
+        "type": "http-call"
+      },
+      {
+        "source": "dt_application",
+        "target": "thematic_module_3",
+        "type": "http-call"
+      },
+      {
+        "source": "dt_application",
+        "target": "quality_verification",
+        "type": "http-call"
+      },
+      {
+        "source": "dt_application",
+        "target": "workflow_composition",
+        "type": "http-call"
+      },
+      {
+        "source": "dt_application",
+        "target": "real_time_data_acquisition_and_processing",
+        "type": "http-call"
+      },
+      {
+        "source": "dt_application",
+        "target": "orchestration",
+        "type": "http-call"
+      },
+      {
+        "source": "dt_application",
+        "target": "federated_data_management",
+        "type": "http-call"
+      }
+    ]
+  },
+  "parse_error": null,
+  "diff": {
+    "graph_sha256": "e555f09f39f2e1f3a63bb7043b220512104f8ce86c4723b60b6a2a7c9d036489",
+    "rendered_png_sha256": "f890568160a5139059f7a8b9340329704c4b47dcfd2b0549188fd61a7599c931",
+    "renderer": "graphviz-v1",
+    "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+    "provider": "nvidia",
+    "prompt_version": "visual-v2-graph-context",
+    "report": {
+      "missed_nodes": [],
+      "extra_nodes": [],
+      "misread_arrows": [],
+      "uncertain_observations": [
+        "The original sketch shows multiple 'Thematic module' boxes, but the canonical graph lists three distinct nodes (thematic_module_1, thematic_module_2, thematic_module_3). The original sketch does not clearly distinguish between them, so it is uncertain whether these represent separate services or duplicates. The graph assumes they are distinct, but the original sketch's intent is ambiguous."
+      ],
+      "summary": "The original sketch and parsed graph both depict the DT application connecting to multiple thematic modules, quality verification, workflow composition, real-time data acquisition and processing, orchestration, and federated data management via http-call edges. The canonical graph correctly represents all nodes and edges as http-call connections. However, the original sketch contains multiple 'Thematic module' boxes that are not clearly differentiated, leading to uncertainty about whether they represent distinct services or duplicates. The graph assumes they are distinct, but the original sketch's intent is ambiguous. No arrows are misread, and no nodes are missed or extra. The edge type (http-call) is consistent across all connections in both representations."
+    }
+  },
+  "wiring": {
+    "graph_sha256": "e555f09f39f2e1f3a63bb7043b220512104f8ce86c4723b60b6a2a7c9d036489",
+    "compose_sha256": "ec3805330a8c0be2df003f4b8e87018910be8398e476d43e70cd4c33be7c8544",
+    "report": {
+      "status": "Compose wiring validated",
+      "edges": [
+        {
+          "source": "dt_application",
+          "target": "thematic_module_1",
+          "type": "http-call",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "source": "dt_application",
+          "target": "thematic_module_2",
+          "type": "http-call",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "source": "dt_application",
+          "target": "thematic_module_3",
+          "type": "http-call",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "source": "dt_application",
+          "target": "quality_verification",
+          "type": "http-call",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "source": "dt_application",
+          "target": "workflow_composition",
+          "type": "http-call",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "source": "dt_application",
+          "target": "real_time_data_acquisition_and_processing",
+          "type": "http-call",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "source": "dt_application",
+          "target": "orchestration",
+          "type": "http-call",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "source": "dt_application",
+          "target": "federated_data_management",
+          "type": "http-call",
+          "ok": true,
+          "detail": ""
+        }
+      ],
+      "logs": "workflow_composition-1  | 2026-12-04T06:15:18.605221734Z INFO:     Started server process [1]\nworkflow_composition-1  | 2026-12-04T06:15:18.605264717Z INFO:     Waiting for application startup.\nworkflow_composition-1  | 2026-12-04T06:15:18.605350918Z INFO:     Application startup complete.\nworkflow_composition-1  | 2026-12-04T06:15:18.605784036Z INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)\nworkflow_composition-1  | 2026-12-04T06:15:19.220406987Z INFO:     172.21.0.10:53288 - \"GET /health HTTP/1.1\" 200 OK\nworkflow_composition-1  | 2026-12-04T06:15:20.515383680Z INFO:     127.0.0.1:48684 - \"GET /health HTTP/1.1\" 200 OK\ndt_application-1        | 2026-12-04T06:15:18.846172735Z INFO:     Started server process [1]\ndt_application-1        | 2026-12-04T06:15:18.846233864Z INFO:     Waiting for application startup.\ndt_application-1        | 2026-12-04T06:15:19.147072857Z INFO:     Application startup complete.\ndt_application-1        | 2026-12-04T06:15:19.214110253Z INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)\ndt_application-1        | 2026-12-04T06:15:19.223175923Z HTTP Request: GET http://thematic_module_1:8000/health \"HTTP/1.1 200 OK\"\ndt_application-1        | 2026-12-04T06:15:19.224492742Z HTTP Request: GET http://thematic_module_2:8000/health \"HTTP/1.1 200 OK\"\ndt_application-1        | 2026-12-04T06:15:19.225314139Z HTTP Request: GET http://quality_verification:8000/health \"HTTP/1.1 200 OK\"\ndt_application-1        | 2026-12-04T06:15:19.225759271Z HTTP Request: GET http://workflow_composition:8000/health \"HTTP/1.1 200 OK\"\ndt_application-1        | 2026-12-04T06:15:19.226074473Z HTTP Request: GET http://orchestration:8000/health \"HTTP/1.1 200 OK\"\ndt_application-1        | 2026-12-04T06:15:19.228014659Z SKETCHSCAFFOLD_WIRE_RESULT {\"ok\": true, \"source\": \"dt_application\", \"target\": \"thematic_module_1\", \"type\": \"http-call\"}\ndt_application-1        | 2026-12-04T06:15:19.228046315Z SKETCHSCAFFOLD_WIRE_RESULT {\"ok\": true, \"source\": \"dt_application\", \"target\": \"thematic_module_2\", \"type\": \"http-call\"}\ndt_application-1        | 2026-12-04T06:15:19.228116007Z SKETCHSCAFFOLD_WIRE_RESULT {\"ok\": true, \"source\": \"dt_application\", \"target\": \"quality_verification\", \"type\": \"http-call\"}\ndt_application-1        | 2026-12-04T06:15:19.228329186Z SKETCHSCAFFOLD_WIRE_RESULT {\"ok\": true, \"source\": \"dt_application\", \"target\": \"workflow_composition\", \"type\": \"http-call\"}\ndt_application-1        | 2026-12-04T06:15:19.228659498Z SKETCHSCAFFOLD_WIRE_RESULT {\"ok\": true, \"source\": \"dt_application\", \"target\": \"orchestration\", \"type\": \"http-call\"}\ndt_application-1        | 2026-12-04T06:15:19.229279183Z HTTP Request: GET http://real_time_data_acquisition_and_processing:8000/health \"HTTP/1.1 200 OK\"\ndt_application-1        | 2026-12-04T06:15:19.230610109Z HTTP Request: GET http://federated_data_management:8000/health \"HTTP/1.1 200 OK\"\ndt_application-1        | 2026-12-04T06:15:19.231459939Z SKETCHSCAFFOLD_WIRE_RESULT {\"ok\": true, \"source\": \"dt_application\", \"target\": \"real_time_data_acquisition_and_processing\", \"type\": \"http-call\"}\ndt_application-1        | 2026-12-04T06:15:19.231856216Z SKETCHSCAFFOLD_WIRE_RESULT {\"ok\": true, \"source\": \"dt_application\", \"target\": \"federated_data_management\", \"type\": \"http-call\"}\ndt_application-1        | 2026-12-04T06:15:19.272344615Z HTTP Request: GET http://thematic_module_3:8000/health \"HTTP/1.1 200 OK\"\ndt_application-1        | 2026-12-04T06:15:19.273026201Z SKETCHSCAFFOLD_WIRE_RESULT {\"ok\": true, \"source\": \"dt_application\", \"target\": \"thematic_module_3\", \"type\": \"http-call\"}\ndt_application-1        | 2026-12-04T06:15:21.005300990Z INFO:     127.0.0.1:38264 - \"GET /health HTTP/1.1\" 200 OK\norchestration-1         | 2026-12-04T06:15:18.217226043Z INFO:     Started server process [1]\norchestration-1         | 2026-12-04T06:15:18.217278973Z INFO:     Waiting for application startup.\norchestration-1         | 2026-12-04T06:15:18.217281044Z INFO:     Application startup complete.\norchestration-1         | 2026-12-04T06:15:18.217905596Z INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)\norchestration-1         | 2026-12-04T06:15:19.220476639Z INFO:     172.21.0.10:45024 - \"GET /health HTTP/1.1\" 200 OK\norchestration-1         | 2026-12-04T06:15:19.924075621Z INFO:     127.0.0.1:48654 - \"GET /health HTTP/1.1\" 200 OK\nreal_time_data_acquisition_and_processing-1  | 2026-12-04T06:15:17.713997102Z INFO:     Started server process [1]\nreal_time_data_acquisition_and_processing-1  | 2026-12-04T06:15:17.714044122Z INFO:     Waiting for application startup.\nreal_time_data_acquisition_and_processing-1  | 2026-12-04T06:15:17.714239311Z INFO:     Application startup complete.\nreal_time_data_acquisition_and_processing-1  | 2026-12-04T06:15:17.714879839Z INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)\nreal_time_data_acquisition_and_processing-1  | 2026-12-04T06:15:19.222942927Z INFO:     172.21.0.10:48842 - \"GET /health HTTP/1.1\" 200 OK\nreal_time_data_acquisition_and_processing-1  | 2026-12-04T06:15:19.424331897Z INFO:     127.0.0.1:48632 - \"GET /health HTTP/1.1\" 200 OK\nquality_verification-1                       | 2026-12-04T06:15:18.346251783Z INFO:     Started server process [1]\nquality_verification-1                       | 2026-12-04T06:15:18.346300888Z INFO:     Waiting for application startup.\nquality_verification-1                       | 2026-12-04T06:15:18.346486687Z INFO:     Application startup complete.\nquality_verification-1                       | 2026-12-04T06:15:18.347098272Z INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)\nquality_verification-1                       | 2026-12-04T06:15:19.220067567Z INFO:     172.21.0.10:57978 - \"GET /health HTTP/1.1\" 200 OK\nquality_verification-1                       | 2026-12-04T06:15:20.258769147Z INFO:     127.0.0.1:48672 - \"GET /health HTTP/1.1\" 200 OK\nthematic_module_2-1                          | 2026-12-04T06:15:18.062131001Z INFO:     Started server process [1]\nthematic_module_2-1                          | 2026-12-04T06:15:18.062191516Z INFO:     Waiting for application startup.\nthematic_module_2-1                          | 2026-12-04T06:15:18.062228293Z INFO:     Application startup complete.\nthematic_module_2-1                          | 2026-12-04T06:15:18.062616421Z INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)\nthematic_module_2-1                          | 2026-12-04T06:15:19.219512188Z INFO:     172.21.0.10:59178 - \"GET /health HTTP/1.1\" 200 OK\nthematic_module_2-1                          | 2026-12-04T06:15:20.149240032Z INFO:     127.0.0.1:48658 - \"GET /health HTTP/1.1\" 200 OK\nthematic_module_1-1                          | 2026-12-04T06:15:18.654241373Z INFO:     Started server process [1]\nthematic_module_1-1                          | 2026-12-04T06:15:18.654280727Z INFO:     Waiting for application startup.\nthematic_module_1-1                          | 2026-12-04T06:15:18.654483247Z INFO:     Application startup complete.\nthematic_module_1-1                          | 2026-12-04T06:15:18.655294132Z INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)\nthematic_module_1-1                          | 2026-12-04T06:15:19.219392153Z INFO:     172.21.0.10:32986 - \"GET /health HTTP/1.1\" 200 OK\nthematic_module_1-1                          | 2026-12-04T06:15:20.730608758Z INFO:     127.0.0.1:38260 - \"GET /health HTTP/1.1\" 200 OK\nfederated_data_management-1                  | 2026-12-04T06:15:18.110301698Z INFO:     Started server process [1]\nfederated_data_management-1                  | 2026-12-04T06:15:18.110355243Z INFO:     Waiting for application startup.\nfederated_data_management-1                  | 2026-12-04T06:15:18.110720032Z INFO:     Application startup complete.\nfederated_data_management-1                  | 2026-12-04T06:15:18.111168088Z INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)\nfederated_data_management-1                  | 2026-12-04T06:15:19.223500140Z INFO:     172.21.0.10:52504 - \"GET /health HTTP/1.1\" 200 OK\nfederated_data_management-1                  | 2026-12-04T06:15:19.823853938Z INFO:     127.0.0.1:48646 - \"GET /health HTTP/1.1\" 200 OK\nthematic_module_3-1                          | 2026-12-04T06:15:17.791492593Z INFO:     Started server process [1]\nthematic_module_3-1                          | 2026-12-04T06:15:17.791554497Z INFO:     Waiting for application startup.\nthematic_module_3-1                          | 2026-12-04T06:15:17.791709900Z INFO:     Application startup complete.\nthematic_module_3-1                          | 2026-12-04T06:15:17.791983235Z INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)\nthematic_module_3-1                          | 2026-12-04T06:15:19.271183074Z INFO:     172.21.0.10:34062 - \"GET /health HTTP/1.1\" 200 OK\nthematic_module_3-1                          | 2026-12-04T06:15:19.698390559Z INFO:     127.0.0.1:48638 - \"GET /health HTTP/1.1\" 200 OK\n",
+      "duration_seconds": 10.203
+    }
+  },
+  "attempts": [
+    {
+      "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+      "provider": "nvidia",
+      "response": "{\n  \"nodes\": [\n    {\n      \"id\": \"dt_application\",\n      \"label\": \"DT application\",\n      \"kind\": \"fastapi\"\n    },\n    {\n      \"id\": \"thematic_module_1\",\n      \"label\": \"Thematic module\",\n      \"kind\": \"fastapi\"\n    },\n    {\n      \"id\": \"thematic_module_2\",\n      \"label\": \"Thematic module\",\n      \"kind\": \"fastapi\"\n    },\n    {\n      \"id\": \"thematic_module_3\",\n      \"label\": \"Thematic module\",\n      \"kind\": \"fastapi\"\n    },\n    {\n      \"id\": \"quality_verification\",\n      \"label\": \"Quality verification\",\n      \"kind\": \"fastapi\"\n    },\n    {\n      \"id\": \"workflow_composition\",\n      \"label\": \"Workflow Composition\",\n      \"kind\": \"fastapi\"\n    },\n    {\n      \"id\": \"real_time_data_acquisition_and_processing\",\n      \"label\": \"Real-time data acquisition and processing\",\n      \"kind\": \"fastapi\"\n    },\n    {\n      \"id\": \"orchestration\",\n      \"label\": \"Orchestration\",\n      \"kind\": \"fastapi\"\n    },\n    {\n      \"id\": \"federated_data_management\",\n      \"label\": \"Federated data management\",\n      \"kind\": \"fastapi\"\n    }\n  ],\n  \"edges\": [\n    {\n      \"source\": \"dt_application\",\n      \"target\": \"thematic_module_1\",\n      \"type\": \"http-call\"\n    },\n    {\n      \"source\": \"dt_application\",\n      \"target\": \"thematic_module_2\",\n      \"type\": \"http-call\"\n    },\n    {\n      \"source\": \"dt_application\",\n      \"target\": \"thematic_module_3\",\n      \"type\": \"http-call\"\n    },\n    {\n      \"source\": \"dt_application\",\n      \"target\": \"quality_verification\",\n      \"type\": \"http-call\"\n    },\n    {\n      \"source\": \"dt_application\",\n      \"target\": \"workflow_composition\",\n      \"type\": \"http-call\"\n    },\n    {\n      \"source\": \"dt_application\",\n      \"target\": \"real_time_data_acquisition_and_processing\",\n      \"type\": \"http-call\"\n    },\n    {\n      \"source\": \"dt_application\",\n      \"target\": \"orchestration\",\n      \"type\": \"http-call\"\n    },\n    {\n      \"source\": \"dt_application\",\n      \"target\": \"federated_data_management\",\n      \"type\": \"http-call\"\n    }\n  ]\n}",
+      "image_sha256": [
+        "72a189f3292f0fd511271bf7175ee2401d79d22042d66325f4c63c0597ed7fcf"
+      ],
+      "schema_sha256": "76367bc802549a0c3fa57a9fd0c307e45eff15230d44dac233dabcd3bc9c5695",
+      "prompt_sha256": "ec8a66ca0fe1536210f47311d2319afba2b1572dbe94a2fec6c2d81c51be2e92"
+    },
+    {
+      "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+      "provider": "nvidia",
+      "response": "{\n  \"missed_nodes\": [],\n  \"extra_nodes\": [],\n  \"misread_arrows\": [],\n  \"uncertain_observations\": [\n    \"The original sketch shows multiple 'Thematic module' boxes, but the canonical graph lists three distinct nodes (thematic_module_1, thematic_module_2, thematic_module_3). The original sketch does not clearly distinguish between them, so it is uncertain whether these represent separate services or duplicates. The graph assumes they are distinct, but the original sketch's intent is ambiguous.\"\n  ],\n  \"summary\": \"The original sketch and parsed graph both depict the DT application connecting to multiple thematic modules, quality verification, workflow composition, real-time data acquisition and processing, orchestration, and federated data management via http-call edges. The canonical graph correctly represents all nodes and edges as http-call connections. However, the original sketch contains multiple 'Thematic module' boxes that are not clearly differentiated, leading to uncertainty about whether they represent distinct services or duplicates. The graph assumes they are distinct, but the original sketch's intent is ambiguous. No arrows are misread, and no nodes are missed or extra. The edge type (http-call) is consistent across all connections in both representations.\"\n}",
+      "image_sha256": [
+        "72a189f3292f0fd511271bf7175ee2401d79d22042d66325f4c63c0597ed7fcf",
+        "f890568160a5139059f7a8b9340329704c4b47dcfd2b0549188fd61a7599c931"
+      ],
+      "schema_sha256": "b662650b878dd3738a62674f5022f70896d8cab6911c9ce2c505449c81535321",
+      "prompt_sha256": "3928bf9a1bed712b01a1890c3b4f1d11d83e29e2387654a649eea751a4141ea6"
+    }
+  ]
+}

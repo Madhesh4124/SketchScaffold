@@ -1,0 +1,20 @@
+{
+  "diff_sha256": "edd6b04d7484bac4a6e3d2233508c16334b3ad2d0a2ee9f0759a46358e1c8c66",
+  "reviewer": "",
+  "verdicts": [
+    {
+      "category": "misread_arrows",
+      "index": 0,
+      "text": "Search API 8 fastapi \u2192 Web API fastapi (http-call)",
+      "real_error": null,
+      "note": ""
+    },
+    {
+      "category": "misread_arrows",
+      "index": 1,
+      "text": "Profile API 8 fastapi \u2192 Web API fastapi (http-call)",
+      "real_error": null,
+      "note": ""
+    }
+  ]
+}

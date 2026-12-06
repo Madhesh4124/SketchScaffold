@@ -1,0 +1,49 @@
+{
+  "diff_sha256": "b4926891115077008d7218a58de9b2c8dd75b447269eee95a91739c070883914",
+  "reviewer": "Codex: inspected original PNG, parsed graph and programmatic ground truth. Evidence-based adjudication; independent human review not claimed.",
+  "rubric": "Bare typed edges in misread_arrows flag that parsed edge as wrong; credit only a real source/ground-truth mismatch. An explicit direction/type correction must itself be supported. Uncertainty and summaries are excluded.",
+  "verdicts": [
+    {
+      "category": "misread_arrows",
+      "index": 0,
+      "text": "Web API fastapi \u2192 Profile API 15 fastapi (http-call)",
+      "real_error": true,
+      "note": "Flagged parsed arrow Web API -> Profile API 15 (http-call) is an extra/misrouted edge. Source and ground truth instead have Web API -> Worker API 15, then Worker API 15 -> Profile API 15."
+    },
+    {
+      "category": "misread_arrows",
+      "index": 1,
+      "text": "Worker API 15 fastapi \u2192 Profile API 15 fastapi (http-call)",
+      "real_error": false,
+      "note": "Worker API 15 -> Profile API 15 (http-call) is present in both the parsed graph and source truth; flagging it as misread is a phantom claim."
+    },
+    {
+      "category": "misread_arrows",
+      "index": 2,
+      "text": "Profile API 15 fastapi \u2192 Session Cache redis (tcp-dep)",
+      "real_error": true,
+      "note": "Flagged parsed Profile API 15 -> Session Cache (tcp-dep) has the wrong source. Original/ground truth has Worker API 15 -> Session Cache (tcp-dep)."
+    },
+    {
+      "category": "misread_arrows",
+      "index": 3,
+      "text": "Web API fastapi \u2192 Session Cache redis (tcp-dep)",
+      "real_error": true,
+      "note": "Flagged parsed Web API -> Session Cache (tcp-dep) has the wrong type. Source/ground truth requires db-connection for those endpoints."
+    },
+    {
+      "category": "misread_arrows",
+      "index": 4,
+      "text": "Profile API 15 fastapi \u2192 Primary Store postgres (db-connection)",
+      "real_error": false,
+      "note": "Profile API 15 -> Primary Store (db-connection) is present in source, ground truth and parsed graph with the same direction/type."
+    },
+    {
+      "category": "misread_arrows",
+      "index": 5,
+      "text": "Worker API 15 fastapi \u2192 Primary Store postgres (db-connection)",
+      "real_error": true,
+      "note": "Flagged parsed Worker API 15 -> Primary Store (db-connection) is extra; only Profile API 15 -> Primary Store is in source truth."
+    }
+  ]
+}

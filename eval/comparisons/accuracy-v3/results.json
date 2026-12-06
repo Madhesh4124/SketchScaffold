@@ -1,0 +1,633 @@
+{
+  "purpose": "Matched diagnostic comparison, not a random holdout or a 20-sketch replacement",
+  "complete": false,
+  "selection": "One simple control and six known label, edge or schema failures selected before new calls",
+  "cohorts": {
+    "minimax": {
+      "complete": true,
+      "parse_complete": true,
+      "measured": 7,
+      "planned": 7,
+      "pending": [],
+      "new": {
+        "nodes": {
+          "tp": 27,
+          "fp": 0,
+          "fn": 3,
+          "precision": 1.0,
+          "recall": 0.9,
+          "f1": 0.9473684210526315
+        },
+        "edges": {
+          "tp": 22,
+          "fp": 3,
+          "fn": 6,
+          "precision": 0.88,
+          "recall": 0.7857142857142857,
+          "f1": 0.8301886792452831
+        }
+      },
+      "baseline_same_samples": {
+        "nodes": {
+          "tp": 12,
+          "fp": 10,
+          "fn": 18,
+          "precision": 0.5454545454545454,
+          "recall": 0.4,
+          "f1": 0.46153846153846156
+        },
+        "edges": {
+          "tp": 5,
+          "fp": 15,
+          "fn": 23,
+          "precision": 0.25,
+          "recall": 0.17857142857142858,
+          "f1": 0.20833333333333334
+        }
+      },
+      "samples": [
+        {
+          "id": "generated_02",
+          "source": "generated",
+          "model": "minimaxai/minimax-m3.1-flash",
+          "parse_valid": true,
+          "parse": {
+            "nodes": {
+              "tp": 3,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "edges": {
+              "tp": 2,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            }
+          },
+          "diff_recorded": true,
+          "diff": {
+            "flagged": 0,
+            "judged": 0,
+            "real_errors": 0,
+            "phantom_claims": 0,
+            "unreviewed": 0,
+            "precision": null,
+            "uncertain": 0,
+            "raw_flagged": 0,
+            "raw_judged": 0,
+            "raw_real_errors": 0,
+            "raw_unreviewed": 0,
+            "raw_precision": null,
+            "suppressed": 0,
+            "suppressed_real_errors": 0
+          }
+        },
+        {
+          "id": "generated_04",
+          "source": "generated",
+          "model": "minimaxai/minimax-m3.1-flash",
+          "parse_valid": true,
+          "parse": {
+            "nodes": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "edges": {
+              "tp": 4,
+              "fp": 1,
+              "fn": 1,
+              "precision": 0.8,
+              "recall": 0.8,
+              "f1": 0.8
+            }
+          },
+          "diff_recorded": true,
+          "diff": {
+            "flagged": 0,
+            "judged": 0,
+            "real_errors": 0,
+            "phantom_claims": 0,
+            "unreviewed": 0,
+            "precision": null,
+            "uncertain": 0,
+            "raw_flagged": 0,
+            "raw_judged": 0,
+            "raw_real_errors": 0,
+            "raw_unreviewed": 0,
+            "raw_precision": null,
+            "suppressed": 0,
+            "suppressed_real_errors": 0
+          }
+        },
+        {
+          "id": "generated_07",
+          "source": "generated",
+          "model": "minimaxai/minimax-m3.1-flash",
+          "parse_valid": true,
+          "parse": {
+            "nodes": {
+              "tp": 4,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "edges": {
+              "tp": 3,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            }
+          },
+          "diff_recorded": true,
+          "diff": {
+            "flagged": 0,
+            "judged": 0,
+            "real_errors": 0,
+            "phantom_claims": 0,
+            "unreviewed": 0,
+            "precision": null,
+            "uncertain": 0,
+            "raw_flagged": 0,
+            "raw_judged": 0,
+            "raw_real_errors": 0,
+            "raw_unreviewed": 0,
+            "raw_precision": null,
+            "suppressed": 0,
+            "suppressed_real_errors": 0
+          }
+        },
+        {
+          "id": "generated_12",
+          "source": "generated",
+          "model": "minimaxai/minimax-m3.1-flash",
+          "parse_valid": true,
+          "parse": {
+            "nodes": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "edges": {
+              "tp": 6,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            }
+          },
+          "diff_recorded": true,
+          "diff": {
+            "flagged": 0,
+            "judged": 0,
+            "real_errors": 0,
+            "phantom_claims": 0,
+            "unreviewed": 0,
+            "precision": null,
+            "uncertain": 0,
+            "raw_flagged": 0,
+            "raw_judged": 0,
+            "raw_real_errors": 0,
+            "raw_unreviewed": 0,
+            "raw_precision": null,
+            "suppressed": 0,
+            "suppressed_real_errors": 0
+          }
+        },
+        {
+          "id": "generated_15",
+          "source": "generated",
+          "model": "minimaxai/minimax-m3.1-flash",
+          "parse_valid": true,
+          "parse": {
+            "nodes": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "edges": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            }
+          },
+          "diff_recorded": true,
+          "diff": {
+            "flagged": 0,
+            "judged": 0,
+            "real_errors": 0,
+            "phantom_claims": 0,
+            "unreviewed": 0,
+            "precision": null,
+            "uncertain": 0,
+            "raw_flagged": 0,
+            "raw_judged": 0,
+            "raw_real_errors": 0,
+            "raw_unreviewed": 0,
+            "raw_precision": null,
+            "suppressed": 0,
+            "suppressed_real_errors": 0
+          }
+        },
+        {
+          "id": "mined_router_mpp",
+          "source": "mined",
+          "model": "minimaxai/minimax-m3.1-flash",
+          "parse_valid": false,
+          "parse": {
+            "nodes": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 2,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "edges": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 2,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0
+            }
+          },
+          "diff_recorded": false,
+          "diff": null
+        },
+        {
+          "id": "mined_kapil_file_ingestion",
+          "source": "mined",
+          "model": "minimaxai/minimax-m3.1-flash",
+          "parse_valid": true,
+          "parse": {
+            "nodes": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 1,
+              "precision": 1.0,
+              "recall": 0.8333333333333334,
+              "f1": 0.9090909090909091
+            },
+            "edges": {
+              "tp": 2,
+              "fp": 2,
+              "fn": 3,
+              "precision": 0.5,
+              "recall": 0.4,
+              "f1": 0.4444444444444444
+            }
+          },
+          "diff_recorded": true,
+          "diff": {
+            "flagged": 5,
+            "judged": 5,
+            "real_errors": 1,
+            "phantom_claims": 4,
+            "unreviewed": 0,
+            "precision": 0.2,
+            "uncertain": 4,
+            "raw_flagged": 9,
+            "raw_judged": 9,
+            "raw_real_errors": 1,
+            "raw_unreviewed": 0,
+            "raw_precision": 0.1111111111111111,
+            "suppressed": 4,
+            "suppressed_real_errors": 0
+          }
+        }
+      ],
+      "by_source": {
+        "generated": {
+          "samples": 5,
+          "new": {
+            "nodes": {
+              "tp": 22,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "edges": {
+              "tp": 20,
+              "fp": 1,
+              "fn": 1,
+              "precision": 0.9523809523809523,
+              "recall": 0.9523809523809523,
+              "f1": 0.9523809523809523
+            }
+          },
+          "baseline_same_samples": {
+            "nodes": {
+              "tp": 12,
+              "fp": 6,
+              "fn": 10,
+              "precision": 0.6666666666666666,
+              "recall": 0.5454545454545454,
+              "f1": 0.6
+            },
+            "edges": {
+              "tp": 5,
+              "fp": 12,
+              "fn": 16,
+              "precision": 0.29411764705882354,
+              "recall": 0.23809523809523808,
+              "f1": 0.2631578947368421
+            }
+          }
+        },
+        "mined": {
+          "samples": 2,
+          "new": {
+            "nodes": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 3,
+              "precision": 1.0,
+              "recall": 0.625,
+              "f1": 0.7692307692307693
+            },
+            "edges": {
+              "tp": 2,
+              "fp": 2,
+              "fn": 5,
+              "precision": 0.5,
+              "recall": 0.2857142857142857,
+              "f1": 0.36363636363636365
+            }
+          },
+          "baseline_same_samples": {
+            "nodes": {
+              "tp": 0,
+              "fp": 4,
+              "fn": 8,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "edges": {
+              "tp": 0,
+              "fp": 3,
+              "fn": 7,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            }
+          }
+        }
+      },
+      "diff": {
+        "flagged": 5,
+        "judged": 5,
+        "real_errors": 1,
+        "precision": 0.2,
+        "raw_flagged": 9,
+        "raw_judged": 9,
+        "raw_real_errors": 1,
+        "raw_precision": 0.1111111111111111,
+        "suppressed": 4,
+        "suppressed_real_errors": 0
+      }
+    },
+    "glm": {
+      "complete": false,
+      "parse_complete": false,
+      "measured": 2,
+      "planned": 7,
+      "pending": [
+        "generated_07",
+        "generated_12",
+        "generated_15",
+        "mined_router_mpp",
+        "mined_kapil_file_ingestion"
+      ],
+      "new": {
+        "nodes": {
+          "tp": 8,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "edges": {
+          "tp": 7,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        }
+      },
+      "baseline_same_samples": {
+        "nodes": {
+          "tp": 5,
+          "fp": 3,
+          "fn": 3,
+          "precision": 0.625,
+          "recall": 0.625,
+          "f1": 0.625
+        },
+        "edges": {
+          "tp": 3,
+          "fp": 3,
+          "fn": 4,
+          "precision": 0.5,
+          "recall": 0.42857142857142855,
+          "f1": 0.46153846153846156
+        }
+      },
+      "samples": [
+        {
+          "id": "generated_02",
+          "source": "generated",
+          "model": "z-ai/glm-5.3-flash",
+          "parse_valid": true,
+          "parse": {
+            "nodes": {
+              "tp": 3,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "edges": {
+              "tp": 2,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            }
+          },
+          "diff_recorded": true,
+          "diff": {
+            "flagged": 0,
+            "judged": 0,
+            "real_errors": 0,
+            "phantom_claims": 0,
+            "unreviewed": 0,
+            "precision": null,
+            "uncertain": 0,
+            "raw_flagged": 0,
+            "raw_judged": 0,
+            "raw_real_errors": 0,
+            "raw_unreviewed": 0,
+            "raw_precision": null,
+            "suppressed": 0,
+            "suppressed_real_errors": 0
+          }
+        },
+        {
+          "id": "generated_04",
+          "source": "generated",
+          "model": "z-ai/glm-5.3-flash",
+          "parse_valid": true,
+          "parse": {
+            "nodes": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "edges": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            }
+          },
+          "diff_recorded": false,
+          "diff": null
+        }
+      ],
+      "by_source": {
+        "generated": {
+          "samples": 2,
+          "new": {
+            "nodes": {
+              "tp": 8,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "edges": {
+              "tp": 7,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            }
+          },
+          "baseline_same_samples": {
+            "nodes": {
+              "tp": 5,
+              "fp": 3,
+              "fn": 3,
+              "precision": 0.625,
+              "recall": 0.625,
+              "f1": 0.625
+            },
+            "edges": {
+              "tp": 3,
+              "fp": 3,
+              "fn": 4,
+              "precision": 0.5,
+              "recall": 0.42857142857142855,
+              "f1": 0.46153846153846156
+            }
+          }
+        }
+      },
+      "diff": {
+        "flagged": 0,
+        "judged": 0,
+        "real_errors": 0,
+        "precision": null,
+        "raw_flagged": 0,
+        "raw_judged": 0,
+        "raw_real_errors": 0,
+        "raw_precision": null,
+        "suppressed": 0,
+        "suppressed_real_errors": 0
+      }
+    }
+  },
+  "common_measured_parses": {
+    "samples": [
+      "generated_02",
+      "generated_04"
+    ],
+    "count": 2,
+    "models": {
+      "minimax": {
+        "nodes": {
+          "tp": 8,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "edges": {
+          "tp": 6,
+          "fp": 1,
+          "fn": 1,
+          "precision": 0.8571428571428571,
+          "recall": 0.8571428571428571,
+          "f1": 0.8571428571428571
+        }
+      },
+      "glm": {
+        "nodes": {
+          "tp": 8,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "edges": {
+          "tp": 7,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        }
+      }
+    }
+  },
+  "warning": "Diagnostic subset selected for known failures; not a holdout. Baseline models and prompts differ. Missing samples are unmeasured, not successes."
+}

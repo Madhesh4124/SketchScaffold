@@ -1,0 +1,154 @@
+{
+  "version": 1,
+  "sample_id": "generated_12",
+  "provenance": "live",
+  "evidence": "eval.collect",
+  "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+  "provider": "nvidia",
+  "captured_at": "2026-12-04T06:13:54.405333+00:00",
+  "image_sha256": "77bacfce78f39fbdb55e943f68dcc04e37c19c9ecee8c26bc497de8d6446f318",
+  "ground_truth_sha256": "6ddaf179b97f09785b82751ac72b16974cc78d76c801a9f42af31972dc54555c",
+  "parsed_graph": {
+    "nodes": [
+      {
+        "id": "web_api",
+        "label": "Web API",
+        "kind": "fastapi"
+      },
+      {
+        "id": "worker_api",
+        "label": "Worker API",
+        "kind": "fastapi"
+      },
+      {
+        "id": "profile_api",
+        "label": "Profile API",
+        "kind": "fastapi"
+      },
+      {
+        "id": "search_api",
+        "label": "Search API",
+        "kind": "fastapi"
+      },
+      {
+        "id": "primary_store",
+        "label": "Primary Store",
+        "kind": "postgres"
+      }
+    ],
+    "edges": [
+      {
+        "source": "web_api",
+        "target": "worker_api",
+        "type": "http-call"
+      },
+      {
+        "source": "web_api",
+        "target": "profile_api",
+        "type": "http-call"
+      },
+      {
+        "source": "web_api",
+        "target": "search_api",
+        "type": "http-call"
+      },
+      {
+        "source": "profile_api",
+        "target": "primary_store",
+        "type": "tcp-dep"
+      },
+      {
+        "source": "search_api",
+        "target": "primary_store",
+        "type": "db-connection"
+      }
+    ]
+  },
+  "parse_error": null,
+  "diff": {
+    "graph_sha256": "bc49c746adc4e6758796587bd723e383858b45e74b465f3c7d289a8ea3215c29",
+    "rendered_png_sha256": "93be2d3d670a2e1101fb3b0e26598aa91de1e8434b897006f8d0011a9b17452e",
+    "renderer": "graphviz-v1",
+    "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+    "provider": "nvidia",
+    "prompt_version": "visual-v2-graph-context",
+    "report": {
+      "missed_nodes": [],
+      "extra_nodes": [],
+      "misread_arrows": [],
+      "uncertain_observations": [
+        "The original sketch shows 'http-call' from Web API to Worker API 12, but the canonical graph shows 'http-call' from Web API to Worker API. The node label 'Worker API 12' in the original may be a typo or variant, but the canonical graph uses 'Worker API' without '12'. This discrepancy is noted as uncertain."
+      ],
+      "summary": "The original sketch contains a 'Worker API 12' node and an 'http-call' edge from Web API to Worker API 12, which is not reflected in the canonical graph. The canonical graph uses 'Worker API' without '12' and includes a 'http-call' from Web API to Worker API. No other mismatches in nodes, edges, or types are evident. The 'http-call' edge from Web API to Worker API 12 in the original is not present in the canonical graph, but the canonical graph includes a 'http-call' from Web API to Worker API, which may be a corrected or simplified version. No edge direction reversals or type mismatches are confirmed."
+    }
+  },
+  "wiring": {
+    "graph_sha256": "bc49c746adc4e6758796587bd723e383858b45e74b465f3c7d289a8ea3215c29",
+    "compose_sha256": "2f9af4528634e33acd423f5de7272ad4bc16ba3cd6c3ab80c3c26d60657095e1",
+    "report": {
+      "status": "Compose wiring validated",
+      "edges": [
+        {
+          "source": "web_api",
+          "target": "worker_api",
+          "type": "http-call",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "source": "web_api",
+          "target": "profile_api",
+          "type": "http-call",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "source": "web_api",
+          "target": "search_api",
+          "type": "http-call",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "source": "profile_api",
+          "target": "primary_store",
+          "type": "tcp-dep",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "source": "search_api",
+          "target": "primary_store",
+          "type": "db-connection",
+          "ok": true,
+          "detail": ""
+        }
+      ],
+      "logs": "profile_api-1  | 2026-12-04T06:14:10.993002696Z INFO:     Started server process [1]\nprofile_api-1  | 2026-12-04T06:14:10.993034876Z INFO:     Waiting for application startup.\nprofile_api-1    | 2026-12-04T06:14:10.994840196Z INFO:     Application startup complete.\nprofile_api-1    | 2026-12-04T06:14:10.996565914Z INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)\nprofile_api-1    | 2026-12-04T06:14:11.000565871Z SKETCHSCAFFOLD_WIRE_RESULT {\"ok\": true, \"source\": \"profile_api\", \"target\": \"primary_store\", \"type\": \"tcp-dep\"}\nprofile_api-1    | 2026-12-04T06:14:11.702692894Z INFO:     172.20.0.4:53882 - \"GET /health HTTP/1.1\" 200 OK\nprofile_api-1    | 2026-12-04T06:14:14.486732745Z INFO:     127.0.0.1:35834 - \"GET /health HTTP/1.1\" 200 OK\nprimary_store-1  | 2026-12-04T06:14:08.450505451Z chmod: changing permissions of '/var/run/postgresql': Operation not permitted\nprimary_store-1  | 2026-12-04T06:14:08.484289499Z The files belonging to this database system will be owned by user \"postgres\".\nprimary_store-1  | 2026-12-04T06:14:08.484305994Z This user must also own the server process.\nprimary_store-1  | 2026-12-04T06:14:08.484307323Z \nprimary_store-1  | 2026-12-04T06:14:08.484308143Z The database cluster will be initialized with locale \"en_US.utf8\".\nprimary_store-1  | 2026-12-04T06:14:08.484308822Z The default database encoding has accordingly been set to \"UTF8\".\nprimary_store-1  | 2026-12-04T06:14:08.484309446Z The default text search configuration will be set to \"english\".\nprimary_store-1  | 2026-12-04T06:14:08.484310511Z \nprimary_store-1  | 2026-12-04T06:14:08.484311081Z Data page checksums are disabled.\nprimary_store-1  | 2026-12-04T06:14:08.484311699Z \nprimary_store-1  | 2026-12-04T06:14:08.484421120Z fixing permissions on existing directory /data ... ok\nprimary_store-1  | 2026-12-04T06:14:08.484491718Z creating subdirectories ... ok\nprimary_store-1  | 2026-12-04T06:14:08.484498387Z selecting dynamic shared memory implementation ... posix\nprimary_store-1  | 2026-12-04T06:14:08.502880129Z selecting default \"max_connections\" ... 100\nprimary_store-1  | 2026-12-04T06:14:08.569778614Z selecting default \"shared_buffers\" ... 128MB\nprimary_store-1  | 2026-12-04T06:14:08.580602844Z selecting default time zone ... Etc/UTC\nprimary_store-1  | 2026-12-04T06:14:08.581133585Z creating configuration files ... ok\nprimary_store-1  | 2026-12-04T06:14:08.812717248Z running bootstrap script ... ok\nprimary_store-1  | 2026-12-04T06:14:09.492722758Z performing post-bootstrap initialization ... ok\nprimary_store-1  | 2026-12-04T06:14:09.497825031Z syncing data to disk ... ok\nprimary_store-1  | 2026-12-04T06:14:09.497851343Z \nprimary_store-1  | 2026-12-04T06:14:09.497852985Z \nprimary_store-1  | 2026-12-04T06:14:09.497854013Z Success. You can now start the database server using:\nprimary_store-1  | 2026-12-04T06:14:09.497855402Z \nprimary_store-1  | 2026-12-04T06:14:09.497856473Z     pg_ctl -D /data -l logfile start\nprimary_store-1  | 2026-12-04T06:14:09.497858050Z \nprimary_store-1  | 2026-12-04T06:14:09.497856457Z initdb: warning: enabling \"trust\" authentication for local connections\nprimary_store-1  | 2026-12-04T06:14:09.497870176Z initdb: hint: You can change this by editing pg_hba.conf or using the option -A, or --auth-local and --auth-host, the next time you run initdb.\nprimary_store-1  | 2026-12-04T06:14:09.589870400Z waiting for server to start....2026-12-04 06:14:09.589 UTC [35] LOG:  starting PostgreSQL 17.2 (Debian 17.2-1.pgdg120+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 12.2.0-14) 12.2.0, 64-bit\nprimary_store-1  | 2026-12-04T06:14:09.589903612Z 2026-12-04 06:14:09.589 UTC [35] LOG:  listening on Unix socket \"/var/run/postgresql/.s.PGSQL.5432\"\nprimary_store-1  | 2026-12-04T06:14:09.591722022Z 2026-12-04 06:14:09.591 UTC [38] LOG:  database system was shut down at 2026-12-04 06:14:09 UTC\nprimary_store-1  | 2026-12-04T06:14:09.595236489Z 2026-12-04 06:14:09.594 UTC [35] LOG:  database system is ready to accept connections\nprimary_store-1  | 2026-12-04T06:14:09.675652340Z  done\nprimary_store-1  | 2026-12-04T06:14:09.675684341Z server started\nprimary_store-1  | 2026-12-04T06:14:09.869813891Z CREATE DATABASE\nprimary_store-1  | 2026-12-04T06:14:09.870513300Z \nprimary_store-1  | 2026-12-04T06:14:09.870522921Z \nprimary_store-1  | 2026-12-04T06:14:09.870692416Z /usr/local/bin/docker-entrypoint.sh: ignoring /docker-entrypoint-initdb.d/*\nprimary_store-1  | 2026-12-04T06:14:09.870704291Z \nprimary_store-1  | 2026-12-04T06:14:09.871883147Z 2026-12-04 06:14:09.871 UTC [35] LOG:  received fast shutdown request\nprimary_store-1  | 2026-12-04T06:14:09.871907585Z waiting for server to shut down....2026-12-04 06:14:09.871 UTC [35] LOG:  aborting any active transactions\nprimary_store-1  | 2026-12-04T06:14:09.873653553Z 2026-12-04 06:14:09.873 UTC [35] LOG:  background worker \"logical replication launcher\" (PID 41) exited with exit code 1\nprimary_store-1  | 2026-12-04T06:14:09.874026918Z 2026-12-04 06:14:09.873 UTC [36] LOG:  shutting down\nprimary_store-1  | 2026-12-04T06:14:09.874035736Z 2026-12-04 06:14:09.873 UTC [36] LOG:  checkpoint starting: shutdown immediate\nprimary_store-1  | 2026-12-04T06:14:09.879718069Z 2026-12-04 06:14:09.879 UTC [36] LOG:  checkpoint complete: wrote 921 buffers (5.6%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.006 s, sync=0.001 s, total=0.006 s; sync files=301, longest=0.001 s, average=0.000 s; distance=4238 kB, estimate=4238 kB; lsn=0/1908980, redo lsn=0/1908980\nprimary_store-1  | 2026-12-04T06:14:09.885681339Z 2026-12-04 06:14:09.885 UTC [35] LOG:  database system is shut down\nprimary_store-1  | 2026-12-04T06:14:09.972159271Z  done\nprimary_store-1  | 2026-12-04T06:14:09.972179561Z server stopped\nprimary_store-1  | 2026-12-04T06:14:09.973329236Z \nprimary_store-1  | 2026-12-04T06:14:09.973342159Z PostgreSQL init process complete; ready for start up.\nprimary_store-1  | 2026-12-04T06:14:09.973343750Z \nprimary_store-1  | 2026-12-04T06:14:09.990438483Z 2026-12-04 06:14:09.990 UTC [1] LOG:  starting PostgreSQL 17.2 (Debian 17.2-1.pgdg120+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 12.2.0-14) 12.2.0, 64-bit\nprimary_store-1  | 2026-12-04T06:14:09.990473458Z 2026-12-04 06:14:09.990 UTC [1] LOG:  listening on IPv4 address \"0.0.0.0\", port 5432\nprimary_store-1  | 2026-12-04T06:14:09.990476400Z 2026-12-04 06:14:09.990 UTC [1] LOG:  listening on IPv6 address \"::\", port 5432\nprimary_store-1  | 2026-12-04T06:14:09.990846240Z 2026-12-04 06:14:09.990 UTC [1] LOG:  listening on Unix socket \"/var/run/postgresql/.s.PGSQL.5432\"\nprimary_store-1  | 2026-12-04T06:14:09.993183573Z 2026-12-04 06:14:09.992 UTC [51] LOG:  database system was shut down at 2026-12-04 06:14:09 UTC\nprimary_store-1  | 2026-12-04T06:14:09.996197367Z 2026-12-04 06:14:09.995 UTC [1] LOG:  database system is ready to accept connections\nweb_api-1      | 2026-12-04T06:14:10.540910972Z INFO:     Started server process [1]\nweb_api-1        | 2026-12-04T06:14:10.540944078Z INFO:     Waiting for application startup.\nweb_api-1        | 2026-12-04T06:14:10.644917048Z INFO:     Application startup complete.\nweb_api-1        | 2026-12-04T06:14:10.649319771Z INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)\nweb_api-1        | 2026-12-04T06:14:11.703324497Z HTTP Request: GET http://profile_api:8000/health \"HTTP/1.1 200 OK\"\nweb_api-1        | 2026-12-04T06:14:11.703966399Z SKETCHSCAFFOLD_WIRE_RESULT {\"ok\": true, \"source\": \"web_api\", \"target\": \"profile_api\", \"type\": \"http-call\"}\nweb_api-1        | 2026-12-04T06:14:11.704306755Z HTTP Request: GET http://search_api:8000/health \"HTTP/1.1 200 OK\"\nweb_api-1        | 2026-12-04T06:14:11.704891792Z HTTP Request: GET http://worker_api:8000/health \"HTTP/1.1 200 OK\"\nweb_api-1        | 2026-12-04T06:14:11.705144246Z SKETCHSCAFFOLD_WIRE_RESULT {\"ok\": true, \"source\": \"web_api\", \"target\": \"search_api\", \"type\": \"http-call\"}\nweb_api-1        | 2026-12-04T06:14:11.710426487Z SKETCHSCAFFOLD_WIRE_RESULT {\"ok\": true, \"source\": \"web_api\", \"target\": \"worker_api\", \"type\": \"http-call\"}\nweb_api-1        | 2026-12-04T06:14:14.054733202Z INFO:     127.0.0.1:35816 - \"GET /health HTTP/1.1\" 200 OK\nsearch_api-1   | 2026-12-04T06:14:10.895997816Z INFO:     Started server process [1]\nsearch_api-1     | 2026-12-04T06:14:10.896031730Z INFO:     Waiting for application startup.\nsearch_api-1     | 2026-12-04T06:14:10.899025352Z INFO:     Application startup complete.\nsearch_api-1     | 2026-12-04T06:14:10.903941823Z INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)\nsearch_api-1     | 2026-12-04T06:14:10.964356282Z SKETCHSCAFFOLD_WIRE_RESULT {\"ok\": true, \"source\": \"search_api\", \"target\": \"primary_store\", \"type\": \"db-connection\"}\nsearch_api-1     | 2026-12-04T06:14:11.702796732Z INFO:     172.20.0.4:51280 - \"GET /health HTTP/1.1\" 200 OK\nsearch_api-1     | 2026-12-04T06:14:14.290830528Z INFO:     127.0.0.1:35822 - \"GET /health HTTP/1.1\" 200 OK\nworker_api-1     | 2026-12-04T06:14:10.674413073Z INFO:     Started server process [1]\nworker_api-1     | 2026-12-04T06:14:10.674466785Z INFO:     Waiting for application startup.\nworker_api-1     | 2026-12-04T06:14:10.674534818Z INFO:     Application startup complete.\nworker_api-1     | 2026-12-04T06:14:10.674997952Z INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)\nworker_api-1     | 2026-12-04T06:14:11.703460033Z INFO:     172.20.0.4:52912 - \"GET /health HTTP/1.1\" 200 OK\nworker_api-1     | 2026-12-04T06:14:13.895231793Z INFO:     127.0.0.1:35806 - \"GET /health HTTP/1.1\" 200 OK\n",
+      "duration_seconds": 8.641
+    }
+  },
+  "attempts": [
+    {
+      "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+      "provider": "nvidia",
+      "response": "{\n  \"nodes\": [\n    {\n      \"id\": \"web_api\",\n      \"label\": \"Web API\",\n      \"kind\": \"fastapi\"\n    },\n    {\n      \"id\": \"worker_api\",\n      \"label\": \"Worker API\",\n      \"kind\": \"fastapi\"\n    },\n    {\n      \"id\": \"profile_api\",\n      \"label\": \"Profile API\",\n      \"kind\": \"fastapi\"\n    },\n    {\n      \"id\": \"search_api\",\n      \"label\": \"Search API\",\n      \"kind\": \"fastapi\"\n    },\n    {\n      \"id\": \"primary_store\",\n      \"label\": \"Primary Store\",\n      \"kind\": \"postgres\"\n    }\n  ],\n  \"edges\": [\n    {\n      \"source\": \"web_api\",\n      \"target\": \"worker_api\",\n      \"type\": \"http-call\"\n    },\n    {\n      \"source\": \"web_api\",\n      \"target\": \"profile_api\",\n      \"type\": \"http-call\"\n    },\n    {\n      \"source\": \"web_api\",\n      \"target\": \"search_api\",\n      \"type\": \"http-call\"\n    },\n    {\n      \"source\": \"profile_api\",\n      \"target\": \"primary_store\",\n      \"type\": \"tcp-dep\"\n    },\n    {\n      \"source\": \"search_api\",\n      \"target\": \"primary_store\",\n      \"type\": \"db-connection\"\n    }\n  ]\n}",
+      "image_sha256": [
+        "77bacfce78f39fbdb55e943f68dcc04e37c19c9ecee8c26bc497de8d6446f318"
+      ],
+      "schema_sha256": "76367bc802549a0c3fa57a9fd0c307e45eff15230d44dac233dabcd3bc9c5695",
+      "prompt_sha256": "ec8a66ca0fe1536210f47311d2319afba2b1572dbe94a2fec6c2d81c51be2e92"
+    },
+    {
+      "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+      "provider": "nvidia",
+      "response": "{\n  \"missed_nodes\": [],\n  \"extra_nodes\": [],\n  \"misread_arrows\": [],\n  \"uncertain_observations\": [\n    \"The original sketch shows 'http-call' from Web API to Worker API 12, but the canonical graph shows 'http-call' from Web API to Worker API. The node label 'Worker API 12' in the original may be a typo or variant, but the canonical graph uses 'Worker API' without '12'. This discrepancy is noted as uncertain.\"\n  ],\n  \"summary\": \"The original sketch contains a 'Worker API 12' node and an 'http-call' edge from Web API to Worker API 12, which is not reflected in the canonical graph. The canonical graph uses 'Worker API' without '12' and includes a 'http-call' from Web API to Worker API. No other mismatches in nodes, edges, or types are evident. The 'http-call' edge from Web API to Worker API 12 in the original is not present in the canonical graph, but the canonical graph includes a 'http-call' from Web API to Worker API, which may be a corrected or simplified version. No edge direction reversals or type mismatches are confirmed.\"\n}",
+      "image_sha256": [
+        "77bacfce78f39fbdb55e943f68dcc04e37c19c9ecee8c26bc497de8d6446f318",
+        "93be2d3d670a2e1101fb3b0e26598aa91de1e8434b897006f8d0011a9b17452e"
+      ],
+      "schema_sha256": "b662650b878dd3738a62674f5022f70896d8cab6911c9ce2c505449c81535321",
+      "prompt_sha256": "8c6f96bf46d30aa7b958fa84d87e08f1eed8c72fec3cf6a42c2291d4dcc35344"
+    }
+  ]
+}

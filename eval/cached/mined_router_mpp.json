@@ -1,0 +1,127 @@
+{
+  "version": 1,
+  "sample_id": "mined_router_mpp",
+  "provenance": "live",
+  "evidence": "eval.collect",
+  "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+  "provider": "nvidia",
+  "captured_at": "2026-12-04T06:15:49.450914+00:00",
+  "image_sha256": "c843af533fd4cf7d2364966f4047c70594ac70bd7699cb57bd29ff649327882f",
+  "ground_truth_sha256": "869d7067c08c3774d4694b48c81f14a5bc2bbcb1a5df6f0942f5b76118058755",
+  "parsed_graph": {
+    "nodes": [
+      {
+        "id": "ai-agent",
+        "label": "AI Agent (client)",
+        "kind": "fastapi"
+      },
+      {
+        "id": "mpprouter",
+        "label": "mppRouter BLIND RELAY (Hono + mppx)",
+        "kind": "fastapi"
+      },
+      {
+        "id": "phala-intel-tdx-enclave",
+        "label": "Phala Intel TDX Enclave (Hardware)",
+        "kind": "fastapi"
+      },
+      {
+        "id": "tempo-wallet",
+        "label": "Tempo Wallet (pathUSD)",
+        "kind": "redis"
+      }
+    ],
+    "edges": [
+      {
+        "source": "ai-agent",
+        "target": "mpprouter",
+        "type": "http-call"
+      },
+      {
+        "source": "mpprouter",
+        "target": "phala-intel-tdx-enclave",
+        "type": "http-call"
+      },
+      {
+        "source": "ai-agent",
+        "target": "tempo-wallet",
+        "type": "tcp-dep"
+      }
+    ]
+  },
+  "parse_error": null,
+  "diff": {
+    "graph_sha256": "fe3a2cd1debaeeeac3727be48f6436a18975199dbafebb7d61d797546aa395f7",
+    "rendered_png_sha256": "167f6972a78649b284fe015ed294c2fc87653e1854f414dfa02b73ba55d94fbc",
+    "renderer": "graphviz-v1",
+    "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+    "provider": "nvidia",
+    "prompt_version": "visual-v2-graph-context",
+    "report": {
+      "missed_nodes": [],
+      "extra_nodes": [],
+      "misread_arrows": [],
+      "uncertain_observations": [
+        "Original sketch shows 'encrypted + MPP voucher' arrow from AI Agent to mppRouter, but canonical graph has no edge between these nodes; unclear if this is a missing node or missing edge",
+        "Original sketch shows 'SSE stream (chunks)' arrow from mppRouter to AI Agent, but canonical graph has no edge between these nodes; unclear if this is a missing node or missing edge",
+        "Original sketch shows 'encrypted response' arrow from Phala Intel TDX Enclave to mppRouter, but canonical graph has no edge between these nodes; unclear if this is a missing node or missing edge"
+      ],
+      "summary": "Original sketch shows bidirectional encrypted communication between AI Agent and mppRouter with SSE stream and encrypted response, while canonical graph only shows unidirectional http-call from AI Agent to mppRouter and http-call from mppRouter to Phala Intel TDX Enclave, with no evidence of SSE stream or encrypted response paths"
+    }
+  },
+  "wiring": {
+    "graph_sha256": "fe3a2cd1debaeeeac3727be48f6436a18975199dbafebb7d61d797546aa395f7",
+    "compose_sha256": "040d600d7d57ac7754b50b7232f7b680d7af164f63d59d25268ab1dffe9604f0",
+    "report": {
+      "status": "Compose wiring validated",
+      "edges": [
+        {
+          "source": "ai-agent",
+          "target": "mpprouter",
+          "type": "http-call",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "source": "mpprouter",
+          "target": "phala-intel-tdx-enclave",
+          "type": "http-call",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "source": "ai-agent",
+          "target": "tempo-wallet",
+          "type": "tcp-dep",
+          "ok": true,
+          "detail": ""
+        }
+      ],
+      "logs": "mpprouter-1  | 2026-12-04T06:16:03.269785634Z INFO:     Started server process [1]\nmpprouter-1  | 2026-12-04T06:16:03.269814044Z INFO:     Waiting for application startup.\nmpprouter-1  | 2026-12-04T06:16:03.351014747Z INFO:     Application startup complete.\nmpprouter-1  | 2026-12-04T06:16:03.353079476Z INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)\nmpprouter-1  | 2026-12-04T06:16:03.355382558Z HTTP Request: GET http://phala-intel-tdx-enclave:8000/health \"HTTP/1.1 200 OK\"\nmpprouter-1  | 2026-12-04T06:16:03.356073800Z SKETCHSCAFFOLD_WIRE_RESULT {\"ok\": true, \"source\": \"mpprouter\", \"target\": \"phala-intel-tdx-enclave\", \"type\": \"http-call\"}\nmpprouter-1  | 2026-12-04T06:16:03.386395805Z INFO:     172.20.0.4:59288 - \"GET /health HTTP/1.1\" 200 OK\nmpprouter-1  | 2026-12-04T06:16:07.552565061Z INFO:     127.0.0.1:33504 - \"GET /health HTTP/1.1\" 200 OK\ntempo-wallet-1  | 2026-12-04T06:16:01.540133566Z 1:C 04 Dec 2026 06:16:01.539 * oO0OoO0OoO0Oo Redis is starting oO0OoO0OoO0Oo\ntempo-wallet-1  | 2026-12-04T06:16:01.540172286Z 1:C 04 Dec 2026 06:16:01.539 * Redis version=7.4.2, bits=64, commit=00000000, modified=0, pid=1, just started\ntempo-wallet-1  | 2026-12-04T06:16:01.540174017Z 1:C 04 Dec 2026 06:16:01.539 * Configuration loaded\ntempo-wallet-1  | 2026-12-04T06:16:01.540441969Z 1:M 04 Dec 2026 06:16:01.540 * monotonic clock: POSIX clock_gettime\ntempo-wallet-1  | 2026-12-04T06:16:01.541204392Z 1:M 04 Dec 2026 06:16:01.541 * Running mode=standalone, port=6379.\ntempo-wallet-1  | 2026-12-04T06:16:01.541912985Z 1:M 04 Dec 2026 06:16:01.541 * Server initialized\ntempo-wallet-1  | 2026-12-04T06:16:01.541925413Z 1:M 04 Dec 2026 06:16:01.541 * Ready to accept connections tcp\nai-agent-1      | 2026-12-04T06:16:03.301164537Z INFO:     Started server process [1]\nai-agent-1                 | 2026-12-04T06:16:03.301191815Z INFO:     Waiting for application startup.\nai-agent-1                 | 2026-12-04T06:16:03.380473780Z INFO:     Application startup complete.\nphala-intel-tdx-enclave-1  | 2026-12-04T06:16:03.138874229Z INFO:     Started server process [1]\nai-agent-1                 | 2026-12-04T06:16:03.384045259Z INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)\nai-agent-1                 | 2026-12-04T06:16:03.385383772Z SKETCHSCAFFOLD_WIRE_RESULT {\"ok\": true, \"source\": \"ai-agent\", \"target\": \"tempo-wallet\", \"type\": \"tcp-dep\"}\nai-agent-1                 | 2026-12-04T06:16:03.387088869Z HTTP Request: GET http://mpprouter:8000/health \"HTTP/1.1 200 OK\"\nphala-intel-tdx-enclave-1  | 2026-12-04T06:16:03.138908411Z INFO:     Waiting for application startup.\nphala-intel-tdx-enclave-1  | 2026-12-04T06:16:03.139023412Z INFO:     Application startup complete.\nai-agent-1                 | 2026-12-04T06:16:03.387834779Z SKETCHSCAFFOLD_WIRE_RESULT {\"ok\": true, \"source\": \"ai-agent\", \"target\": \"mpprouter\", \"type\": \"http-call\"}\nai-agent-1                 | 2026-12-04T06:16:07.422326293Z INFO:     127.0.0.1:33500 - \"GET /health HTTP/1.1\" 200 OK\nphala-intel-tdx-enclave-1  | 2026-12-04T06:16:03.139339126Z INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)\nphala-intel-tdx-enclave-1  | 2026-12-04T06:16:03.354807835Z INFO:     172.20.0.5:40218 - \"GET /health HTTP/1.1\" 200 OK\nphala-intel-tdx-enclave-1  | 2026-12-04T06:16:07.215072062Z INFO:     127.0.0.1:33488 - \"GET /health HTTP/1.1\" 200 OK\n",
+      "duration_seconds": 8.297
+    }
+  },
+  "attempts": [
+    {
+      "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+      "provider": "nvidia",
+      "response": "{\n  \"nodes\": [\n    {\n      \"id\": \"ai-agent\",\n      \"label\": \"AI Agent (client)\",\n      \"kind\": \"fastapi\"\n    },\n    {\n      \"id\": \"mpprouter\",\n      \"label\": \"mppRouter BLIND RELAY (Hono + mppx)\",\n      \"kind\": \"fastapi\"\n    },\n    {\n      \"id\": \"phala-intel-tdx-enclave\",\n      \"label\": \"Phala Intel TDX Enclave (Hardware)\",\n      \"kind\": \"fastapi\"\n    },\n    {\n      \"id\": \"tempo-wallet\",\n      \"label\": \"Tempo Wallet (pathUSD)\",\n      \"kind\": \"redis\"\n    }\n  ],\n  \"edges\": [\n    {\n      \"source\": \"ai-agent\",\n      \"target\": \"mpprouter\",\n      \"type\": \"http-call\"\n    },\n    {\n      \"source\": \"mpprouter\",\n      \"target\": \"phala-intel-tdx-enclave\",\n      \"type\": \"http-call\"\n    },\n    {\n      \"source\": \"ai-agent\",\n      \"target\": \"tempo-wallet\",\n      \"type\": \"tcp-dep\"\n    }\n  ]\n}",
+      "image_sha256": [
+        "c843af533fd4cf7d2364966f4047c70594ac70bd7699cb57bd29ff649327882f"
+      ],
+      "schema_sha256": "76367bc802549a0c3fa57a9fd0c307e45eff15230d44dac233dabcd3bc9c5695",
+      "prompt_sha256": "ec8a66ca0fe1536210f47311d2319afba2b1572dbe94a2fec6c2d81c51be2e92"
+    },
+    {
+      "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+      "provider": "nvidia",
+      "response": "{\n  \"missed_nodes\": [],\n  \"extra_nodes\": [],\n  \"misread_arrows\": [],\n  \"uncertain_observations\": [\n    \"Original sketch shows 'encrypted + MPP voucher' arrow from AI Agent to mppRouter, but canonical graph has no edge between these nodes; unclear if this is a missing node or missing edge\",\n    \"Original sketch shows 'SSE stream (chunks)' arrow from mppRouter to AI Agent, but canonical graph has no edge between these nodes; unclear if this is a missing node or missing edge\",\n    \"Original sketch shows 'encrypted response' arrow from Phala Intel TDX Enclave to mppRouter, but canonical graph has no edge between these nodes; unclear if this is a missing node or missing edge\"\n  ],\n  \"summary\": \"Original sketch shows bidirectional encrypted communication between AI Agent and mppRouter with SSE stream and encrypted response, while canonical graph only shows unidirectional http-call from AI Agent to mppRouter and http-call from mppRouter to Phala Intel TDX Enclave, with no evidence of SSE stream or encrypted response paths\"\n}",
+      "image_sha256": [
+        "c843af533fd4cf7d2364966f4047c70594ac70bd7699cb57bd29ff649327882f",
+        "167f6972a78649b284fe015ed294c2fc87653e1854f414dfa02b73ba55d94fbc"
+      ],
+      "schema_sha256": "b662650b878dd3738a62674f5022f70896d8cab6911c9ce2c505449c81535321",
+      "prompt_sha256": "f6c58e4aa6b47ae13e6c9f9c1c895e56d0b36977419cfbb3c6282e89c06f3dd3"
+    }
+  ]
+}

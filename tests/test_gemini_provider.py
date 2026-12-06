@@ -130,6 +130,7 @@ def test_transient_failure_uses_lite_with_same_image_and_schema(status):
     first, second = interactions.requests
     assert first["model"] == "gemini-3.8-flash"
     assert second == {**first, "model": "gemini-3.5-flash-lite"}
+    assert provider.last_model == "gemini-3.5-flash-lite"
 
 
 @pytest.mark.parametrize(

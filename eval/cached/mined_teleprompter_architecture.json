@@ -1,0 +1,193 @@
+{
+  "version": 1,
+  "sample_id": "mined_teleprompter_architecture",
+  "provenance": "live",
+  "evidence": "eval.collect",
+  "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+  "provider": "nvidia",
+  "captured_at": "2026-12-04T06:15:49.465602+00:00",
+  "image_sha256": "14b0460777fedbd2538130a059d08c607d9dcd8b2d1e1da41e879a4c0e846d11",
+  "ground_truth_sha256": "6c5e71eb747ad5caffe5caf65e12d946f45975f2031b7be66e647466c10ea745",
+  "parsed_graph": {
+    "nodes": [
+      {
+        "id": "websock_bridge",
+        "label": "WebSocket Bridge",
+        "kind": "fastapi"
+      },
+      {
+        "id": "obsidian_plugin",
+        "label": "Obsidian Plugin",
+        "kind": "fastapi"
+      },
+      {
+        "id": "elevenlabs",
+        "label": "ElevenLabs",
+        "kind": "fastapi"
+      },
+      {
+        "id": "citation_resolver",
+        "label": "Citation Resolver",
+        "kind": "fastapi"
+      },
+      {
+        "id": "floating_window",
+        "label": "Floating window",
+        "kind": "fastapi"
+      },
+      {
+        "id": "read_aloud",
+        "label": "Read-aloud",
+        "kind": "fastapi"
+      },
+      {
+        "id": "voice_tracking",
+        "label": "Voice tracking",
+        "kind": "fastapi"
+      },
+      {
+        "id": "obs_service",
+        "label": "OBS Service",
+        "kind": "fastapi"
+      }
+    ],
+    "edges": [
+      {
+        "source": "websock_bridge",
+        "target": "obsidian_plugin",
+        "type": "http-call"
+      },
+      {
+        "source": "websock_bridge",
+        "target": "elevenlabs",
+        "type": "http-call"
+      },
+      {
+        "source": "websock_bridge",
+        "target": "citation_resolver",
+        "type": "http-call"
+      },
+      {
+        "source": "websock_bridge",
+        "target": "floating_window",
+        "type": "http-call"
+      },
+      {
+        "source": "websock_bridge",
+        "target": "read_aloud",
+        "type": "http-call"
+      },
+      {
+        "source": "websock_bridge",
+        "target": "voice_tracking",
+        "type": "http-call"
+      },
+      {
+        "source": "websock_bridge",
+        "target": "obs_service",
+        "type": "http-call"
+      }
+    ]
+  },
+  "parse_error": null,
+  "diff": {
+    "graph_sha256": "6c50d37c6fd0010a56bcc88a58e18e4cd36312ca450497e50e4821c8d1a61db3",
+    "rendered_png_sha256": "4afa27bcbb3580301c5791c862a73900150067501a3723664a0c7995a57fac63",
+    "renderer": "graphviz-v1",
+    "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+    "provider": "nvidia",
+    "prompt_version": "visual-v2-graph-context",
+    "report": {
+      "missed_nodes": [],
+      "extra_nodes": [],
+      "misread_arrows": [],
+      "uncertain_observations": [
+        "The original architecture sketch (IMAGE 1) does not clearly depict the Obsidian Plugin as a separate node with a distinct label; it is shown as part of the WebSocket Bridge's internal structure. The canonical graph (IMAGE 2) treats it as a separate node, which may not be visually evident in the original sketch."
+      ],
+      "summary": "The canonical graph (IMAGE 2) includes the Obsidian Plugin as a separate node, which may not be clearly depicted in the original architecture sketch (IMAGE 1). No clear mismatches in nodes, edges, or edge types were found beyond the uncertainty regarding the Obsidian Plugin's representation in the original sketch."
+    }
+  },
+  "wiring": {
+    "graph_sha256": "6c50d37c6fd0010a56bcc88a58e18e4cd36312ca450497e50e4821c8d1a61db3",
+    "compose_sha256": "2d94f82dbde985382fb92f12bc9d5fc91768dddba17b1bd5445833234e7518c2",
+    "report": {
+      "status": "Compose wiring validated",
+      "edges": [
+        {
+          "source": "websock_bridge",
+          "target": "obsidian_plugin",
+          "type": "http-call",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "source": "websock_bridge",
+          "target": "elevenlabs",
+          "type": "http-call",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "source": "websock_bridge",
+          "target": "citation_resolver",
+          "type": "http-call",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "source": "websock_bridge",
+          "target": "floating_window",
+          "type": "http-call",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "source": "websock_bridge",
+          "target": "read_aloud",
+          "type": "http-call",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "source": "websock_bridge",
+          "target": "voice_tracking",
+          "type": "http-call",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "source": "websock_bridge",
+          "target": "obs_service",
+          "type": "http-call",
+          "ok": true,
+          "detail": ""
+        }
+      ],
+      "logs": "obsidian_plugin-1    | 2026-12-04T06:16:09.139262516Z INFO:     Started server process [1]\ncitation_resolver-1  | 2026-12-04T06:16:08.462895620Z INFO:     Started server process [1]\ncitation_resolver-1  | 2026-12-04T06:16:08.462939521Z INFO:     Waiting for application startup.\ncitation_resolver-1  | 2026-12-04T06:16:08.462956977Z INFO:     Application startup complete.\ncitation_resolver-1  | 2026-12-04T06:16:08.463460468Z INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)\ncitation_resolver-1  | 2026-12-04T06:16:09.291339516Z INFO:     172.21.0.5:43858 - \"GET /health HTTP/1.1\" 200 OK\ncitation_resolver-1  | 2026-12-04T06:16:11.664712587Z INFO:     127.0.0.1:35808 - \"GET /health HTTP/1.1\" 200 OK\nfloating_window-1    | 2026-12-04T06:16:08.395991104Z INFO:     Started server process [1]\nfloating_window-1    | 2026-12-04T06:16:08.396027550Z INFO:     Waiting for application startup.\nfloating_window-1    | 2026-12-04T06:16:08.396251180Z INFO:     Application startup complete.\nfloating_window-1    | 2026-12-04T06:16:08.396742940Z INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)\nfloating_window-1    | 2026-12-04T06:16:09.290833836Z INFO:     172.21.0.5:40696 - \"GET /health HTTP/1.1\" 200 OK\nfloating_window-1    | 2026-12-04T06:16:11.315645548Z INFO:     127.0.0.1:35794 - \"GET /health HTTP/1.1\" 200 OK\nobsidian_plugin-1    | 2026-12-04T06:16:09.139307648Z INFO:     Waiting for application startup.\nobsidian_plugin-1    | 2026-12-04T06:16:09.139624030Z INFO:     Application startup complete.\nobsidian_plugin-1    | 2026-12-04T06:16:09.140126715Z INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)\nobsidian_plugin-1    | 2026-12-04T06:16:09.290513476Z INFO:     172.21.0.5:38026 - \"GET /health HTTP/1.1\" 200 OK\nobsidian_plugin-1    | 2026-12-04T06:16:12.282000817Z INFO:     127.0.0.1:35838 - \"GET /health HTTP/1.1\" 200 OK\nwebsock_bridge-1     | 2026-12-04T06:16:08.870542155Z INFO:     Started server process [1]\nwebsock_bridge-1     | 2026-12-04T06:16:08.870590224Z INFO:     Waiting for application startup.\nwebsock_bridge-1     | 2026-12-04T06:16:09.277764971Z INFO:     Application startup complete.\nwebsock_bridge-1     | 2026-12-04T06:16:09.285839903Z INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)\nwebsock_bridge-1     | 2026-12-04T06:16:09.292660339Z HTTP Request: GET http://obsidian_plugin:8000/health \"HTTP/1.1 200 OK\"\nwebsock_bridge-1     | 2026-12-04T06:16:09.293274601Z HTTP Request: GET http://elevenlabs:8000/health \"HTTP/1.1 200 OK\"\nwebsock_bridge-1     | 2026-12-04T06:16:09.293897623Z HTTP Request: GET http://floating_window:8000/health \"HTTP/1.1 200 OK\"\nwebsock_bridge-1     | 2026-12-04T06:16:09.294269701Z HTTP Request: GET http://citation_resolver:8000/health \"HTTP/1.1 200 OK\"\nwebsock_bridge-1     | 2026-12-04T06:16:09.294601431Z HTTP Request: GET http://voice_tracking:8000/health \"HTTP/1.1 200 OK\"\nwebsock_bridge-1     | 2026-12-04T06:16:09.296261766Z SKETCHSCAFFOLD_WIRE_RESULT {\"ok\": true, \"source\": \"websock_bridge\", \"target\": \"obsidian_plugin\", \"type\": \"http-call\"}\nwebsock_bridge-1     | 2026-12-04T06:16:09.296291727Z SKETCHSCAFFOLD_WIRE_RESULT {\"ok\": true, \"source\": \"websock_bridge\", \"target\": \"elevenlabs\", \"type\": \"http-call\"}\nwebsock_bridge-1     | 2026-12-04T06:16:09.296523650Z SKETCHSCAFFOLD_WIRE_RESULT {\"ok\": true, \"source\": \"websock_bridge\", \"target\": \"floating_window\", \"type\": \"http-call\"}\nwebsock_bridge-1     | 2026-12-04T06:16:09.296644903Z SKETCHSCAFFOLD_WIRE_RESULT {\"ok\": true, \"source\": \"websock_bridge\", \"target\": \"citation_resolver\", \"type\": \"http-call\"}\nwebsock_bridge-1     | 2026-12-04T06:16:09.296703014Z SKETCHSCAFFOLD_WIRE_RESULT {\"ok\": true, \"source\": \"websock_bridge\", \"target\": \"voice_tracking\", \"type\": \"http-call\"}\nwebsock_bridge-1     | 2026-12-04T06:16:10.319151835Z HTTP Request: GET http://read_aloud:8000/health \"HTTP/1.1 200 OK\"\nwebsock_bridge-1     | 2026-12-04T06:16:10.319684542Z SKETCHSCAFFOLD_WIRE_RESULT {\"ok\": true, \"source\": \"websock_bridge\", \"target\": \"read_aloud\", \"type\": \"http-call\"}\nwebsock_bridge-1     | 2026-12-04T06:16:10.320140875Z HTTP Request: GET http://obs_service:8000/health \"HTTP/1.1 200 OK\"\nwebsock_bridge-1     | 2026-12-04T06:16:10.325739425Z SKETCHSCAFFOLD_WIRE_RESULT {\"ok\": true, \"source\": \"websock_bridge\", \"target\": \"obs_service\", \"type\": \"http-call\"}\nwebsock_bridge-1     | 2026-12-04T06:16:12.153579034Z INFO:     127.0.0.1:35828 - \"GET /health HTTP/1.1\" 200 OK\nelevenlabs-1         | 2026-12-04T06:16:08.640399760Z INFO:     Started server process [1]\nelevenlabs-1         | 2026-12-04T06:16:08.640547955Z INFO:     Waiting for application startup.\nelevenlabs-1         | 2026-12-04T06:16:08.640958062Z INFO:     Application startup complete.\nelevenlabs-1         | 2026-12-04T06:16:08.641477238Z INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)\nelevenlabs-1         | 2026-12-04T06:16:09.290472563Z INFO:     172.21.0.5:39300 - \"GET /health HTTP/1.1\" 200 OK\nelevenlabs-1         | 2026-12-04T06:16:11.869055523Z INFO:     127.0.0.1:35812 - \"GET /health HTTP/1.1\" 200 OK\nvoice_tracking-1     | 2026-12-04T06:16:09.190171801Z INFO:     Started server process [1]\nread_aloud-1         | 2026-12-04T06:16:09.576555342Z INFO:     Started server process [1]\nread_aloud-1         | 2026-12-04T06:16:09.576584446Z INFO:     Waiting for application startup.\nread_aloud-1         | 2026-12-04T06:16:09.576635597Z INFO:     Application startup complete.\nvoice_tracking-1     | 2026-12-04T06:16:09.190226993Z INFO:     Waiting for application startup.\nvoice_tracking-1     | 2026-12-04T06:16:09.190524419Z INFO:     Application startup complete.\nvoice_tracking-1     | 2026-12-04T06:16:09.191089139Z INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)\nvoice_tracking-1     | 2026-12-04T06:16:09.291556295Z INFO:     172.21.0.5:42724 - \"GET /health HTTP/1.1\" 200 OK\nvoice_tracking-1     | 2026-12-04T06:16:12.224263484Z INFO:     127.0.0.1:35834 - \"GET /health HTTP/1.1\" 200 OK\nread_aloud-1         | 2026-12-04T06:16:09.576813142Z INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)\nread_aloud-1         | 2026-12-04T06:16:10.317991851Z INFO:     172.21.0.5:33260 - \"GET /health HTTP/1.1\" 200 OK\nread_aloud-1         | 2026-12-04T06:16:12.762574819Z INFO:     127.0.0.1:35866 - \"GET /health HTTP/1.1\" 200 OK\nobs_service-1        | 2026-12-04T06:16:09.424320879Z INFO:     Started server process [1]\nobs_service-1        | 2026-12-04T06:16:09.424359031Z INFO:     Waiting for application startup.\nobs_service-1        | 2026-12-04T06:16:09.424360521Z INFO:     Application startup complete.\nobs_service-1        | 2026-12-04T06:16:09.424652180Z INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)\nobs_service-1        | 2026-12-04T06:16:10.319311137Z INFO:     172.21.0.5:33892 - \"GET /health HTTP/1.1\" 200 OK\nobs_service-1        | 2026-12-04T06:16:12.525904804Z INFO:     127.0.0.1:35850 - \"GET /health HTTP/1.1\" 200 OK\n",
+      "duration_seconds": 9.484
+    }
+  },
+  "attempts": [
+    {
+      "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+      "provider": "nvidia",
+      "response": "{\n  \"nodes\": [\n    {\n      \"id\": \"websock_bridge\",\n      \"label\": \"WebSocket Bridge\",\n      \"kind\": \"fastapi\"\n    },\n    {\n      \"id\": \"obsidian_plugin\",\n      \"label\": \"Obsidian Plugin\",\n      \"kind\": \"fastapi\"\n    },\n    {\n      \"id\": \"elevenlabs\",\n      \"label\": \"ElevenLabs\",\n      \"kind\": \"fastapi\"\n    },\n    {\n      \"id\": \"citation_resolver\",\n      \"label\": \"Citation Resolver\",\n      \"kind\": \"fastapi\"\n    },\n    {\n      \"id\": \"floating_window\",\n      \"label\": \"Floating window\",\n      \"kind\": \"fastapi\"\n    },\n    {\n      \"id\": \"read_aloud\",\n      \"label\": \"Read-aloud\",\n      \"kind\": \"fastapi\"\n    },\n    {\n      \"id\": \"voice_tracking\",\n      \"label\": \"Voice tracking\",\n      \"kind\": \"fastapi\"\n    },\n    {\n      \"id\": \"obs_service\",\n      \"label\": \"OBS Service\",\n      \"kind\": \"fastapi\"\n    }\n  ],\n  \"edges\": [\n    {\n      \"source\": \"websock_bridge\",\n      \"target\": \"obsidian_plugin\",\n      \"type\": \"http-call\"\n    },\n    {\n      \"source\": \"websock_bridge\",\n      \"target\": \"elevenlabs\",\n      \"type\": \"http-call\"\n    },\n    {\n      \"source\": \"websock_bridge\",\n      \"target\": \"citation_resolver\",\n      \"type\": \"http-call\"\n    },\n    {\n      \"source\": \"websock_bridge\",\n      \"target\": \"floating_window\",\n      \"type\": \"http-call\"\n    },\n    {\n      \"source\": \"websock_bridge\",\n      \"target\": \"read_aloud\",\n      \"type\": \"http-call\"\n    },\n    {\n      \"source\": \"websock_bridge\",\n      \"target\": \"voice_tracking\",\n      \"type\": \"http-call\"\n    },\n    {\n      \"source\": \"websock_bridge\",\n      \"target\": \"obs_service\",\n      \"type\": \"http-call\"\n    }\n  ]\n}",
+      "image_sha256": [
+        "14b0460777fedbd2538130a059d08c607d9dcd8b2d1e1da41e879a4c0e846d11"
+      ],
+      "schema_sha256": "76367bc802549a0c3fa57a9fd0c307e45eff15230d44dac233dabcd3bc9c5695",
+      "prompt_sha256": "ec8a66ca0fe1536210f47311d2319afba2b1572dbe94a2fec6c2d81c51be2e92"
+    },
+    {
+      "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+      "provider": "nvidia",
+      "response": "{\n  \"missed_nodes\": [],\n  \"extra_nodes\": [],\n  \"misread_arrows\": [],\n  \"uncertain_observations\": [\n    \"The original architecture sketch (IMAGE 1) does not clearly depict the Obsidian Plugin as a separate node with a distinct label; it is shown as part of the WebSocket Bridge's internal structure. The canonical graph (IMAGE 2) treats it as a separate node, which may not be visually evident in the original sketch.\"\n  ],\n  \"summary\": \"The canonical graph (IMAGE 2) includes the Obsidian Plugin as a separate node, which may not be clearly depicted in the original architecture sketch (IMAGE 1). No clear mismatches in nodes, edges, or edge types were found beyond the uncertainty regarding the Obsidian Plugin's representation in the original sketch.\"\n}",
+      "image_sha256": [
+        "14b0460777fedbd2538130a059d08c607d9dcd8b2d1e1da41e879a4c0e846d11",
+        "4afa27bcbb3580301c5791c862a73900150067501a3723664a0c7995a57fac63"
+      ],
+      "schema_sha256": "b662650b878dd3738a62674f5022f70896d8cab6911c9ce2c505449c81535321",
+      "prompt_sha256": "5c5ea599c5df7f2f79a92c8da30c3062fe56079ca42752db2d4577185a064383"
+    }
+  ]
+}

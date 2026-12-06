@@ -1,0 +1,91 @@
+{
+  "version": 1,
+  "sample_id": "generated_13",
+  "provenance": "live",
+  "evidence": "eval.collect",
+  "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+  "provider": "nvidia",
+  "captured_at": "2026-12-04T06:14:26.600176+00:00",
+  "image_sha256": "d1a799cca3997dc62c222caa8eb574832ed1056e416e0d9191b39d1b337c3e20",
+  "ground_truth_sha256": "246790a8621ba6215bc732ce21da869954a3e111d7f4459d04599128a1bfe0e4",
+  "parsed_graph": {
+    "nodes": [
+      {
+        "id": "web_api_fastapi",
+        "label": "Web API fastapi",
+        "kind": "fastapi"
+      },
+      {
+        "id": "session_cache_redis",
+        "label": "Session Cache redis",
+        "kind": "redis"
+      }
+    ],
+    "edges": [
+      {
+        "source": "web_api_fastapi",
+        "target": "session_cache_redis",
+        "type": "db-connection"
+      }
+    ]
+  },
+  "parse_error": null,
+  "diff": {
+    "graph_sha256": "22949b9354551b94b6bde1035c51d2659b0b6b24167af62698d5438bae20a4ec",
+    "rendered_png_sha256": "b654329b477e84b01ff59bdee1411fcd6014f54d412acc74ee4abc8a7e2c6331",
+    "renderer": "graphviz-v1",
+    "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+    "provider": "nvidia",
+    "prompt_version": "visual-v2-graph-context",
+    "report": {
+      "missed_nodes": [],
+      "extra_nodes": [],
+      "misread_arrows": [],
+      "uncertain_observations": [
+        "The original sketch shows a 'db-connection' label with an arrow pointing from Web API fastapi to Session Cache redis. The canonical graph correctly represents this as a 'db-connection' edge from 'web_api_fastapi' to 'session_cache_redis'. No discrepancies found in edge type, direction, or node labels."
+      ],
+      "summary": "No mismatches detected. The original sketch's 'db-connection' arrow from Web API fastapi to Session Cache redis is accurately represented in the canonical graph as a 'db-connection' edge from 'web_api_fastapi' to 'session_cache_redis'. All nodes and edge types match exactly."
+    }
+  },
+  "wiring": {
+    "graph_sha256": "22949b9354551b94b6bde1035c51d2659b0b6b24167af62698d5438bae20a4ec",
+    "compose_sha256": "e3a6d5063f26068670db84d92ba9600d5ce2c1bbdca2f812298c7064db1cfd28",
+    "report": {
+      "status": "Compose wiring validated",
+      "edges": [
+        {
+          "source": "web_api_fastapi",
+          "target": "session_cache_redis",
+          "type": "db-connection",
+          "ok": true,
+          "detail": ""
+        }
+      ],
+      "logs": "web_api_fastapi-1      | 2026-12-04T06:14:35.871887509Z INFO:     Started server process [1]\nweb_api_fastapi-1      | 2026-12-04T06:14:35.871922035Z INFO:     Waiting for application startup.\nweb_api_fastapi-1      | 2026-12-04T06:14:35.874613015Z INFO:     Application startup complete.\nweb_api_fastapi-1      | 2026-12-04T06:14:35.875010543Z INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)\nweb_api_fastapi-1      | 2026-12-04T06:14:35.881858795Z SKETCHSCAFFOLD_WIRE_RESULT {\"ok\": true, \"source\": \"web_api_fastapi\", \"target\": \"session_cache_redis\", \"type\": \"db-connection\"}\nweb_api_fastapi-1      | 2026-12-04T06:14:39.412407715Z INFO:     127.0.0.1:51478 - \"GET /health HTTP/1.1\" 200 OK\nsession_cache_redis-1  | 2026-12-04T06:14:34.282946603Z 1:C 04 Dec 2026 06:14:34.282 * oO0OoO0OoO0Oo Redis is starting oO0OoO0OoO0Oo\nsession_cache_redis-1  | 2026-12-04T06:14:34.282982643Z 1:C 04 Dec 2026 06:14:34.282 * Redis version=7.4.2, bits=64, commit=00000000, modified=0, pid=1, just started\nsession_cache_redis-1  | 2026-12-04T06:14:34.282985112Z 1:C 04 Dec 2026 06:14:34.282 * Configuration loaded\nsession_cache_redis-1  | 2026-12-04T06:14:34.283378806Z 1:M 04 Dec 2026 06:14:34.283 * monotonic clock: POSIX clock_gettime\nsession_cache_redis-1  | 2026-12-04T06:14:34.286210347Z 1:M 04 Dec 2026 06:14:34.285 * Running mode=standalone, port=6379.\nsession_cache_redis-1  | 2026-12-04T06:14:34.287703406Z 1:M 04 Dec 2026 06:14:34.287 * Server initialized\nsession_cache_redis-1  | 2026-12-04T06:14:34.287723119Z 1:M 04 Dec 2026 06:14:34.287 * Ready to accept connections tcp\n",
+      "duration_seconds": 7.484
+    }
+  },
+  "attempts": [
+    {
+      "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+      "provider": "nvidia",
+      "response": "{\n  \"nodes\": [\n    {\n      \"id\": \"web_api_fastapi\",\n      \"label\": \"Web API fastapi\",\n      \"kind\": \"fastapi\"\n    },\n    {\n      \"id\": \"session_cache_redis\",\n      \"label\": \"Session Cache redis\",\n      \"kind\": \"redis\"\n    }\n  ],\n  \"edges\": [\n    {\n      \"source\": \"web_api_fastapi\",\n      \"target\": \"session_cache_redis\",\n      \"type\": \"db-connection\"\n    }\n  ]\n}",
+      "image_sha256": [
+        "d1a799cca3997dc62c222caa8eb574832ed1056e416e0d9191b39d1b337c3e20"
+      ],
+      "schema_sha256": "76367bc802549a0c3fa57a9fd0c307e45eff15230d44dac233dabcd3bc9c5695",
+      "prompt_sha256": "ec8a66ca0fe1536210f47311d2319afba2b1572dbe94a2fec6c2d81c51be2e92"
+    },
+    {
+      "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+      "provider": "nvidia",
+      "response": "{\n  \"missed_nodes\": [],\n  \"extra_nodes\": [],\n  \"misread_arrows\": [],\n  \"uncertain_observations\": [\n    \"The original sketch shows a 'db-connection' label with an arrow pointing from Web API fastapi to Session Cache redis. The canonical graph correctly represents this as a 'db-connection' edge from 'web_api_fastapi' to 'session_cache_redis'. No discrepancies found in edge type, direction, or node labels.\"\n  ],\n  \"summary\": \"No mismatches detected. The original sketch's 'db-connection' arrow from Web API fastapi to Session Cache redis is accurately represented in the canonical graph as a 'db-connection' edge from 'web_api_fastapi' to 'session_cache_redis'. All nodes and edge types match exactly.\"\n}",
+      "image_sha256": [
+        "d1a799cca3997dc62c222caa8eb574832ed1056e416e0d9191b39d1b337c3e20",
+        "b654329b477e84b01ff59bdee1411fcd6014f54d412acc74ee4abc8a7e2c6331"
+      ],
+      "schema_sha256": "b662650b878dd3738a62674f5022f70896d8cab6911c9ce2c505449c81535321",
+      "prompt_sha256": "11d7d54a73c9cee67a49221c6db310d5b8ad8a3c0e09f7262576087aa809e935"
+    }
+  ]
+}

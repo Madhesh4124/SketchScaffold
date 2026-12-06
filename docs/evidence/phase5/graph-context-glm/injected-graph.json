@@ -1,0 +1,21 @@
+{
+  "nodes": [
+    {
+      "id": "api_1",
+      "label": "Web API",
+      "kind": "fastapi"
+    },
+    {
+      "id": "api_2",
+      "label": "Worker API 2",
+      "kind": "fastapi"
+    }
+  ],
+  "edges": [
+    {
+      "source": "api_2",
+      "target": "api_1",
+      "type": "http-call"
+    }
+  ]
+}

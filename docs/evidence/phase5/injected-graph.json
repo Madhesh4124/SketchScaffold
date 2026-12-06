@@ -1,0 +1,41 @@
+{
+  "nodes": [
+    {
+      "id": "api_1",
+      "label": "Web API",
+      "kind": "fastapi"
+    },
+    {
+      "id": "api_2",
+      "label": "Worker API 3",
+      "kind": "fastapi"
+    },
+    {
+      "id": "api_3",
+      "label": "Profile API 3",
+      "kind": "fastapi"
+    },
+    {
+      "id": "database",
+      "label": "Primary Store",
+      "kind": "postgres"
+    }
+  ],
+  "edges": [
+    {
+      "source": "api_2",
+      "target": "api_1",
+      "type": "http-call"
+    },
+    {
+      "source": "api_2",
+      "target": "api_3",
+      "type": "http-call"
+    },
+    {
+      "source": "api_3",
+      "target": "database",
+      "type": "db-connection"
+    }
+  ]
+}

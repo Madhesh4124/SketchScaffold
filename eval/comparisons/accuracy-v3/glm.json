@@ -1,0 +1,202 @@
+{
+  "mode": "cached-only",
+  "complete": false,
+  "coverage": {
+    "dataset": 20,
+    "cached": 2,
+    "missing": [
+      "generated_01",
+      "generated_03",
+      "generated_05",
+      "generated_06",
+      "generated_07",
+      "generated_08",
+      "generated_09",
+      "generated_10",
+      "generated_11",
+      "generated_12",
+      "generated_13",
+      "generated_14",
+      "generated_15",
+      "mined_itwin_system_context",
+      "mined_itwin_qa_workflow",
+      "mined_kapil_file_ingestion",
+      "mined_router_mpp",
+      "mined_teleprompter_architecture"
+    ]
+  },
+  "parse": {
+    "nodes": {
+      "tp": 8,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "edges": {
+      "tp": 7,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    }
+  },
+  "by_parse_model": {
+    "nvidia/z-ai/glm-5.3-flash": {
+      "samples": 2,
+      "nodes": {
+        "tp": 8,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "edges": {
+        "tp": 7,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      }
+    }
+  },
+  "by_source": {
+    "generated": {
+      "samples": 2,
+      "nodes": {
+        "tp": 8,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "edges": {
+        "tp": 7,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      }
+    }
+  },
+  "diff": {
+    "samples": 1,
+    "flagged": 0,
+    "judged": 0,
+    "real_errors": 0,
+    "unreviewed": 0,
+    "precision": null
+  },
+  "wiring": {
+    "measured": 0,
+    "passed": 0,
+    "pass_rate": null
+  },
+  "safety": {
+    "generated": 2,
+    "validated": 2,
+    "violations": 0,
+    "rate": 1.0,
+    "rejected_parses": 0,
+    "generation_failures": 0
+  },
+  "samples": [
+    {
+      "id": "generated_02",
+      "source": "generated",
+      "parse_provider": "nvidia",
+      "parse_model": "z-ai/glm-5.3-flash",
+      "diff_provider": "nvidia",
+      "diff_model": "z-ai/glm-5.3-flash",
+      "diff_prompt_version": "visual-v3-structured-checked",
+      "parse": {
+        "nodes": {
+          "tp": 3,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "edges": {
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        }
+      },
+      "parse_valid": true,
+      "parse_rejected": false,
+      "compose_valid": true,
+      "generation_failed": false,
+      "diff": {
+        "flagged": 0,
+        "judged": 0,
+        "real_errors": 0,
+        "phantom_claims": 0,
+        "unreviewed": 0,
+        "precision": null,
+        "uncertain": 0,
+        "raw_flagged": 0,
+        "raw_judged": 0,
+        "raw_real_errors": 0,
+        "raw_unreviewed": 0,
+        "raw_precision": null,
+        "suppressed": 0,
+        "suppressed_real_errors": 0
+      },
+      "wiring_passed": null,
+      "errors": []
+    },
+    {
+      "id": "generated_04",
+      "source": "generated",
+      "parse_provider": "nvidia",
+      "parse_model": "z-ai/glm-5.3-flash",
+      "diff_provider": null,
+      "diff_model": null,
+      "diff_prompt_version": null,
+      "parse": {
+        "nodes": {
+          "tp": 5,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "edges": {
+          "tp": 5,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        }
+      },
+      "parse_valid": true,
+      "parse_rejected": false,
+      "compose_valid": true,
+      "generation_failed": false,
+      "diff": null,
+      "wiring_passed": null,
+      "errors": []
+    }
+  ],
+  "diff_audit": {
+    "raw_flagged": 0,
+    "raw_judged": 0,
+    "raw_real_errors": 0,
+    "raw_precision": null,
+    "suppressed": 0,
+    "suppressed_real_errors": 0
+  }
+}

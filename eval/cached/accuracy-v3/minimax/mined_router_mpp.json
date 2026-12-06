@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "sample_id": "mined_router_mpp",
+  "provenance": "live",
+  "evidence": "eval.collect",
+  "model": "minimaxai/minimax-m3.1-flash",
+  "provider": "nvidia",
+  "captured_at": "2026-12-04T07:34:05.407199+00:00",
+  "image_sha256": "c843af533fd4cf7d2364966f4047c70594ac70bd7699cb57bd29ff649327882f",
+  "ground_truth_sha256": "869d7067c08c3774d4694b48c81f14a5bc2bbcb1a5df6f0942f5b76118058755",
+  "parsed_graph": null,
+  "parse_error": "GraphParseError",
+  "diff": null,
+  "wiring": null,
+  "attempts": [
+    {
+      "model": "minimaxai/minimax-m3.1-flash",
+      "provider": "nvidia",
+      "response": "{\"nodes\":[],\"edges\":[]}",
+      "image_sha256": [
+        "c843af533fd4cf7d2364966f4047c70594ac70bd7699cb57bd29ff649327882f"
+      ],
+      "schema_sha256": "76367bc802549a0c3fa57a9fd0c307e45eff15230d44dac233dabcd3bc9c5695",
+      "prompt_sha256": "6df73e51e4d152b070d6048abcf1bd2eb0487fbecde653a482249196e7998b5c"
+    },
+    {
+      "model": "minimaxai/minimax-m3.1-flash",
+      "provider": "nvidia",
+      "response": "{\"nodes\":[],\"edges\":[]}",
+      "image_sha256": [
+        "c843af533fd4cf7d2364966f4047c70594ac70bd7699cb57bd29ff649327882f"
+      ],
+      "schema_sha256": "76367bc802549a0c3fa57a9fd0c307e45eff15230d44dac233dabcd3bc9c5695",
+      "prompt_sha256": "40a30e68e5ac97af0ce74f67a47b04fd8022cc89c55deb9d66805448507af7e0"
+    }
+  ]
+}

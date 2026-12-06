@@ -1,0 +1,151 @@
+{
+  "version": 1,
+  "sample_id": "generated_04",
+  "provenance": "live",
+  "evidence": "eval.collect",
+  "model": "minimaxai/minimax-m3.1-flash",
+  "provider": "nvidia",
+  "captured_at": "2026-12-04T06:09:20.032403+00:00",
+  "image_sha256": "4f4fc7902d7c0faa969e8be94d567fb9dd7580f78b81c84b1b87ab14d05a3843",
+  "ground_truth_sha256": "a164fdb5705cf33f8db572aedc15763e2aa15d3815006a447e34e9e71d54a1a8",
+  "parsed_graph": {
+    "nodes": [
+      {
+        "id": "web-api",
+        "label": "Web API",
+        "kind": "fastapi"
+      },
+      {
+        "id": "worker-api",
+        "label": "Worker API",
+        "kind": "fastapi"
+      },
+      {
+        "id": "profile-api",
+        "label": "Profile API",
+        "kind": "fastapi"
+      },
+      {
+        "id": "search-api",
+        "label": "Search API",
+        "kind": "fastapi"
+      },
+      {
+        "id": "session-cache",
+        "label": "Session Cache",
+        "kind": "redis"
+      }
+    ],
+    "edges": [
+      {
+        "source": "web-api",
+        "target": "worker-api",
+        "type": "http-call"
+      },
+      {
+        "source": "profile-api",
+        "target": "worker-api",
+        "type": "http-call"
+      },
+      {
+        "source": "search-api",
+        "target": "profile-api",
+        "type": "http-call"
+      },
+      {
+        "source": "web-api",
+        "target": "session-cache",
+        "type": "db-connection"
+      }
+    ]
+  },
+  "parse_error": null,
+  "diff": {
+    "graph_sha256": "8fdf9e79d87d60d30d9d7bba05bbbeca2df93c1433c139ec1a38d44a3851711a",
+    "rendered_png_sha256": "84899333236ada1ecc515e79c85835eea35a07017f91704c17a6991c2585063d",
+    "renderer": "graphviz-v1",
+    "model": "minimaxai/minimax-m3.1-flash",
+    "provider": "nvidia",
+    "prompt_version": "visual-v2-graph-context",
+    "report": {
+      "missed_nodes": [],
+      "extra_nodes": [],
+      "misread_arrows": [],
+      "uncertain_observations": [],
+      "summary": "The canonical graph matches the original sketch: all five services and all four directed edges (Web API → Worker API, Profile API → Worker API, Search API → Profile API, and Web API → Session Cache) agree with the visible labels, arrowheads, and edge types."
+    }
+  },
+  "wiring": {
+    "graph_sha256": "8fdf9e79d87d60d30d9d7bba05bbbeca2df93c1433c139ec1a38d44a3851711a",
+    "compose_sha256": "8b37dfb46a44b3bab01532bb9c1f2673ad806eb39ec7d174d55e23eada5eeb72",
+    "report": {
+      "status": "Compose wiring validated",
+      "edges": [
+        {
+          "source": "web-api",
+          "target": "worker-api",
+          "type": "http-call",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "source": "profile-api",
+          "target": "worker-api",
+          "type": "http-call",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "source": "search-api",
+          "target": "profile-api",
+          "type": "http-call",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "source": "web-api",
+          "target": "session-cache",
+          "type": "db-connection",
+          "ok": true,
+          "detail": ""
+        }
+      ],
+      "logs": "search-api-1     | 2026-12-04T06:09:56.311993847Z INFO:     Started server process [1]\nsearch-api-1     | 2026-12-04T06:09:56.312116649Z INFO:     Waiting for application startup.\nsearch-api-1     | 2026-12-04T06:09:56.397363375Z INFO:     Application startup complete.\nsession-cache-1  | 2026-12-04T06:09:53.991423944Z 1:C 04 Dec 2026 06:09:53.991 * oO0OoO0OoO0Oo Redis is starting oO0OoO0OoO0Oo\nsession-cache-1  | 2026-12-04T06:09:53.991767104Z 1:C 04 Dec 2026 06:09:53.991 * Redis version=7.4.2, bits=64, commit=00000000, modified=0, pid=1, just started\nsession-cache-1  | 2026-12-04T06:09:53.991772846Z 1:C 04 Dec 2026 06:09:53.991 * Configuration loaded\nsession-cache-1  | 2026-12-04T06:09:53.991948961Z 1:M 04 Dec 2026 06:09:53.991 * monotonic clock: POSIX clock_gettime\nsession-cache-1  | 2026-12-04T06:09:53.993289424Z 1:M 04 Dec 2026 06:09:53.993 * Running mode=standalone, port=6379.\nsearch-api-1     | 2026-12-04T06:09:56.401256567Z INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)\nsearch-api-1     | 2026-12-04T06:09:56.405825831Z HTTP Request: GET http://profile-api:8000/health \"HTTP/1.1 200 OK\"\nsearch-api-1     | 2026-12-04T06:09:56.406803072Z SKETCHSCAFFOLD_WIRE_RESULT {\"ok\": true, \"source\": \"search-api\", \"target\": \"profile-api\", \"type\": \"http-call\"}\nsearch-api-1     | 2026-12-04T06:09:59.430624159Z INFO:     127.0.0.1:59618 - \"GET /health HTTP/1.1\" 200 OK\nsession-cache-1  | 2026-12-04T06:09:53.993806588Z 1:M 04 Dec 2026 06:09:53.993 * Server initialized\nsession-cache-1  | 2026-12-04T06:09:53.994103090Z 1:M 04 Dec 2026 06:09:53.993 * Ready to accept connections tcp\nweb-api-1        | 2026-12-04T06:09:56.104498930Z INFO:     Started server process [1]\nweb-api-1        | 2026-12-04T06:09:56.104639300Z INFO:     Waiting for application startup.\nweb-api-1        | 2026-12-04T06:09:56.205267355Z INFO:     Application startup complete.\nweb-api-1        | 2026-12-04T06:09:56.206220479Z INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)\nweb-api-1        | 2026-12-04T06:09:56.214900404Z SKETCHSCAFFOLD_WIRE_RESULT {\"ok\": true, \"source\": \"web-api\", \"target\": \"session-cache\", \"type\": \"db-connection\"}\nweb-api-1        | 2026-12-04T06:09:57.231627114Z HTTP Request: GET http://worker-api:8000/health \"HTTP/1.1 200 OK\"\nweb-api-1        | 2026-12-04T06:09:57.233598345Z SKETCHSCAFFOLD_WIRE_RESULT {\"ok\": true, \"source\": \"web-api\", \"target\": \"worker-api\", \"type\": \"http-call\"}\nweb-api-1        | 2026-12-04T06:09:59.169122996Z INFO:     127.0.0.1:59604 - \"GET /health HTTP/1.1\" 200 OK\nworker-api-1     | 2026-12-04T06:09:56.554232226Z INFO:     Started server process [1]\nprofile-api-1    | 2026-12-04T06:09:56.132416226Z INFO:     Started server process [1]\nprofile-api-1    | 2026-12-04T06:09:56.132474045Z INFO:     Waiting for application startup.\nprofile-api-1    | 2026-12-04T06:09:56.220312391Z INFO:     Application startup complete.\nprofile-api-1    | 2026-12-04T06:09:56.224329293Z INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)\nprofile-api-1    | 2026-12-04T06:09:56.404658214Z INFO:     172.20.0.5:41246 - \"GET /health HTTP/1.1\" 200 OK\nprofile-api-1    | 2026-12-04T06:09:57.244142682Z HTTP Request: GET http://worker-api:8000/health \"HTTP/1.1 200 OK\"\nprofile-api-1    | 2026-12-04T06:09:57.246187927Z SKETCHSCAFFOLD_WIRE_RESULT {\"ok\": true, \"source\": \"profile-api\", \"target\": \"worker-api\", \"type\": \"http-call\"}\nworker-api-1     | 2026-12-04T06:09:56.554264061Z INFO:     Waiting for application startup.\nworker-api-1     | 2026-12-04T06:09:56.554497861Z INFO:     Application startup complete.\nworker-api-1     | 2026-12-04T06:09:56.554926059Z INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)\nworker-api-1     | 2026-12-04T06:09:57.230318480Z INFO:     172.20.0.3:41372 - \"GET /health HTTP/1.1\" 200 OK\nworker-api-1     | 2026-12-04T06:09:57.243327706Z INFO:     172.20.0.2:36546 - \"GET /health HTTP/1.1\" 200 OK\nworker-api-1     | 2026-12-04T06:09:59.759437867Z INFO:     127.0.0.1:59626 - \"GET /health HTTP/1.1\" 200 OK\nprofile-api-1    | 2026-12-04T06:09:58.934082630Z INFO:     127.0.0.1:59598 - \"GET /health HTTP/1.1\" 200 OK\n",
+      "duration_seconds": 12.843
+    }
+  },
+  "attempts": [
+    {
+      "model": "minimaxai/minimax-m3.1-flash",
+      "provider": "nvidia",
+      "response": "{\n  \"nodes\": [\n    {\n      \"id\": \"web-api\",\n      \"label\": \"Web API\",\n      \"kind\": \"fastapi\"\n    },\n    {\n      \"id\": \"worker-api\",\n      \"label\": \"Worker API\",\n      \"kind\": \"fastapi\"\n    },\n    {\n      \"id\": \"profile-api\",\n      \"label\": \"Profile API\",\n      \"kind\": \"fastapi\"\n    },\n    {\n      \"id\": \"search-api\",\n      \"label\": \"Search API\",\n      \"kind\": \"fastapi\"\n    },\n    {\n      \"id\": \"session-cache\",\n      \"label\": \"Session Cache\",\n      \"kind\": \"redis\"\n    }\n  ],\n  \"edges\": [\n    {\n      \"source\": \"web-api\",\n      \"target\": \"worker-api\",\n      \"type\": \"http-call\"\n    },\n    {\n      \"source\": \"profile-api\",\n      \"target\": \"worker-api\",\n      \"type\": \"http-call\"\n    },\n    {\n      \"source\": \"search-api\",\n      \"target\": \"profile-api\",\n      \"type\": \"http-call\"\n    },\n    {\n      \"source\": \"web-api\",\n      \"target\": \"session-cache\",\n      \"type\": \"db-connection\"\n    }\n  ]\n}",
+      "image_sha256": [
+        "4f4fc7902d7c0faa969e8be94d567fb9dd7580f78b81c84b1b87ab14d05a3843"
+      ],
+      "schema_sha256": "76367bc802549a0c3fa57a9fd0c307e45eff15230d44dac233dabcd3bc9c5695",
+      "prompt_sha256": "ec8a66ca0fe1536210f47311d2319afba2b1572dbe94a2fec6c2d81c51be2e92"
+    },
+    {
+      "model": "minimaxai/minimax-m3.1-flash",
+      "provider": "nvidia",
+      "response": "{\n  \"missed_nodes\": [],\n  \"extra_nodes\": [],\n  \"misread_arrows\": [\n    \"The original http-call arrow from Web API to Profile API is missing; the rendering instead shows Web API -> Worker API.\",\n    \"The original http-call arrow from Worker API to Profile API is missing; the rendering instead shows Profile API -> Worker API.\",\n    \"The original http-call arrow from Profile API to Search API is missing; the rendering instead shows Search API -> Profile API.\",\n    \"The original http-call arrow from Search API back to Web API is missing; the rendering shows no arrow from Search API to Web API.\",\n    \"The original db-connection arrow from Web API to Session Cache is rendered as Web API -> Session Cache but is mislabeled db-connection; it should be a tcp-dep edge for the Redis dependency.\"\n  ],\n  \"uncertain_observations\": [\n    \"The original top curved http-call connection appears to run from Search API back to Web API, with its arrowhead at Web API, although the long curved stroke is visually ambiguous.\"\n  ],\n  \"summary\": \"All four FastAPI service nodes and the Redis Session Cache node are present in both images, so no nodes are missing or extra. The rendering substantially rewires the HTTP call chain and changes the Web API-to-Redis dependency label from tcp-dep to db-connection. The edge-type comparison supports the original as Web API -> Worker API -> Profile API -> Search API -> Web API over http-call, plus Web API -> Session Cache over tcp-dep; no Postgres service is visible in either image. This comparison reports rendering differences only and does not validate the original architecture.\"\n}",
+      "image_sha256": [
+        "4f4fc7902d7c0faa969e8be94d567fb9dd7580f78b81c84b1b87ab14d05a3843",
+        "84899333236ada1ecc515e79c85835eea35a07017f91704c17a6991c2585063d"
+      ],
+      "schema_sha256": "b662650b878dd3738a62674f5022f70896d8cab6911c9ce2c505449c81535321",
+      "prompt_sha256": "a2d27a00163f26d27878ad58eaa3b4fbe37fb780a737dee792c203d1a2c9b55c"
+    },
+    {
+      "model": "minimaxai/minimax-m3.1-flash",
+      "provider": "nvidia",
+      "response": "{\"missed_nodes\":[],\"extra_nodes\":[],\"misread_arrows\":[],\"uncertain_observations\":[],\"summary\":\"The canonical graph matches the original sketch: all five services and all four directed edges (Web API → Worker API, Profile API → Worker API, Search API → Profile API, and Web API → Session Cache) agree with the visible labels, arrowheads, and edge types.\"}",
+      "image_sha256": [
+        "4f4fc7902d7c0faa969e8be94d567fb9dd7580f78b81c84b1b87ab14d05a3843",
+        "84899333236ada1ecc515e79c85835eea35a07017f91704c17a6991c2585063d"
+      ],
+      "schema_sha256": "b662650b878dd3738a62674f5022f70896d8cab6911c9ce2c505449c81535321",
+      "prompt_sha256": "d7e328585a42d4d1bb6873aeede15d9582e6d0d04713afd6bc66c3b47ae1deae"
+    }
+  ]
+}

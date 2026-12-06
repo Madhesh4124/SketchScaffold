@@ -1,0 +1,15 @@
+{
+  "graph_sha256": "1d4a2eb3aeb022bf5017f884c16e7c96765d84d89786e416d9f5d877ad709399",
+  "rendered_png_sha256": "da37c9dc776fdac666c71c1be0477e95566974615b917e775fd6ff9658a58628",
+  "renderer": "graphviz-v1",
+  "model": "minimaxai/minimax-m3.1-flash",
+  "provider": "nvidia",
+  "prompt_version": "visual-v1",
+  "report": {
+    "missed_nodes": [],
+    "extra_nodes": [],
+    "misread_arrows": [],
+    "uncertain_observations": [],
+    "summary": "The parsed graph preserves all three intended services and both directed edges. Web API [fastapi] points to Worker API 2 [fastapi] via http-call, and Worker API 2 [fastapi] points to Primary Store [postgres] via db-connection. The original sketch's tcp-dep labeling appears to read \"db-connection\" on the Worker API 2 to Primary Store edge, matching the rendering. No Redis service is visible in either image. This comparison reports only what is visible in the two images and does not validate the architecture."
+  }
+}

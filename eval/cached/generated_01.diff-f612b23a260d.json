@@ -1,0 +1,15 @@
+{
+  "graph_sha256": "084405dda980d8fabd3a0ebcae5053a8fbc77006b94b900c9037b4015c75f8f1",
+  "rendered_png_sha256": "b654329b477e84b01ff59bdee1411fcd6014f54d412acc74ee4abc8a7e2c6331",
+  "renderer": "graphviz-v1",
+  "model": "gemini-3.5-flash-lite",
+  "provider": "gemini",
+  "prompt_version": "visual-v1",
+  "report": {
+    "missed_nodes": [],
+    "extra_nodes": [],
+    "misread_arrows": [],
+    "uncertain_observations": [],
+    "summary": "The architecture diagram sketch and its rendered version match correctly in terms of nodes, labels, connection endpoints, arrow direction, and edge type."
+  }
+}

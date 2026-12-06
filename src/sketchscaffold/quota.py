@@ -5,7 +5,13 @@ import time
 from pathlib import Path
 
 
-class GeminiRateLimitError(RuntimeError):
+class RequestBudgetError(RuntimeError):
+    def __init__(self, message: str, retry_after: float | None = None) -> None:
+        super().__init__(message)
+        self.retry_after = retry_after
+
+
+class GeminiRateLimitError(RequestBudgetError):
     """A local Gemini request budget is exhausted."""
 
 
@@ -16,6 +22,11 @@ class GeminiQuota:
     All processes must share the same ledger path. Calls outside this application
     are not visible to the ledger.
     """
+
+    provider = "Gemini"
+    daily_limit = 20
+    minute_limit = 5
+    error_type = GeminiRateLimitError
 
     def __init__(self, path: Path = Path(".sketchscaffold/gemini-quota.sqlite3")) -> None:
         self.path = path
@@ -31,10 +42,34 @@ class GeminiQuota:
             minute = connection.execute(
                 "SELECT COUNT(*) FROM requests WHERE at > ?", (timestamp - 60,)
             ).fetchone()[0]
-            if daily >= 20:
-                raise GeminiRateLimitError(
-                    "Gemini daily budget exhausted (20 per rolling 24 hours)"
+            if daily >= self.daily_limit:
+                raise self.error_type(
+                    f"{self.provider} daily budget exhausted "
+                    f"({self.daily_limit} per rolling 24 hours)"
                 )
-            if minute >= 5:
-                raise GeminiRateLimitError("Gemini minute budget exhausted (5 per rolling minute)")
+            if minute >= self.minute_limit:
+                oldest = connection.execute(
+                    "SELECT MIN(at) FROM requests WHERE at > ?", (timestamp - 60,)
+                ).fetchone()[0]
+                raise self.error_type(
+                    f"{self.provider} minute budget exhausted "
+                    f"({self.minute_limit} per rolling minute)",
+                    retry_after=max(0.05, oldest + 60 - timestamp + 0.05),
+                )
             connection.execute("INSERT INTO requests VALUES (?)", (timestamp,))
+
+
+class NvidiaRateLimitError(RequestBudgetError):
+    """The independent, shared NVIDIA request budget is exhausted."""
+
+
+class NvidiaQuota(GeminiQuota):
+    """Local conservative budget, not a claim about an account's provider quota."""
+
+    provider = "NVIDIA"
+    daily_limit = 100
+    minute_limit = 10
+    error_type = NvidiaRateLimitError
+
+    def __init__(self, path: Path = Path(".sketchscaffold/nvidia-quota.sqlite3")) -> None:
+        super().__init__(path)

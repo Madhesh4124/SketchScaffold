@@ -1,0 +1,551 @@
+{
+  "purpose": "Matched parse-only diagnostic of Gemini Flash Lite and MiniMax; not a random holdout or full benchmark",
+  "complete": true,
+  "plan_sha256": "24a23827f682bec8d818563efd95c404a94beba2f04a11c2d64bf6d2cf6df90f",
+  "cohorts": {
+    "gemini": {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "cache_dir": "eval/cached/gemini-minimax/gemini",
+      "collection": "new live parse-only",
+      "complete": true,
+      "measured": 7,
+      "planned": 7,
+      "pending": [],
+      "valid_parses": 7,
+      "scores": {
+        "nodes": {
+          "tp": 22,
+          "fp": 6,
+          "fn": 8,
+          "precision": 0.7857142857142857,
+          "recall": 0.7333333333333333,
+          "f1": 0.7586206896551724
+        },
+        "edges": {
+          "tp": 20,
+          "fp": 6,
+          "fn": 8,
+          "precision": 0.7692307692307693,
+          "recall": 0.7142857142857143,
+          "f1": 0.7407407407407407
+        }
+      },
+      "by_source": {
+        "generated": {
+          "nodes": {
+            "tp": 22,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "edges": {
+            "tp": 20,
+            "fp": 2,
+            "fn": 1,
+            "precision": 0.9090909090909091,
+            "recall": 0.9523809523809523,
+            "f1": 0.9302325581395349
+          }
+        },
+        "mined": {
+          "nodes": {
+            "tp": 0,
+            "fp": 6,
+            "fn": 8,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "edges": {
+            "tp": 0,
+            "fp": 4,
+            "fn": 7,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        }
+      },
+      "samples": [
+        {
+          "id": "generated_02",
+          "source": "generated",
+          "parse_valid": true,
+          "captured_at": "2026-12-06T04:07:29.175101+00:00",
+          "parse_attempts": 1,
+          "parse": {
+            "nodes": {
+              "tp": 3,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "edges": {
+              "tp": 2,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            }
+          }
+        },
+        {
+          "id": "generated_04",
+          "source": "generated",
+          "parse_valid": true,
+          "captured_at": "2026-12-06T04:07:48.640442+00:00",
+          "parse_attempts": 1,
+          "parse": {
+            "nodes": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "edges": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            }
+          }
+        },
+        {
+          "id": "generated_07",
+          "source": "generated",
+          "parse_valid": true,
+          "captured_at": "2026-12-06T04:08:05.906038+00:00",
+          "parse_attempts": 1,
+          "parse": {
+            "nodes": {
+              "tp": 4,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "edges": {
+              "tp": 3,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            }
+          }
+        },
+        {
+          "id": "generated_12",
+          "source": "generated",
+          "parse_valid": true,
+          "captured_at": "2026-12-06T04:08:23.037215+00:00",
+          "parse_attempts": 1,
+          "parse": {
+            "nodes": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "edges": {
+              "tp": 5,
+              "fp": 1,
+              "fn": 1,
+              "precision": 0.8333333333333334,
+              "recall": 0.8333333333333334,
+              "f1": 0.8333333333333334
+            }
+          }
+        },
+        {
+          "id": "generated_15",
+          "source": "generated",
+          "parse_valid": true,
+          "captured_at": "2026-12-06T04:08:40.944550+00:00",
+          "parse_attempts": 2,
+          "parse": {
+            "nodes": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "edges": {
+              "tp": 5,
+              "fp": 1,
+              "fn": 0,
+              "precision": 0.8333333333333334,
+              "recall": 1.0,
+              "f1": 0.9090909090909091
+            }
+          }
+        },
+        {
+          "id": "mined_router_mpp",
+          "source": "mined",
+          "parse_valid": true,
+          "captured_at": "2026-12-06T04:09:17.169694+00:00",
+          "parse_attempts": 2,
+          "parse": {
+            "nodes": {
+              "tp": 0,
+              "fp": 1,
+              "fn": 2,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "edges": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 2,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0
+            }
+          }
+        },
+        {
+          "id": "mined_kapil_file_ingestion",
+          "source": "mined",
+          "parse_valid": true,
+          "captured_at": "2026-12-06T04:08:59.771926+00:00",
+          "parse_attempts": 1,
+          "parse": {
+            "nodes": {
+              "tp": 0,
+              "fp": 5,
+              "fn": 6,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "edges": {
+              "tp": 0,
+              "fp": 4,
+              "fn": 5,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            }
+          }
+        }
+      ]
+    },
+    "minimax": {
+      "provider": "nvidia",
+      "model": "minimaxai/minimax-m3.1-flash",
+      "cache_dir": "eval/cached/accuracy-v3/minimax",
+      "collection": "reuse frozen December 4 live parse evidence; diff ignored",
+      "complete": true,
+      "measured": 7,
+      "planned": 7,
+      "pending": [],
+      "valid_parses": 6,
+      "scores": {
+        "nodes": {
+          "tp": 27,
+          "fp": 0,
+          "fn": 3,
+          "precision": 1.0,
+          "recall": 0.9,
+          "f1": 0.9473684210526315
+        },
+        "edges": {
+          "tp": 22,
+          "fp": 3,
+          "fn": 6,
+          "precision": 0.88,
+          "recall": 0.7857142857142857,
+          "f1": 0.8301886792452831
+        }
+      },
+      "by_source": {
+        "generated": {
+          "nodes": {
+            "tp": 22,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "edges": {
+            "tp": 20,
+            "fp": 1,
+            "fn": 1,
+            "precision": 0.9523809523809523,
+            "recall": 0.9523809523809523,
+            "f1": 0.9523809523809523
+          }
+        },
+        "mined": {
+          "nodes": {
+            "tp": 5,
+            "fp": 0,
+            "fn": 3,
+            "precision": 1.0,
+            "recall": 0.625,
+            "f1": 0.7692307692307693
+          },
+          "edges": {
+            "tp": 2,
+            "fp": 2,
+            "fn": 5,
+            "precision": 0.5,
+            "recall": 0.2857142857142857,
+            "f1": 0.36363636363636365
+          }
+        }
+      },
+      "samples": [
+        {
+          "id": "generated_02",
+          "source": "generated",
+          "parse_valid": true,
+          "captured_at": "2026-12-04T07:15:14.685691+00:00",
+          "parse_attempts": 1,
+          "parse": {
+            "nodes": {
+              "tp": 3,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "edges": {
+              "tp": 2,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            }
+          }
+        },
+        {
+          "id": "generated_04",
+          "source": "generated",
+          "parse_valid": true,
+          "captured_at": "2026-12-04T07:15:14.778154+00:00",
+          "parse_attempts": 1,
+          "parse": {
+            "nodes": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "edges": {
+              "tp": 4,
+              "fp": 1,
+              "fn": 1,
+              "precision": 0.8,
+              "recall": 0.8,
+              "f1": 0.8
+            }
+          }
+        },
+        {
+          "id": "generated_07",
+          "source": "generated",
+          "parse_valid": true,
+          "captured_at": "2026-12-04T07:15:31.895831+00:00",
+          "parse_attempts": 1,
+          "parse": {
+            "nodes": {
+              "tp": 4,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "edges": {
+              "tp": 3,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            }
+          }
+        },
+        {
+          "id": "generated_12",
+          "source": "generated",
+          "parse_valid": true,
+          "captured_at": "2026-12-04T07:29:18.659951+00:00",
+          "parse_attempts": 1,
+          "parse": {
+            "nodes": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "edges": {
+              "tp": 6,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            }
+          }
+        },
+        {
+          "id": "generated_15",
+          "source": "generated",
+          "parse_valid": true,
+          "captured_at": "2026-12-04T07:31:27.133485+00:00",
+          "parse_attempts": 1,
+          "parse": {
+            "nodes": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "edges": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            }
+          }
+        },
+        {
+          "id": "mined_router_mpp",
+          "source": "mined",
+          "parse_valid": false,
+          "captured_at": "2026-12-04T07:34:05.407199+00:00",
+          "parse_attempts": 2,
+          "parse": {
+            "nodes": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 2,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "edges": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 2,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0
+            }
+          }
+        },
+        {
+          "id": "mined_kapil_file_ingestion",
+          "source": "mined",
+          "parse_valid": true,
+          "captured_at": "2026-12-04T07:32:32.720822+00:00",
+          "parse_attempts": 2,
+          "parse": {
+            "nodes": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 1,
+              "precision": 1.0,
+              "recall": 0.8333333333333334,
+              "f1": 0.9090909090909091
+            },
+            "edges": {
+              "tp": 2,
+              "fp": 2,
+              "fn": 3,
+              "precision": 0.5,
+              "recall": 0.4,
+              "f1": 0.4444444444444444
+            }
+          }
+        }
+      ]
+    }
+  },
+  "common_measured": {
+    "samples": [
+      "generated_02",
+      "generated_04",
+      "generated_07",
+      "generated_12",
+      "generated_15",
+      "mined_kapil_file_ingestion",
+      "mined_router_mpp"
+    ],
+    "scores": {
+      "gemini": {
+        "nodes": {
+          "tp": 22,
+          "fp": 6,
+          "fn": 8,
+          "precision": 0.7857142857142857,
+          "recall": 0.7333333333333333,
+          "f1": 0.7586206896551724
+        },
+        "edges": {
+          "tp": 20,
+          "fp": 6,
+          "fn": 8,
+          "precision": 0.7692307692307693,
+          "recall": 0.7142857142857143,
+          "f1": 0.7407407407407407
+        }
+      },
+      "minimax": {
+        "nodes": {
+          "tp": 27,
+          "fp": 0,
+          "fn": 3,
+          "precision": 1.0,
+          "recall": 0.9,
+          "f1": 0.9473684210526315
+        },
+        "edges": {
+          "tp": 22,
+          "fp": 3,
+          "fn": 6,
+          "precision": 0.88,
+          "recall": 0.7857142857142857,
+          "f1": 0.8301886792452831
+        }
+      }
+    }
+  },
+  "limits": [
+    "Selected known failures and one control, not a holdout",
+    "Gemini Flash Lite is the previously working Gemini model; not a claim about every Gemini model",
+    "Runs occurred on different dates; MiniMax outputs are reused without cherry-picking",
+    "Parse-only comparison does not establish diff quality or wiring correctness",
+    "No default provider change; preserve frozen Phase 5 baseline"
+  ]
+}

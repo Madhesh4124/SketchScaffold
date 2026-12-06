@@ -1,0 +1,21 @@
+{
+  "diff_sha256": "edd6b04d7484bac4a6e3d2233508c16334b3ad2d0a2ee9f0759a46358e1c8c66",
+  "reviewer": "Codex: inspected original PNG, parsed graph and programmatic ground truth. Evidence-based adjudication; independent human review not claimed.",
+  "rubric": "Bare typed edges in misread_arrows flag that parsed edge as wrong; credit only a real source/ground-truth mismatch. An explicit direction/type correction must itself be supported. Uncertainty and summaries are excluded.",
+  "verdicts": [
+    {
+      "category": "misread_arrows",
+      "index": 0,
+      "text": "Search API 8 fastapi \u2192 Web API fastapi (http-call)",
+      "real_error": false,
+      "note": "False reversal/missing-edge claim: neither the source PNG nor ground truth contains Search API 8 -> Web API. Ground truth has the opposite Web API -> Search API, which is already in the parsed graph."
+    },
+    {
+      "category": "misread_arrows",
+      "index": 1,
+      "text": "Profile API 8 fastapi \u2192 Web API fastapi (http-call)",
+      "real_error": false,
+      "note": "False endpoint/direction claim: no Profile API 8 -> Web API exists in source truth. The actual omitted HTTP edges are Worker API 8 -> Profile API 8 and Profile API 8 -> Search API 8."
+    }
+  ]
+}

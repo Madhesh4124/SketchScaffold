@@ -1,0 +1,23 @@
+{
+  "graph_sha256": "8fdf9e79d87d60d30d9d7bba05bbbeca2df93c1433c139ec1a38d44a3851711a",
+  "rendered_png_sha256": "84899333236ada1ecc515e79c85835eea35a07017f91704c17a6991c2585063d",
+  "renderer": "graphviz-v1",
+  "model": "minimaxai/minimax-m3.1-flash",
+  "provider": "nvidia",
+  "prompt_version": "visual-v1",
+  "report": {
+    "missed_nodes": [],
+    "extra_nodes": [],
+    "misread_arrows": [
+      "The original http-call arrow from Web API to Profile API is missing; the rendering instead shows Web API -> Worker API.",
+      "The original http-call arrow from Worker API to Profile API is missing; the rendering instead shows Profile API -> Worker API.",
+      "The original http-call arrow from Profile API to Search API is missing; the rendering instead shows Search API -> Profile API.",
+      "The original http-call arrow from Search API back to Web API is missing; the rendering shows no arrow from Search API to Web API.",
+      "The original db-connection arrow from Web API to Session Cache is rendered as Web API -> Session Cache but is mislabeled db-connection; it should be a tcp-dep edge for the Redis dependency."
+    ],
+    "uncertain_observations": [
+      "The original top curved http-call connection appears to run from Search API back to Web API, with its arrowhead at Web API, although the long curved stroke is visually ambiguous."
+    ],
+    "summary": "All four FastAPI service nodes and the Redis Session Cache node are present in both images, so no nodes are missing or extra. The rendering substantially rewires the HTTP call chain and changes the Web API-to-Redis dependency label from tcp-dep to db-connection. The edge-type comparison supports the original as Web API -> Worker API -> Profile API -> Search API -> Web API over http-call, plus Web API -> Session Cache over tcp-dep; no Postgres service is visible in either image. This comparison reports rendering differences only and does not validate the original architecture."
+  }
+}

@@ -1,0 +1,110 @@
+{
+  "version": 1,
+  "sample_id": "generated_15",
+  "provenance": "live",
+  "evidence": "eval.collect",
+  "model": "minimaxai/minimax-m3.1-flash",
+  "provider": "nvidia",
+  "captured_at": "2026-12-04T07:31:27.133485+00:00",
+  "image_sha256": "41bacdd46d6afed1fa8fe237b61fe353496ae86b12c3d110b1d42c53affab87f",
+  "ground_truth_sha256": "f6bf25d9292d41cffd803b88f2be0737ab9634f1a047aecb17e049f6e48c52df",
+  "parsed_graph": {
+    "nodes": [
+      {
+        "id": "web-api",
+        "label": "Web API",
+        "kind": "fastapi"
+      },
+      {
+        "id": "worker-api-15",
+        "label": "Worker API 15",
+        "kind": "fastapi"
+      },
+      {
+        "id": "profile-api-15",
+        "label": "Profile API 15",
+        "kind": "fastapi"
+      },
+      {
+        "id": "session-cache",
+        "label": "Session Cache",
+        "kind": "redis"
+      },
+      {
+        "id": "primary-store",
+        "label": "Primary Store",
+        "kind": "postgres"
+      }
+    ],
+    "edges": [
+      {
+        "source": "web-api",
+        "target": "worker-api-15",
+        "type": "http-call"
+      },
+      {
+        "source": "worker-api-15",
+        "target": "profile-api-15",
+        "type": "http-call"
+      },
+      {
+        "source": "web-api",
+        "target": "session-cache",
+        "type": "db-connection"
+      },
+      {
+        "source": "worker-api-15",
+        "target": "session-cache",
+        "type": "tcp-dep"
+      },
+      {
+        "source": "profile-api-15",
+        "target": "primary-store",
+        "type": "db-connection"
+      }
+    ]
+  },
+  "parse_error": null,
+  "diff": {
+    "graph_sha256": "c70dd50d4d2bc43eff879f361d7555e439eb6db71627d4bc18fe9af31006fae6",
+    "rendered_png_sha256": "6e2c36c937fab247d5ff5d65d1e5e1c091d0e7aa87ca05a53596c312121b521e",
+    "renderer": "graphviz-v2-ids-polyline",
+    "model": "minimaxai/minimax-m3.1-flash",
+    "provider": "nvidia",
+    "prompt_version": "visual-v3-structured-checked",
+    "report": {
+      "schema_version": "structured-v1",
+      "missed_nodes": [],
+      "extra_nodes": [],
+      "misread_arrows": [],
+      "uncertain_observations": [],
+      "summary": "Retained 0 missing-node, 0 extra-node and 0 arrow claims; discarded 0 inconsistent or unresolved claims. Retained claims still need source-image review.",
+      "discarded_claims": [],
+      "model_summary": "The canonical graph matches the original sketch: all five services and all five labeled, directed edges are present with matching endpoints and types. No missed nodes, extra nodes, or misread arrows were found."
+    }
+  },
+  "wiring": null,
+  "attempts": [
+    {
+      "model": "minimaxai/minimax-m3.1-flash",
+      "provider": "nvidia",
+      "response": "{\"nodes\":[{\"id\":\"web-api\",\"label\":\"Web API\",\"kind\":\"fastapi\"},{\"id\":\"worker-api-15\",\"label\":\"Worker API 15\",\"kind\":\"fastapi\"},{\"id\":\"profile-api-15\",\"label\":\"Profile API 15\",\"kind\":\"fastapi\"},{\"id\":\"session-cache\",\"label\":\"Session Cache\",\"kind\":\"redis\"},{\"id\":\"primary-store\",\"label\":\"Primary Store\",\"kind\":\"postgres\"}],\"edges\":[{\"source\":\"web-api\",\"target\":\"worker-api-15\",\"type\":\"http-call\"},{\"source\":\"worker-api-15\",\"target\":\"profile-api-15\",\"type\":\"http-call\"},{\"source\":\"web-api\",\"target\":\"session-cache\",\"type\":\"db-connection\"},{\"source\":\"worker-api-15\",\"target\":\"session-cache\",\"type\":\"tcp-dep\"},{\"source\":\"profile-api-15\",\"target\":\"primary-store\",\"type\":\"db-connection\"}]}",
+      "image_sha256": [
+        "41bacdd46d6afed1fa8fe237b61fe353496ae86b12c3d110b1d42c53affab87f"
+      ],
+      "schema_sha256": "76367bc802549a0c3fa57a9fd0c307e45eff15230d44dac233dabcd3bc9c5695",
+      "prompt_sha256": "6df73e51e4d152b070d6048abcf1bd2eb0487fbecde653a482249196e7998b5c"
+    },
+    {
+      "model": "minimaxai/minimax-m3.1-flash",
+      "provider": "nvidia",
+      "response": "{\"schema_version\":\"structured-v1\",\"missed_nodes\":[],\"extra_nodes\":[],\"misread_arrows\":[],\"uncertain_observations\":[],\"summary\":\"The canonical graph matches the original sketch: all five services and all five labeled, directed edges are present with matching endpoints and types. No missed nodes, extra nodes, or misread arrows were found.\"}",
+      "image_sha256": [
+        "41bacdd46d6afed1fa8fe237b61fe353496ae86b12c3d110b1d42c53affab87f",
+        "6e2c36c937fab247d5ff5d65d1e5e1c091d0e7aa87ca05a53596c312121b521e"
+      ],
+      "schema_sha256": "8c62fe6b7bd284cec0f613a7e9d896ecd4b206f15990e50f1dbcb7f178e923ea",
+      "prompt_sha256": "28a5ac897f97f3e48915ff9bc0eae463574179b6312bcc252eeeee028496606e"
+    }
+  ]
+}

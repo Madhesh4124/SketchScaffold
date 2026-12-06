@@ -1,0 +1,13 @@
+{
+  "diff_sha256": "f154db24d393fe8d8c839e135afeed761f2210c066d53d80c09def95ff665d7e",
+  "reviewer": "Codex: compared source PNG, parsed graph, rendering and programmatic ground truth. Provisional; pending independent human review.",
+  "verdicts": [
+    {
+      "category": "misread_arrows",
+      "index": 0,
+      "text": "The arrow labeled 'db-connection' points from Web API fastapi to Session Cache redis, but the direction should be from Session Cache redis to Web API fastapi.",
+      "real_error": false,
+      "note": "False reversal claim: the source PNG and ground truth show Web API -> Session Cache (db-connection), matching the parsed graph and its rendering. Reversing it is not supported."
+    }
+  ]
+}

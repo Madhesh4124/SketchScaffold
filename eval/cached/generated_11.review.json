@@ -1,0 +1,21 @@
+{
+  "diff_sha256": "0c43e3150cba655a70544e4b865b2b9accd63c55ae038a7e25360025b0826df0",
+  "reviewer": "Codex: inspected original PNG, parsed graph and programmatic ground truth. Evidence-based adjudication; independent human review not claimed.",
+  "rubric": "Bare typed edges in misread_arrows flag that parsed edge as wrong; credit only a real source/ground-truth mismatch. An explicit direction/type correction must itself be supported. Uncertainty and summaries are excluded.",
+  "verdicts": [
+    {
+      "category": "misread_arrows",
+      "index": 0,
+      "text": "Profile API 11 \u2192 Session Cache (db-connection) should be Session Cache \u2192 Profile API 11 (db-connection)",
+      "real_error": false,
+      "note": "The parsed Profile API 11 -> Session Cache edge is extra, but the claimed repair Session Cache -> Profile API 11 is also absent from the source/ground truth. A claim prescribing the wrong direction is not credited."
+    },
+    {
+      "category": "misread_arrows",
+      "index": 1,
+      "text": "Web API \u2192 Session Cache (db-connection) should be Session Cache \u2192 Web API (db-connection)",
+      "real_error": false,
+      "note": "False reversal: source and ground truth have Web API -> Session Cache (db-connection), exactly as in the parsed graph; Session Cache -> Web API is unsupported."
+    }
+  ]
+}

@@ -1,10 +1,7 @@
 # Project planning documents are kept locally and excluded from version control.
-AGENTS.md
 phases.md
 PRD.md
 SketchScaffold_final_spec.md
-DECISIONS.md
-docs/evidence-pack.md
 STUDY_NOTES.md
 
 # Python tooling

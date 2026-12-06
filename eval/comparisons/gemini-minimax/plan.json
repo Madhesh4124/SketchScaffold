@@ -1,0 +1,69 @@
+{
+  "frozen_at": "2026-12-06T04:06:33.277881+00:00",
+  "purpose": "Matched parse-only diagnostic of Gemini Flash Lite and MiniMax; not a random holdout or full benchmark",
+  "samples": [
+    "generated_02",
+    "generated_04",
+    "generated_07",
+    "generated_12",
+    "generated_15",
+    "mined_router_mpp",
+    "mined_kapil_file_ingestion"
+  ],
+  "cohorts": {
+    "gemini": {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "cache_dir": "eval/cached/gemini-minimax/gemini",
+      "collection": "new live parse-only"
+    },
+    "minimax": {
+      "provider": "nvidia",
+      "model": "minimaxai/minimax-m3.1-flash",
+      "cache_dir": "eval/cached/accuracy-v3/minimax",
+      "collection": "reuse frozen December 4 live parse evidence; diff ignored"
+    }
+  },
+  "fallback": false,
+  "parse_version": "parse-v2-verbatim-arrows",
+  "parse_prompt_sha256": "6df73e51e4d152b070d6048abcf1bd2eb0487fbecde653a482249196e7998b5c",
+  "schema_sha256": "76367bc802549a0c3fa57a9fd0c307e45eff15230d44dac233dabcd3bc9c5695",
+  "schema_correction_retries": 1,
+  "inputs": {
+    "generated_02": {
+      "image_sha256": "230722df0a5e76499ff9c5d75588998bf5c47a0d15084a42793e604ebd311d4b",
+      "ground_truth_sha256": "bb6b5a6ccc821cf5d160e30af824c5ec4f11ae1d8f9c35d4e25538bb9d17760f"
+    },
+    "generated_04": {
+      "image_sha256": "4f4fc7902d7c0faa969e8be94d567fb9dd7580f78b81c84b1b87ab14d05a3843",
+      "ground_truth_sha256": "a164fdb5705cf33f8db572aedc15763e2aa15d3815006a447e34e9e71d54a1a8"
+    },
+    "generated_07": {
+      "image_sha256": "b257dfe53f720d5c4835c6c1acf5019d4841c6840485333cf6f7287aafc233f2",
+      "ground_truth_sha256": "527cf797d1a23a98ec6621dd213541769de36da126eff34a4820555dd8a6f498"
+    },
+    "generated_12": {
+      "image_sha256": "77bacfce78f39fbdb55e943f68dcc04e37c19c9ecee8c26bc497de8d6446f318",
+      "ground_truth_sha256": "6ddaf179b97f09785b82751ac72b16974cc78d76c801a9f42af31972dc54555c"
+    },
+    "generated_15": {
+      "image_sha256": "41bacdd46d6afed1fa8fe237b61fe353496ae86b12c3d110b1d42c53affab87f",
+      "ground_truth_sha256": "f6bf25d9292d41cffd803b88f2be0737ab9634f1a047aecb17e049f6e48c52df"
+    },
+    "mined_router_mpp": {
+      "image_sha256": "c843af533fd4cf7d2364966f4047c70594ac70bd7699cb57bd29ff649327882f",
+      "ground_truth_sha256": "869d7067c08c3774d4694b48c81f14a5bc2bbcb1a5df6f0942f5b76118058755"
+    },
+    "mined_kapil_file_ingestion": {
+      "image_sha256": "a1de89d4cb347891181b74542b040f5b1627befd7b46446644a9d4dd8e77e727",
+      "ground_truth_sha256": "ba4277c601310dd8a263b65e1fec814d8b296dea95981101e29f43c559ffbd7e"
+    }
+  },
+  "limits": [
+    "Selected known failures and one control, not a holdout",
+    "Gemini Flash Lite is the previously working Gemini model; not a claim about every Gemini model",
+    "Runs occurred on different dates; MiniMax outputs are reused without cherry-picking",
+    "Parse-only comparison does not establish diff quality or wiring correctness",
+    "No default provider change; preserve frozen Phase 5 baseline"
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "recorded_at": "2026-12-06T04:12:37.163237+00:00",
+  "tests": {
+    "passed": 174,
+    "failed": 0,
+    "duration_seconds": 37.5,
+    "graphviz": "16.1.2 via ignored local tools",
+    "live_api_calls": false
+  },
+  "lint": "passed",
+  "format": "passed",
+  "compile_src_eval": "passed",
+  "git_diff_check": "passed",
+  "frozen_phase5_baseline_replay": "passed; unchanged",
+  "omni_replay": "passed",
+  "accuracy_v3_replay": "passed",
+  "controlled_replays": "both passed",
+  "provider_comparison_replay": "passed",
+  "protocol_negative_checks": [
+    "model",
+    "prompt",
+    "input"
+  ],
+  "credential_scan": {
+    "versionable_text_files": 226,
+    "configured_credentials_checked": 2,
+    "findings": 0
+  },
+  "gemini_rolling_day_reservations": 9,
+  "new_minimax_requests": 0,
+  "new_docker_runs": 0,
+  "results_sha256": "889ee0cc42073da9baceff82b61632309078ddea77d98370c0aa63eae975c6b0",
+  "remote_ci_run": "pending push"
+}

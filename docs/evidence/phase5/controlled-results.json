@@ -1,0 +1,35 @@
+{
+  "purpose": "Controlled fault injection; excluded from headline parser evaluation",
+  "source": "generated_03",
+  "injected_graph_scores": {
+    "nodes": {
+      "tp": 4,
+      "fp": 0,
+      "fn": 1,
+      "precision": 1.0,
+      "recall": 0.8,
+      "f1": 0.8888888888888888
+    },
+    "edges": {
+      "tp": 2,
+      "fp": 1,
+      "fn": 3,
+      "precision": 0.6666666666666666,
+      "recall": 0.4,
+      "f1": 0.5
+    }
+  },
+  "diff": {
+    "flagged": 4,
+    "judged": 4,
+    "real_errors": 2,
+    "phantom_claims": 2,
+    "unreviewed": 0,
+    "precision": 0.5,
+    "uncertain": 1
+  },
+  "missed_known_errors": [
+    "Reversed HTTP arrow: expected Web API -> Worker API 3, injected Worker API 3 -> Web API.",
+    "Worker API 3 -> Session Cache tcp-dep was omitted; model attributed tcp-dep to Profile API 3 instead."
+  ]
+}

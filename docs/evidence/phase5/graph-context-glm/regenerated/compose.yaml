@@ -1,0 +1,93 @@
+services:
+  api_1:
+    image: ghcr.io/madhesh4124/sketchscaffold-stub:0.1.0
+    environment:
+      ROLE: fastapi
+      EDGES_JSON: '[{"source":"api_1","target":"api_2","target_kind":"fastapi","type":"http-call","password":null}]'
+    healthcheck:
+      test: &id001
+      - CMD
+      - python
+      - -c
+      - import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health')
+      interval: 2s
+      timeout: 2s
+      retries: 15
+      start_period: 5s
+    networks:
+    - sketchscaffold
+    read_only: true
+    cap_drop:
+    - ALL
+    security_opt:
+    - no-new-privileges:true
+    mem_limit: 256m
+    cpus: '0.50'
+    pids_limit: 128
+    tmpfs:
+    - /tmp:rw,noexec,nosuid,size=32m
+  api_2:
+    image: ghcr.io/madhesh4124/sketchscaffold-stub:0.1.0
+    environment:
+      ROLE: fastapi
+      EDGES_JSON: '[{"source":"api_2","target":"database","target_kind":"postgres","type":"db-connection","password":"sketchscaffold-local-only"}]'
+    healthcheck:
+      test: *id001
+      interval: 2s
+      timeout: 2s
+      retries: 15
+      start_period: 5s
+    networks:
+    - sketchscaffold
+    read_only: true
+    cap_drop:
+    - ALL
+    security_opt:
+    - no-new-privileges:true
+    mem_limit: 256m
+    cpus: '0.50'
+    pids_limit: 128
+    tmpfs:
+    - /tmp:rw,noexec,nosuid,size=32m
+  database:
+    networks:
+    - sketchscaffold
+    read_only: true
+    cap_drop:
+    - ALL
+    security_opt:
+    - no-new-privileges:true
+    mem_limit: 512m
+    cpus: '0.50'
+    pids_limit: 64
+    tmpfs:
+    - /tmp:rw,noexec,nosuid,size=32m
+    - /var/run/postgresql:rw,noexec,nosuid,size=16m
+    image: postgres:17.2
+    environment:
+      ROLE: postgres
+      POSTGRES_DB: sketchscaffold
+      POSTGRES_USER: sketchscaffold
+      POSTGRES_PASSWORD: sketchscaffold-local-only
+      PGDATA: /data
+    healthcheck:
+      test:
+      - CMD-SHELL
+      - pg_isready -U sketchscaffold -d sketchscaffold
+      interval: 2s
+      timeout: 2s
+      retries: 15
+      start_period: 5s
+    volumes:
+    - postgres-database-data:/data
+    user: 999:999
+networks:
+  sketchscaffold:
+    internal: true
+volumes:
+  postgres-database-data:
+    driver: local
+    driver_opts:
+      type: tmpfs
+      device: tmpfs
+      o: size=64m,uid=999,gid=999,mode=0700

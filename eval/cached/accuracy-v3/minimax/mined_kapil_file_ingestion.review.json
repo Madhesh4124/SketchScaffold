@@ -1,0 +1,70 @@
+{
+  "diff_sha256": "6f1a64c6c051b7698c1af39046420a3f60242ab121d4322b689c4d639892e5d7",
+  "reviewer": "Codex: checked original PNG, canonical parsed graph, v1 allowlist and annotated supported-subgraph truth. Independent human review not claimed.",
+  "rubric": "Judge the structured category/endpoints/type/issue; inconsistent prose does not repair an incorrect typed claim. Explicitly unsupported services are not missing allowed nodes. Both retained and suppressed claims are adjudicated.",
+  "verdicts": [
+    {
+      "category": "missed_nodes",
+      "index": 0,
+      "text": "{\"evidence\": \"The original sketch contains an S3 Bucket node labeled PDF / DOCX / XLSX, but no corresponding S3 Bucket node exists in the canonical graph.\", \"kind\": \"fastapi\", \"label\": \"S3 Bucket\", \"node_id\": null}",
+      "real_error": false,
+      "note": "S3 Bucket is an explicitly unsupported object store, excluded from the v1 graph and annotated supported subgraph; it is not a missing FastAPI service."
+    },
+    {
+      "category": "missed_nodes",
+      "index": 1,
+      "text": "{\"evidence\": \"The original sketch contains an SQS node, but no corresponding SQS node exists in the canonical graph.\", \"kind\": \"fastapi\", \"label\": \"SQS\", \"node_id\": null}",
+      "real_error": false,
+      "note": "SQS is an explicitly unsupported queue. Its absence from the allowed graph is intentional; assigning fastapi is a projection error."
+    },
+    {
+      "category": "missed_nodes",
+      "index": 2,
+      "text": "{\"evidence\": \"The original sketch contains a Content Router node labeled Structured vs. Unstructured, but no corresponding router node exists in the canonical graph.\", \"kind\": \"fastapi\", \"label\": \"Content Router\", \"node_id\": null}",
+      "real_error": true,
+      "note": "The source PNG and annotated graph contain Content Router; the parse omitted it and bypassed it with direct worker-to-branch edges."
+    },
+    {
+      "category": "missed_nodes",
+      "index": 3,
+      "text": "{\"evidence\": \"The original sketch contains an OpenSearch Index node labeled text + vector + metadata, but no corresponding OpenSearch Index node exists in the canonical graph.\", \"kind\": \"fastapi\", \"label\": \"OpenSearch Index\", \"node_id\": null}",
+      "real_error": false,
+      "note": "OpenSearch Index is an unsupported search service, absent from the annotated supported subgraph. It is not an allowed FastAPI service."
+    },
+    {
+      "category": "misread_arrows",
+      "index": 0,
+      "text": "{\"edge_type\": \"http-call\", \"evidence\": \"The original shows a teal right-pointing arrowhead from Embedding Model into OpenSearch Index. No OpenSearch Index node or corresponding edge exists in the canonical graph.\", \"issue\": \"missing\", \"observed_type\": null, \"source_id\": \"embedding-model\", \"source_label\": \"Embedding Model\", \"target_id\": null, \"target_label\": \"OpenSearch Index\"}",
+      "real_error": false,
+      "note": "This points to unsupported OpenSearch Index, outside the allowed graph/subgraph. It is not a missing allowed http-call."
+    },
+    {
+      "category": "discarded/misread_arrows",
+      "index": 0,
+      "text": "{\"edge_type\": \"http-call\", \"evidence\": \"In the original, the route labeled structured visibly enters the Structured Transformer. The canonical graph instead routes Lambda Ingestion Worker directly to Structured Transformer without the original Content Router node.\", \"issue\": \"missing\", \"observed_type\": null, \"source_id\": \"lambda-ingestion-worker\", \"source_label\": \"Lambda Ingestion Worker\", \"target_id\": \"structured-transformer\", \"target_label\": \"Structured Transformer\"}",
+      "real_error": false,
+      "note": "The claimed missing Lambda Ingestion Worker -> Structured Transformer edge is already in the parsed graph. Its evidence refers to a different, omitted Content Router endpoint; the structured claim is wrong."
+    },
+    {
+      "category": "discarded/misread_arrows",
+      "index": 1,
+      "text": "{\"edge_type\": \"db-connection\", \"evidence\": \"The original visibly shows an arrow labeled structured from the Content Router to Structured Transformer, followed by a teal arrow into PostgreSQL. The canonical graph preserves the Structured Transformer to PostgreSQL connection but omits the router-to-transformer connection.\", \"issue\": \"missing\", \"observed_type\": null, \"source_id\": \"structured-transformer\", \"source_label\": \"Structured Transformer\", \"target_id\": \"postgres-sql\", \"target_label\": \"PostgreSQL\"}",
+      "real_error": false,
+      "note": "Structured Transformer -> PostgreSQL db-connection is present in both parsed graph and ground truth; the missing claim contradicts both."
+    },
+    {
+      "category": "discarded/misread_arrows",
+      "index": 2,
+      "text": "{\"edge_type\": \"http-call\", \"evidence\": \"In the original, the route labeled unstructured visibly enters the Chunking node. The canonical graph instead routes Lambda Ingestion Worker directly to Chunking without the original Content Router node.\", \"issue\": \"missing\", \"observed_type\": null, \"source_id\": \"lambda-ingestion-worker\", \"source_label\": \"Lambda Ingestion Worker\", \"target_id\": \"chunking\", \"target_label\": \"Chunking\"}",
+      "real_error": false,
+      "note": "The claimed missing Lambda Ingestion Worker -> Chunking edge is already in the parsed graph. The real missing connection is Content Router -> Chunking, which this structured claim does not name."
+    },
+    {
+      "category": "discarded/misread_arrows",
+      "index": 3,
+      "text": "{\"edge_type\": \"http-call\", \"evidence\": \"The original visibly shows an arrow labeled unstructured from the Content Router to Chunking, followed by an arrow into the Embedding Model. The canonical graph preserves the Chunking to Embedding Model connection but omits the router-to-chunking connection.\", \"issue\": \"missing\", \"observed_type\": null, \"source_id\": \"chunking\", \"source_label\": \"Chunking\", \"target_id\": \"embedding-model\", \"target_label\": \"Embedding Model\"}",
+      "real_error": false,
+      "note": "Chunking -> Embedding Model http-call is present in both parse and annotated ground truth; no such missing edge exists."
+    }
+  ]
+}

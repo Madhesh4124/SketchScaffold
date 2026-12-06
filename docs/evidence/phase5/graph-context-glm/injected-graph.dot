@@ -1,0 +1,8 @@
+digraph architecture {
+graph [rankdir=LR, bgcolor="#fffdf8", pad=0.4, nodesep=0.65, ranksep=1.4, splines=spline, dpi=120, size="14,14", ratio=compress];
+node [shape=box, style="rounded,filled", fontname="Arial", fontsize=17, margin="0.24,0.16", color="#282828", penwidth=1.6];
+edge [fontname="Arial", fontsize=12, color="#3c3c3c", arrowsize=0.9];
+"api_1" [label="Web API\n[fastapi]", fillcolor="#d8e8ff"];
+"api_2" [label="Worker API 2\n[fastapi]", fillcolor="#d8e8ff"];
+"api_2" -> "api_1" [label="http-call"];
+}

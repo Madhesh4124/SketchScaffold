@@ -1,0 +1,19 @@
+{
+  "graph_sha256": "9f714debc20128ae34fa4d2ce9fb785d1e50f8887f51a47352e80773dce70f41",
+  "rendered_png_sha256": "b6e62b820bacd20fc2f86f130c0975668381ccb28e1c050914706d25717a333f",
+  "renderer": "graphviz-v1",
+  "model": "minimaxai/minimax-m3.1-flash",
+  "provider": "nvidia",
+  "prompt_version": "visual-v1",
+  "report": {
+    "missed_nodes": [],
+    "extra_nodes": [],
+    "misread_arrows": [],
+    "uncertain_observations": [
+      "The original sketch appears to show a curved connection between Web API and Primary Store labeled db-connection, with the arrowhead at Primary Store; the rendering represents this as Web API -> Primary Store labeled db-connection.",
+      "The original sketch appears to show a connection between Web API and Session Cache labeled db-connection, with the arrowhead at Session Cache; the rendering represents this as Web API -> Session Cache labeled db-connection.",
+      "No tcp-dep edge is visibly labeled in either image, and no clearly identifiable http-call edge is visibly labeled in either image."
+    ],
+    "summary": "Both images contain the same three services: Web API (FastAPI), Session Cache (Redis), and Primary Store (Postgres). The rendering preserves the two Web API-originated db-connection edges to Session Cache and Primary Store. No original-only or rendering-only service nodes are evident, and no missing, reversed, or incorrectly labeled edge is clearly established."
+  }
+}

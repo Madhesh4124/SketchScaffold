@@ -1,0 +1,14 @@
+{
+  "recorded_at": "2026-12-04T07:48:45.905228+00:00",
+  "error_type": "NvidiaRequestError",
+  "message": "NVIDIA request failed (transport/timeout)",
+  "status_code": null,
+  "provider": "nvidia",
+  "model": "z-ai/glm-5.3-flash",
+  "parse_version": "parse-v2-verbatim-arrows",
+  "diff_version": "visual-v3-structured-checked",
+  "batch": [
+    "generated_07"
+  ],
+  "automatic_retry": false
+}

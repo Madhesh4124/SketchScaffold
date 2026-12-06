@@ -1,0 +1,95 @@
+{
+  "version": 1,
+  "sample_id": "generated_07",
+  "provenance": "live",
+  "evidence": "eval.collect",
+  "model": "minimaxai/minimax-m3.1-flash",
+  "provider": "nvidia",
+  "captured_at": "2026-12-04T07:15:31.895831+00:00",
+  "image_sha256": "b257dfe53f720d5c4835c6c1acf5019d4841c6840485333cf6f7287aafc233f2",
+  "ground_truth_sha256": "527cf797d1a23a98ec6621dd213541769de36da126eff34a4820555dd8a6f498",
+  "parsed_graph": {
+    "nodes": [
+      {
+        "id": "web-api",
+        "label": "Web API",
+        "kind": "fastapi"
+      },
+      {
+        "id": "worker-api-7",
+        "label": "Worker API 7",
+        "kind": "fastapi"
+      },
+      {
+        "id": "profile-api-7",
+        "label": "Profile API 7",
+        "kind": "fastapi"
+      },
+      {
+        "id": "session-cache",
+        "label": "Session Cache",
+        "kind": "redis"
+      }
+    ],
+    "edges": [
+      {
+        "source": "web-api",
+        "target": "worker-api-7",
+        "type": "http-call"
+      },
+      {
+        "source": "worker-api-7",
+        "target": "profile-api-7",
+        "type": "http-call"
+      },
+      {
+        "source": "web-api",
+        "target": "session-cache",
+        "type": "db-connection"
+      }
+    ]
+  },
+  "parse_error": null,
+  "diff": {
+    "graph_sha256": "db98658981e464376b0a35f0f6ecca73e5a6150ce319a5b5f1b1f4b10c73e80b",
+    "rendered_png_sha256": "8d01852385f67e1e2d80308670f33f2e049cb5f39b5604bdabcb4b86b1a576fa",
+    "renderer": "graphviz-v2-ids-polyline",
+    "model": "minimaxai/minimax-m3.1-flash",
+    "provider": "nvidia",
+    "prompt_version": "visual-v3-structured-checked",
+    "report": {
+      "schema_version": "structured-v1",
+      "missed_nodes": [],
+      "extra_nodes": [],
+      "misread_arrows": [],
+      "uncertain_observations": [],
+      "summary": "Retained 0 missing-node, 0 extra-node and 0 arrow claims; discarded 0 inconsistent or unresolved claims. Retained claims still need source-image review.",
+      "discarded_claims": [],
+      "model_summary": "All four supported services and all three labeled connections in the original sketch are represented by the canonical graph with matching endpoints, directions, and edge types."
+    }
+  },
+  "wiring": null,
+  "attempts": [
+    {
+      "model": "minimaxai/minimax-m3.1-flash",
+      "provider": "nvidia",
+      "response": "{\n  \"nodes\": [\n    {\n      \"id\": \"web-api\",\n      \"label\": \"Web API\",\n      \"kind\": \"fastapi\"\n    },\n    {\n      \"id\": \"worker-api-7\",\n      \"label\": \"Worker API 7\",\n      \"kind\": \"fastapi\"\n    },\n    {\n      \"id\": \"profile-api-7\",\n      \"label\": \"Profile API 7\",\n      \"kind\": \"fastapi\"\n    },\n    {\n      \"id\": \"session-cache\",\n      \"label\": \"Session Cache\",\n      \"kind\": \"redis\"\n    }\n  ],\n  \"edges\": [\n    {\n      \"source\": \"web-api\",\n      \"target\": \"worker-api-7\",\n      \"type\": \"http-call\"\n    },\n    {\n      \"source\": \"worker-api-7\",\n      \"target\": \"profile-api-7\",\n      \"type\": \"http-call\"\n    },\n    {\n      \"source\": \"web-api\",\n      \"target\": \"session-cache\",\n      \"type\": \"db-connection\"\n    }\n  ]\n}",
+      "image_sha256": [
+        "b257dfe53f720d5c4835c6c1acf5019d4841c6840485333cf6f7287aafc233f2"
+      ],
+      "schema_sha256": "76367bc802549a0c3fa57a9fd0c307e45eff15230d44dac233dabcd3bc9c5695",
+      "prompt_sha256": "6df73e51e4d152b070d6048abcf1bd2eb0487fbecde653a482249196e7998b5c"
+    },
+    {
+      "model": "minimaxai/minimax-m3.1-flash",
+      "provider": "nvidia",
+      "response": "{\n  \"schema_version\": \"structured-v1\",\n  \"missed_nodes\": [],\n  \"extra_nodes\": [],\n  \"misread_arrows\": [],\n  \"uncertain_observations\": [],\n  \"summary\": \"All four supported services and all three labeled connections in the original sketch are represented by the canonical graph with matching endpoints, directions, and edge types.\"\n}",
+      "image_sha256": [
+        "b257dfe53f720d5c4835c6c1acf5019d4841c6840485333cf6f7287aafc233f2",
+        "8d01852385f67e1e2d80308670f33f2e049cb5f39b5604bdabcb4b86b1a576fa"
+      ],
+      "schema_sha256": "8c62fe6b7bd284cec0f613a7e9d896ecd4b206f15990e50f1dbcb7f178e923ea",
+      "prompt_sha256": "f4b5cf14c10f3a0f6a8456856a555b5eba58fe08064997e8c03dc2eb7f141667"
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "version": 1,
+  "sample_id": "generated_02",
+  "provenance": "live",
+  "evidence": "eval.collect",
+  "model": "gemini-3.5-flash-lite",
+  "provider": "gemini",
+  "captured_at": "2026-12-06T04:07:29.175101+00:00",
+  "image_sha256": "230722df0a5e76499ff9c5d75588998bf5c47a0d15084a42793e604ebd311d4b",
+  "ground_truth_sha256": "bb6b5a6ccc821cf5d160e30af824c5ec4f11ae1d8f9c35d4e25538bb9d17760f",
+  "parsed_graph": {
+    "nodes": [
+      {
+        "id": "web_api",
+        "label": "Web API",
+        "kind": "fastapi"
+      },
+      {
+        "id": "worker_api_2",
+        "label": "Worker API 2",
+        "kind": "fastapi"
+      },
+      {
+        "id": "primary_store",
+        "label": "Primary Store",
+        "kind": "postgres"
+      }
+    ],
+    "edges": [
+      {
+        "source": "web_api",
+        "target": "worker_api_2",
+        "type": "http-call"
+      },
+      {
+        "source": "worker_api_2",
+        "target": "primary_store",
+        "type": "db-connection"
+      }
+    ]
+  },
+  "parse_error": null,
+  "diff": null,
+  "wiring": null,
+  "attempts": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "provider": "gemini",
+      "response": "{\n  \"nodes\": [\n    {\n      \"id\": \"web_api\",\n      \"label\": \"Web API\",\n      \"kind\": \"fastapi\"\n    },\n    {\n      \"id\": \"worker_api_2\",\n      \"label\": \"Worker API 2\",\n      \"kind\": \"fastapi\"\n    },\n    {\n      \"id\": \"primary_store\",\n      \"label\": \"Primary Store\",\n      \"kind\": \"postgres\"\n    }\n  ],\n  \"edges\": [\n    {\n      \"source\": \"web_api\",\n      \"target\": \"worker_api_2\",\n      \"type\": \"http-call\"\n    },\n    {\n      \"source\": \"worker_api_2\",\n      \"target\": \"primary_store\",\n      \"type\": \"db-connection\"\n    }\n  ]\n}",
+      "image_sha256": [
+        "230722df0a5e76499ff9c5d75588998bf5c47a0d15084a42793e604ebd311d4b"
+      ],
+      "schema_sha256": "76367bc802549a0c3fa57a9fd0c307e45eff15230d44dac233dabcd3bc9c5695",
+      "prompt_sha256": "6df73e51e4d152b070d6048abcf1bd2eb0487fbecde653a482249196e7998b5c"
+    }
+  ]
+}

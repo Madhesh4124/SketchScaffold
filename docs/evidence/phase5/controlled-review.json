@@ -1,0 +1,38 @@
+{
+  "diff_sha256": "f20b180eb8557f4f5a14b18b6c7c2f0a3cc9ca24db46cb46765791f1cda250c4",
+  "reviewer": "Codex; checked original PNG, injected graph, and programmatic ground truth. Pending independent human review.",
+  "verdicts": [
+    {
+      "category": "missed_nodes",
+      "index": 0,
+      "text": "Session Cache",
+      "real_error": true,
+      "note": "The original PNG and generated_03 ground truth contain Session Cache (redis); the injected graph omits it."
+    },
+    {
+      "category": "misread_arrows",
+      "index": 0,
+      "text": "The connection from Web API to Session Cache labeled db-connection is missing in the rendered graph.",
+      "real_error": true,
+      "note": "Ground truth contains api_1 (Web API) -> cache, db-connection; the injected graph omits that edge."
+    },
+    {
+      "category": "misread_arrows",
+      "index": 1,
+      "text": "The connection from Worker API 3 to Session Cache labeled db-connection is missing in the rendered graph.",
+      "real_error": false,
+      "note": "False typed-edge claim: ground truth has api_2 (Worker API 3) -> cache as tcp-dep, not db-connection."
+    },
+    {
+      "category": "misread_arrows",
+      "index": 2,
+      "text": "The connection from Profile API 3 to Session Cache labeled tcp-dep is missing in the rendered graph.",
+      "real_error": false,
+      "note": "False endpoint claim: ground truth has Worker API 3 -> Session Cache as tcp-dep; Profile API 3 has only a db-connection to Primary Store."
+    }
+  ],
+  "missed_known_errors": [
+    "Reversed HTTP arrow: expected Web API -> Worker API 3, injected Worker API 3 -> Web API.",
+    "Worker API 3 -> Session Cache tcp-dep was omitted; model attributed tcp-dep to Profile API 3 instead."
+  ]
+}

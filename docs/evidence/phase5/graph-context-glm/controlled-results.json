@@ -1,0 +1,32 @@
+{
+  "purpose": "Controlled fault injection; excluded from headline parser evaluation",
+  "source": "generated_02",
+  "injected_graph_scores": {
+    "nodes": {
+      "tp": 2,
+      "fp": 0,
+      "fn": 1,
+      "precision": 1.0,
+      "recall": 0.6666666666666666,
+      "f1": 0.8
+    },
+    "edges": {
+      "tp": 0,
+      "fp": 1,
+      "fn": 2,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    }
+  },
+  "diff": {
+    "flagged": 3,
+    "judged": 3,
+    "real_errors": 3,
+    "phantom_claims": 0,
+    "unreviewed": 0,
+    "precision": 1.0,
+    "uncertain": 0
+  },
+  "missed_known_errors": []
+}

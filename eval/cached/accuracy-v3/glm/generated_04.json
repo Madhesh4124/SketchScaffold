@@ -1,0 +1,82 @@
+{
+  "version": 1,
+  "sample_id": "generated_04",
+  "provenance": "live",
+  "evidence": "eval.collect",
+  "model": "z-ai/glm-5.3-flash",
+  "provider": "nvidia",
+  "captured_at": "2026-12-04T07:39:32.155726+00:00",
+  "image_sha256": "4f4fc7902d7c0faa969e8be94d567fb9dd7580f78b81c84b1b87ab14d05a3843",
+  "ground_truth_sha256": "a164fdb5705cf33f8db572aedc15763e2aa15d3815006a447e34e9e71d54a1a8",
+  "parsed_graph": {
+    "nodes": [
+      {
+        "id": "web-api",
+        "label": "Web API",
+        "kind": "fastapi"
+      },
+      {
+        "id": "worker-api-4",
+        "label": "Worker API 4",
+        "kind": "fastapi"
+      },
+      {
+        "id": "profile-api-4",
+        "label": "Profile API 4",
+        "kind": "fastapi"
+      },
+      {
+        "id": "search-api-4",
+        "label": "Search API 4",
+        "kind": "fastapi"
+      },
+      {
+        "id": "session-cache",
+        "label": "Session Cache",
+        "kind": "redis"
+      }
+    ],
+    "edges": [
+      {
+        "source": "web-api",
+        "target": "search-api-4",
+        "type": "http-call"
+      },
+      {
+        "source": "web-api",
+        "target": "worker-api-4",
+        "type": "http-call"
+      },
+      {
+        "source": "worker-api-4",
+        "target": "profile-api-4",
+        "type": "http-call"
+      },
+      {
+        "source": "profile-api-4",
+        "target": "search-api-4",
+        "type": "http-call"
+      },
+      {
+        "source": "web-api",
+        "target": "session-cache",
+        "type": "db-connection"
+      }
+    ]
+  },
+  "parse_error": null,
+  "diff": null,
+  "wiring": null,
+  "attempts": [
+    {
+      "model": "z-ai/glm-5.3-flash",
+      "provider": "nvidia",
+      "response": "{\n  \"nodes\": [\n    {\"id\": \"web-api\", \"label\": \"Web API\", \"kind\": \"fastapi\"},\n    {\"id\": \"worker-api-4\", \"label\": \"Worker API 4\", \"kind\": \"fastapi\"},\n    {\"id\": \"profile-api-4\", \"label\": \"Profile API 4\", \"kind\": \"fastapi\"},\n    {\"id\": \"search-api-4\", \"label\": \"Search API 4\", \"kind\": \"fastapi\"},\n    {\"id\": \"session-cache\", \"label\": \"Session Cache\", \"kind\": \"redis\"}\n  ],\n  \"edges\": [\n    {\"source\": \"web-api\", \"target\": \"search-api-4\", \"type\": \"http-call\"},\n    {\"source\": \"web-api\", \"target\": \"worker-api-4\", \"type\": \"http-call\"},\n    {\"source\": \"worker-api-4\", \"target\": \"profile-api-4\", \"type\": \"http-call\"},\n    {\"source\": \"profile-api-4\", \"target\": \"search-api-4\", \"type\": \"http-call\"},\n    {\"source\": \"web-api\", \"target\": \"session-cache\", \"type\": \"db-connection\"}\n  ]\n}",
+      "image_sha256": [
+        "4f4fc7902d7c0faa969e8be94d567fb9dd7580f78b81c84b1b87ab14d05a3843"
+      ],
+      "schema_sha256": "76367bc802549a0c3fa57a9fd0c307e45eff15230d44dac233dabcd3bc9c5695",
+      "prompt_sha256": "6df73e51e4d152b070d6048abcf1bd2eb0487fbecde653a482249196e7998b5c"
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "sample_id": "mined_kapil_file_ingestion",
+  "provenance": "live",
+  "evidence": "eval.collect",
+  "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+  "provider": "nvidia",
+  "captured_at": "2026-12-04T06:15:23.393406+00:00",
+  "image_sha256": "a1de89d4cb347891181b74542b040f5b1627befd7b46446644a9d4dd8e77e727",
+  "ground_truth_sha256": "ba4277c601310dd8a263b65e1fec814d8b296dea95981101e29f43c559ffbd7e",
+  "parsed_graph": null,
+  "parse_error": "GraphParseError",
+  "diff": null,
+  "wiring": null,
+  "attempts": [
+    {
+      "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+      "provider": "nvidia",
+      "response": "{\n  \"nodes\": [\n    {\n      \"id\": \"s3_bucket\",\n      \"label\": \"S3 Bucket PDF / DOCX / XLSX\",\n      \"kind\": \"postgres\"\n    },\n    {\n      \"id\": \"sqs\",\n      \"label\": \"SQS\",\n      \"kind\": \"redis\"\n    },\n    {\n      \"id\": \"lambda_ingestion_worker\",\n      \"label\": \"Lambda Ingestion Worker Parse + OCR Extract tables / text\",\n      \"kind\": \"fastapi\"\n    },\n    {\n      \"id\": \"content_router\",\n      \"label\": \"Content Router Structured vs Unstructured\",\n      \"kind\": \"fastapi\"\n    },\n    {\n      \"id\": \"structured_transformer\",\n      \"label\": \"Structured Transformer Normalize rows / schema\",\n      \"kind\": \"fastapi\"\n    },\n    {\n      \"id\": \"postgresql\",\n      \"label\": \"PostgreSQL Structured Data\",\n      \"kind\": \"postgres\"\n    },\n    {\n      \"id\": \"chunking\",\n      \"label\": \"Chunking Text + table context\",\n      \"kind\": \"fastapi\"\n    },\n    {\n      \"id\": \"embedding_model\",\n      \"label\": \"Embedding Model Generate vectors\",\n      \"kind\": \"fastapi\"\n    },\n    {\n      \"id\": \"opensearch_index\",\n      \"label\": \"OpenSearch Index text + vector + metadata\",\n      \"kind\": \"postgres\"\n    }\n  ],\n  \"edges\": [\n    {\n      \"source\": \"s3_bucket\",\n      \"target\": \"sqs\",\n      \"type\": \"tcp-dep\"\n    },\n    {\n      \"source\": \"sqs\",\n      \"target\": \"lambda_ingestion_worker\",\n      \"type\": \"tcp-dep\"\n    },\n    {\n      \"source\": \"lambda_ingestion_worker\",\n      \"target\": \"content_router\",\n      \"type\": \"tcp-dep\"\n    },\n    {\n      \"source\": \"content_router\",\n      \"target\": \"structured_transformer\",\n      \"type\": \"http-call\"\n    },\n    {\n      \"source\": \"structured_transformer\",\n      \"target\": \"postgresql\",\n      \"type\": \"db-connection\"\n    },\n    {\n      \"source\": \"content_router\",\n      \"target\": \"chunking\",\n      \"type\": \"http-call\"\n    },\n    {\n      \"source\": \"chunking\",\n      \"target\": \"embedding_model\",\n      \"type\": \"tcp-dep\"\n    },\n    {\n      \"source\": \"embedding_model\",\n      \"target\": \"opensearch_index\",\n      \"type\": \"tcp-dep\"\n    }\n  ]\n}",
+      "image_sha256": [
+        "a1de89d4cb347891181b74542b040f5b1627befd7b46446644a9d4dd8e77e727"
+      ],
+      "schema_sha256": "76367bc802549a0c3fa57a9fd0c307e45eff15230d44dac233dabcd3bc9c5695",
+      "prompt_sha256": "ec8a66ca0fe1536210f47311d2319afba2b1572dbe94a2fec6c2d81c51be2e92"
+    },
+    {
+      "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+      "provider": "nvidia",
+      "response": "{\n  \"nodes\": [\n    {\n      \"id\": \"s3_bucket\",\n      \"label\": \"S3 Bucket PDF / DOCX / XLSX\",\n      \"kind\": \"fastapi\"\n    },\n    {\n      \"id\": \"sqs\",\n      \"label\": \"SQS\",\n      \"kind\": \"redis\"\n    },\n    {\n      \"id\": \"lambda_ingestion_worker\",\n      \"label\": \"Lambda Ingestion Worker Parse + OCR Extract tables / text\",\n      \"kind\": \"fastapi\"\n    },\n    {\n      \"id\": \"content_router\",\n      \"label\": \"Content Router Structured vs Unstructured\",\n      \"kind\": \"fastapi\"\n    },\n    {\n      \"id\": \"structured_transformer\",\n      \"label\": \"Structured Transformer Normalize rows / schema\",\n      \"kind\": \"fastapi\"\n    },\n    {\n      \"id\": \"postgresql\",\n      \"label\": \"PostgreSQL Structured Data\",\n      \"kind\": \"postgres\"\n    },\n    {\n      \"id\": \"chunking\",\n      \"label\": \"Chunking Text + table context\",\n      \"kind\": \"fastapi\"\n    },\n    {\n      \"id\": \"embedding_model\",\n      \"label\": \"Embedding Model Generate vectors\",\n      \"kind\": \"fastapi\"\n    },\n    {\n      \"id\": \"opensearch_index\",\n      \"label\": \"OpenSearch Index text + vector + metadata\",\n      \"kind\": \"fastapi\"\n    }\n  ],\n  \"edges\": [\n    {\n      \"source\": \"s3_bucket\",\n      \"target\": \"sqs\",\n      \"type\": \"tcp-dep\"\n    },\n    {\n      \"source\": \"sqs\",\n      \"target\": \"lambda_ingestion_worker\",\n      \"type\": \"tcp-dep\"\n    },\n    {\n      \"source\": \"lambda_ingestion_worker\",\n      \"target\": \"content_router\",\n      \"type\": \"tcp-dep\"\n    },\n    {\n      \"source\": \"content_router\",\n      \"target\": \"structured_transformer\",\n      \"type\": \"http-call\"\n    },\n    {\n      \"source\": \"structured_transformer\",\n      \"target\": \"postgresql\",\n      \"type\": \"db-connection\"\n    },\n    {\n      \"source\": \"content_router\",\n      \"target\": \"chunking\",\n      \"type\": \"http-call\"\n    },\n    {\n      \"source\": \"chunking\",\n      \"target\": \"embedding_model\",\n      \"type\": \"tcp-dep\"\n    },\n    {\n      \"source\": \"embedding_model\",\n      \"target\": \"opensearch_index\",\n      \"type\": \"tcp-dep\"\n    }\n  ]\n}",
+      "image_sha256": [
+        "a1de89d4cb347891181b74542b040f5b1627befd7b46446644a9d4dd8e77e727"
+      ],
+      "schema_sha256": "76367bc802549a0c3fa57a9fd0c307e45eff15230d44dac233dabcd3bc9c5695",
+      "prompt_sha256": "e7372ec06493b19d1942d0e17d3d87fd58f5e0e514ef41a5fadad1e484c0b945"
+    }
+  ]
+}

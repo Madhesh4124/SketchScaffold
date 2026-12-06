@@ -1,0 +1,53 @@
+{
+  "purpose": "Controlled fault injection; excluded from headline parser evaluation",
+  "source": "generated_02",
+  "captured_at": "2026-12-04T06:15:54.294366+00:00",
+  "image_sha256": "230722df0a5e76499ff9c5d75588998bf5c47a0d15084a42793e604ebd311d4b",
+  "graph_sha256": "43ff8a5d454a8df55f7a8adc6fb870e0b6ab7fe9f11b2e0f5a1217019f7b3d41",
+  "renderer": "graphviz-v1",
+  "rendered_png_sha256": "e633d71b4668bac3381febb0399430e39bfd11c7348ceb56664f7024dba07717",
+  "model": "z-ai/glm-5.3-flash",
+  "report": {
+    "missed_nodes": [
+      "Primary Store (postgres)"
+    ],
+    "extra_nodes": [],
+    "misread_arrows": [
+      "Original draws an arrow labeled 'http-call' from 'Web API' to 'Worker API 2' (arrowhead pointing into 'Worker API 2'); the canonical graph contains only the opposite edge 'Worker API 2' -> 'Web API' (http-call), so the direction is reversed.",
+      "Original draws an arrow labeled 'db-connection' from 'Worker API 2' to 'Primary Store' (arrowhead pointing into 'Primary Store'); the canonical graph has no 'Worker API 2' -> 'Primary Store' db-connection edge."
+    ],
+    "uncertain_observations": [],
+    "summary": "The original sketch shows three services: Web API (fastapi), Worker API 2 (fastapi), and Primary Store (postgres), with an http-call arrow from Web API to Worker API 2 and a db-connection arrow from Worker API 2 to Primary Store. The parsed graph captured both fastapi nodes and an http-call edge, but reversed its direction (Worker API 2 -> Web API instead of Web API -> Worker API 2), omitted the Primary Store postgres node, and omitted the Worker API 2 -> Primary Store db-connection edge."
+  },
+  "injected_graph_scores": {
+    "nodes": {
+      "tp": 2,
+      "fp": 0,
+      "fn": 1,
+      "precision": 1.0,
+      "recall": 0.6666666666666666,
+      "f1": 0.8
+    },
+    "edges": {
+      "tp": 0,
+      "fp": 1,
+      "fn": 2,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    }
+  },
+  "attempts": [
+    {
+      "model": "z-ai/glm-5.3-flash",
+      "provider": "nvidia",
+      "response": "{\n  \"missed_nodes\": [\n    \"Primary Store (postgres)\"\n  ],\n  \"extra_nodes\": [],\n  \"misread_arrows\": [\n    \"Original draws an arrow labeled 'http-call' from 'Web API' to 'Worker API 2' (arrowhead pointing into 'Worker API 2'); the canonical graph contains only the opposite edge 'Worker API 2' -> 'Web API' (http-call), so the direction is reversed.\",\n    \"Original draws an arrow labeled 'db-connection' from 'Worker API 2' to 'Primary Store' (arrowhead pointing into 'Primary Store'); the canonical graph has no 'Worker API 2' -> 'Primary Store' db-connection edge.\"\n  ],\n  \"uncertain_observations\": [],\n  \"summary\": \"The original sketch shows three services: Web API (fastapi), Worker API 2 (fastapi), and Primary Store (postgres), with an http-call arrow from Web API to Worker API 2 and a db-connection arrow from Worker API 2 to Primary Store. The parsed graph captured both fastapi nodes and an http-call edge, but reversed its direction (Worker API 2 -> Web API instead of Web API -> Worker API 2), omitted the Primary Store postgres node, and omitted the Worker API 2 -> Primary Store db-connection edge.\"\n}",
+      "image_sha256": [
+        "230722df0a5e76499ff9c5d75588998bf5c47a0d15084a42793e604ebd311d4b",
+        "e633d71b4668bac3381febb0399430e39bfd11c7348ceb56664f7024dba07717"
+      ],
+      "schema_sha256": "b662650b878dd3738a62674f5022f70896d8cab6911c9ce2c505449c81535321",
+      "prompt_sha256": "1222075ebaf765d8f509f30a77f1bf6b498f944b380d4e610d01591de9fcfa3a"
+    }
+  ]
+}

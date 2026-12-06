@@ -1,0 +1,18 @@
+{
+  "graph_sha256": "22949b9354551b94b6bde1035c51d2659b0b6b24167af62698d5438bae20a4ec",
+  "compose_sha256": "e3a6d5063f26068670db84d92ba9600d5ce2c1bbdca2f812298c7064db1cfd28",
+  "report": {
+    "status": "Compose wiring failed",
+    "edges": [
+      {
+        "source": "web_api_fastapi",
+        "target": "session_cache_redis",
+        "type": "db-connection",
+        "ok": false,
+        "detail": "Docker Compose up failed: failed to connect to the docker API at npipe:////./pipe/dockerDesktopLinuxEngine; check if the path is correct and if the daemon is running: open //./pipe/dockerDesktopLinuxEngine: The system cannot find the file specified.\nContainer logs:\nfailed to connect to the docker API at npipe:////./pipe/dockerDesktopLinuxEngine; check if the path is correct and if the daemon is running: open //./pipe/dockerDesktopLinuxEngine: The system cannot find the file specified."
+      }
+    ],
+    "logs": "failed to connect to the docker API at npipe:////./pipe/dockerDesktopLinuxEngine; check if the path is correct and if the daemon is running: open //./pipe/dockerDesktopLinuxEngine: The system cannot find the file specified.\nDocker Compose up failed: failed to connect to the docker API at npipe:////./pipe/dockerDesktopLinuxEngine; check if the path is correct and if the daemon is running: open //./pipe/dockerDesktopLinuxEngine: The system cannot find the file specified.\nContainer logs:\nfailed to connect to the docker API at npipe:////./pipe/dockerDesktopLinuxEngine; check if the path is correct and if the daemon is running: open //./pipe/dockerDesktopLinuxEngine: The system cannot find the file specified.",
+    "duration_seconds": 1.437
+  }
+}

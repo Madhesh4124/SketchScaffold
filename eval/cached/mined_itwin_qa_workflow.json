@@ -1,0 +1,264 @@
+{
+  "version": 1,
+  "sample_id": "mined_itwin_qa_workflow",
+  "provenance": "live",
+  "evidence": "eval.collect",
+  "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+  "provider": "nvidia",
+  "captured_at": "2026-12-04T06:15:23.389125+00:00",
+  "image_sha256": "d2d374629fa2ac939f134ff790c26e8cf0bc1a4373db33fcdc412ac9ca84ff7c",
+  "ground_truth_sha256": "f27b2b173bbf181219b5f3a55129d310b183add9206f3fb1fb22227dc47d02de",
+  "parsed_graph": {
+    "nodes": [
+      {
+        "id": "sqaaas_web",
+        "label": "SQAaaS web",
+        "kind": "fastapi"
+      },
+      {
+        "id": "sqaaas_api",
+        "label": "SQAaaS API",
+        "kind": "fastapi"
+      },
+      {
+        "id": "tooling_reporting",
+        "label": "Tooling & Reporting",
+        "kind": "fastapi"
+      },
+      {
+        "id": "jepl_library",
+        "label": "JePL library",
+        "kind": "fastapi"
+      },
+      {
+        "id": "ci_system",
+        "label": "CI system",
+        "kind": "fastapi"
+      },
+      {
+        "id": "workflow_composition",
+        "label": "Workflow composition",
+        "kind": "fastapi"
+      },
+      {
+        "id": "repository",
+        "label": "Repository",
+        "kind": "fastapi"
+      },
+      {
+        "id": "data_and_computation_abstraction",
+        "label": "Data and computation abstraction",
+        "kind": "fastapi"
+      },
+      {
+        "id": "ai_ml_subsystem",
+        "label": "AI/ML subsystem",
+        "kind": "fastapi"
+      },
+      {
+        "id": "dt_developer",
+        "label": "DT developer",
+        "kind": "fastapi"
+      }
+    ],
+    "edges": [
+      {
+        "source": "sqaaas_web",
+        "target": "sqaaas_api",
+        "type": "http-call"
+      },
+      {
+        "source": "sqaaas_api",
+        "target": "tooling_reporting",
+        "type": "http-call"
+      },
+      {
+        "source": "sqaaas_api",
+        "target": "jepl_library",
+        "type": "http-call"
+      },
+      {
+        "source": "sqaaas_api",
+        "target": "ci_system",
+        "type": "http-call"
+      },
+      {
+        "source": "ci_system",
+        "target": "sqaaas_api",
+        "type": "http-call"
+      },
+      {
+        "source": "sqaaas_api",
+        "target": "workflow_composition",
+        "type": "http-call"
+      },
+      {
+        "source": "workflow_composition",
+        "target": "sqaaas_api",
+        "type": "http-call"
+      },
+      {
+        "source": "sqaaas_api",
+        "target": "repository",
+        "type": "http-call"
+      },
+      {
+        "source": "ci_system",
+        "target": "ai_ml_subsystem",
+        "type": "http-call"
+      },
+      {
+        "source": "ai_ml_subsystem",
+        "target": "repository",
+        "type": "http-call"
+      },
+      {
+        "source": "dt_developer",
+        "target": "workflow_composition",
+        "type": "http-call"
+      },
+      {
+        "source": "sqaaas_api",
+        "target": "data_and_computation_abstraction",
+        "type": "http-call"
+      }
+    ]
+  },
+  "parse_error": null,
+  "diff": {
+    "graph_sha256": "9091bebfb459a5ba96a4d08c9e9d16d84dd7975b968de4c7b993bc6db19d0115",
+    "rendered_png_sha256": "6212d55e584dac2bd07221ecce45cd7ad1341adc7614af3985fb9143171b0e02",
+    "renderer": "graphviz-v1",
+    "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+    "provider": "nvidia",
+    "prompt_version": "visual-v2-graph-context",
+    "report": {
+      "missed_nodes": [],
+      "extra_nodes": [],
+      "misread_arrows": [],
+      "uncertain_observations": [
+        "The original sketch shows SQAaaS web and SQAaaS API as separate components with a dashed arrow labeled 'Leverages' from SQAaaS web to SQAaaS API. The canonical graph shows a direct 'http-call' edge from SQAaaS web to SQAaaS API, which may not reflect the original intent of a dependency relationship versus a direct call.",
+        "The original sketch shows a dashed arrow from SQAaaS API to CI system labeled 'Runs/fetches results of the QA assessment', while the canonical graph shows a bidirectional 'http-call' edge. The original directionality (API → CI) is preserved, but the type is simplified to 'http-call' in the graph, potentially obscuring the original functional relationship."
+      ],
+      "summary": "The canonical graph correctly captures most direct connections and node types from the original sketch. However, it simplifies the 'Leverages' relationship between SQAaaS web and SQAaaS API into a direct 'http-call', and may misrepresent the functional intent of the bidirectional 'http-call' between SQAaaS API and CI system by not preserving the original 'Runs/fetches results' directional semantics."
+    }
+  },
+  "wiring": {
+    "graph_sha256": "9091bebfb459a5ba96a4d08c9e9d16d84dd7975b968de4c7b993bc6db19d0115",
+    "compose_sha256": "9dccbce5c44618fe514a3a9708e501ef28b58386fa095361510633b6775bb8a4",
+    "report": {
+      "status": "Compose wiring validated",
+      "edges": [
+        {
+          "source": "sqaaas_web",
+          "target": "sqaaas_api",
+          "type": "http-call",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "source": "sqaaas_api",
+          "target": "tooling_reporting",
+          "type": "http-call",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "source": "sqaaas_api",
+          "target": "jepl_library",
+          "type": "http-call",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "source": "sqaaas_api",
+          "target": "ci_system",
+          "type": "http-call",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "source": "ci_system",
+          "target": "sqaaas_api",
+          "type": "http-call",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "source": "sqaaas_api",
+          "target": "workflow_composition",
+          "type": "http-call",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "source": "workflow_composition",
+          "target": "sqaaas_api",
+          "type": "http-call",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "source": "sqaaas_api",
+          "target": "repository",
+          "type": "http-call",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "source": "ci_system",
+          "target": "ai_ml_subsystem",
+          "type": "http-call",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "source": "ai_ml_subsystem",
+          "target": "repository",
+          "type": "http-call",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "source": "dt_developer",
+          "target": "workflow_composition",
+          "type": "http-call",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "source": "sqaaas_api",
+          "target": "data_and_computation_abstraction",
+          "type": "http-call",
+          "ok": true,
+          "detail": ""
+        }
+      ],
+      "logs": "data_and_computation_abstraction-1  | 2026-12-04T06:15:42.431998409Z INFO:     Started server process [1]\ndata_and_computation_abstraction-1  | 2026-12-04T06:15:42.432027890Z INFO:     Waiting for application startup.\ndata_and_computation_abstraction-1  | 2026-12-04T06:15:42.432032985Z INFO:     Application startup complete.\ndata_and_computation_abstraction-1  | 2026-12-04T06:15:42.432389237Z INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)\ndata_and_computation_abstraction-1  | 2026-12-04T06:15:43.478081993Z INFO:     172.20.0.8:44794 - \"GET /health HTTP/1.1\" 200 OK\ndata_and_computation_abstraction-1  | 2026-12-04T06:15:45.939610905Z INFO:     127.0.0.1:44708 - \"GET /health HTTP/1.1\" 200 OK\nci_system-1                         | 2026-12-04T06:15:42.881451422Z INFO:     Started server process [1]\nci_system-1                         | 2026-12-04T06:15:42.881483255Z INFO:     Waiting for application startup.\nci_system-1                         | 2026-12-04T06:15:42.987053966Z INFO:     Application startup complete.\nci_system-1                         | 2026-12-04T06:15:42.990795932Z INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)\nci_system-1                         | 2026-12-04T06:15:43.477191894Z INFO:     172.20.0.8:46516 - \"GET /health HTTP/1.1\" 200 OK\nci_system-1                         | 2026-12-04T06:15:44.022989850Z HTTP Request: GET http://ai_ml_subsystem:8000/health \"HTTP/1.1 200 OK\"\nci_system-1                         | 2026-12-04T06:15:44.023398988Z HTTP Request: GET http://sqaaas_api:8000/health \"HTTP/1.1 200 OK\"\nci_system-1                         | 2026-12-04T06:15:44.024166928Z SKETCHSCAFFOLD_WIRE_RESULT {\"ok\": true, \"source\": \"ci_system\", \"target\": \"ai_ml_subsystem\", \"type\": \"http-call\"}\nci_system-1                         | 2026-12-04T06:15:44.024171264Z SKETCHSCAFFOLD_WIRE_RESULT {\"ok\": true, \"source\": \"ci_system\", \"target\": \"sqaaas_api\", \"type\": \"http-call\"}\nci_system-1                         | 2026-12-04T06:15:46.073300750Z INFO:     127.0.0.1:44716 - \"GET /health HTTP/1.1\" 200 OK\nrepository-1                        | 2026-12-04T06:15:43.142082535Z INFO:     Started server process [1]\nrepository-1                        | 2026-12-04T06:15:43.142163101Z INFO:     Waiting for application startup.\nrepository-1                        | 2026-12-04T06:15:43.142485320Z INFO:     Application startup complete.\nrepository-1                        | 2026-12-04T06:15:43.142487787Z INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)\nrepository-1                        | 2026-12-04T06:15:43.478107401Z INFO:     172.20.0.8:51536 - \"GET /health HTTP/1.1\" 200 OK\nrepository-1                        | 2026-12-04T06:15:43.566641463Z INFO:     172.20.0.11:55912 - \"GET /health HTTP/1.1\" 200 OK\nrepository-1                        | 2026-12-04T06:15:46.452812009Z INFO:     127.0.0.1:44744 - \"GET /health HTTP/1.1\" 200 OK\nworkflow_composition-1              | 2026-12-04T06:15:42.584316004Z INFO:     Started server process [1]\nworkflow_composition-1              | 2026-12-04T06:15:42.584353493Z INFO:     Waiting for application startup.\nworkflow_composition-1              | 2026-12-04T06:15:42.673046465Z INFO:     Application startup complete.\nworkflow_composition-1              | 2026-12-04T06:15:42.676051657Z INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)\nworkflow_composition-1              | 2026-12-04T06:15:43.477210205Z INFO:     172.20.0.8:49760 - \"GET /health HTTP/1.1\" 200 OK\nworkflow_composition-1              | 2026-12-04T06:15:43.542352811Z INFO:     172.20.0.9:44708 - \"GET /health HTTP/1.1\" 200 OK\nworkflow_composition-1              | 2026-12-04T06:15:43.699333460Z HTTP Request: GET http://sqaaas_api:8000/health \"HTTP/1.1 200 OK\"\nworkflow_composition-1              | 2026-12-04T06:15:43.699887389Z SKETCHSCAFFOLD_WIRE_RESULT {\"ok\": true, \"source\": \"workflow_composition\", \"target\": \"sqaaas_api\", \"type\": \"http-call\"}\nworkflow_composition-1              | 2026-12-04T06:15:45.844954092Z INFO:     127.0.0.1:44694 - \"GET /health HTTP/1.1\" 200 OK\nsqaaas_web-1                        | 2026-12-04T06:15:42.704792983Z INFO:     Started server process [1]\nsqaaas_web-1                        | 2026-12-04T06:15:42.704822601Z INFO:     Waiting for application startup.\nsqaaas_web-1                        | 2026-12-04T06:15:42.790756563Z INFO:     Application startup complete.\nsqaaas_web-1                        | 2026-12-04T06:15:42.794089428Z INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)\nsqaaas_web-1                        | 2026-12-04T06:15:43.811431923Z HTTP Request: GET http://sqaaas_api:8000/health \"HTTP/1.1 200 OK\"\nsqaaas_web-1                        | 2026-12-04T06:15:43.812014602Z SKETCHSCAFFOLD_WIRE_RESULT {\"ok\": true, \"source\": \"sqaaas_web\", \"target\": \"sqaaas_api\", \"type\": \"http-call\"}\nsqaaas_web-1                        | 2026-12-04T06:15:46.197340276Z INFO:     127.0.0.1:44724 - \"GET /health HTTP/1.1\" 200 OK\ndt_developer-1                      | 2026-12-04T06:15:43.454992340Z INFO:     Started server process [1]\ndt_developer-1                      | 2026-12-04T06:15:43.455022615Z INFO:     Waiting for application startup.\ndt_developer-1                      | 2026-12-04T06:15:43.487187625Z INFO:     Application startup complete.\ndt_developer-1                      | 2026-12-04T06:15:43.489125448Z INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)\ndt_developer-1                      | 2026-12-04T06:15:43.542562280Z HTTP Request: GET http://workflow_composition:8000/health \"HTTP/1.1 200 OK\"\ndt_developer-1                      | 2026-12-04T06:15:43.543199168Z SKETCHSCAFFOLD_WIRE_RESULT {\"ok\": true, \"source\": \"dt_developer\", \"target\": \"workflow_composition\", \"type\": \"http-call\"}\ndt_developer-1                      | 2026-12-04T06:15:46.757649446Z INFO:     127.0.0.1:44754 - \"GET /health HTTP/1.1\" 200 OK\nsqaaas_api-1                        | 2026-12-04T06:15:43.280177564Z INFO:     Started server process [1]\nsqaaas_api-1                        | 2026-12-04T06:15:43.280216241Z INFO:     Waiting for application startup.\nsqaaas_api-1                        | 2026-12-04T06:15:43.469706728Z INFO:     Application startup complete.\nsqaaas_api-1                        | 2026-12-04T06:15:43.474693287Z INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)\nsqaaas_api-1                        | 2026-12-04T06:15:43.478081606Z HTTP Request: GET http://tooling_reporting:8000/health \"HTTP/1.1 200 OK\"\nsqaaas_api-1                        | 2026-12-04T06:15:43.478642783Z HTTP Request: GET http://jepl_library:8000/health \"HTTP/1.1 200 OK\"\nsqaaas_api-1                        | 2026-12-04T06:15:43.479382584Z HTTP Request: GET http://workflow_composition:8000/health \"HTTP/1.1 200 OK\"\nsqaaas_api-1                        | 2026-12-04T06:15:43.479556527Z SKETCHSCAFFOLD_WIRE_RESULT {\"ok\": true, \"source\": \"sqaaas_api\", \"target\": \"tooling_reporting\", \"type\": \"http-call\"}\nsqaaas_api-1                        | 2026-12-04T06:15:43.479754956Z SKETCHSCAFFOLD_WIRE_RESULT {\"ok\": true, \"source\": \"sqaaas_api\", \"target\": \"jepl_library\", \"type\": \"http-call\"}\nsqaaas_api-1                        | 2026-12-04T06:15:43.480030533Z HTTP Request: GET http://ci_system:8000/health \"HTTP/1.1 200 OK\"\nsqaaas_api-1                        | 2026-12-04T06:15:43.480385141Z HTTP Request: GET http://data_and_computation_abstraction:8000/health \"HTTP/1.1 200 OK\"\nsqaaas_api-1                        | 2026-12-04T06:15:43.480641939Z HTTP Request: GET http://repository:8000/health \"HTTP/1.1 200 OK\"\nsqaaas_api-1                        | 2026-12-04T06:15:43.481128772Z SKETCHSCAFFOLD_WIRE_RESULT {\"ok\": true, \"source\": \"sqaaas_api\", \"target\": \"workflow_composition\", \"type\": \"http-call\"}\nsqaaas_api-1                        | 2026-12-04T06:15:43.481962511Z SKETCHSCAFFOLD_WIRE_RESULT {\"ok\": true, \"source\": \"sqaaas_api\", \"target\": \"ci_system\", \"type\": \"http-call\"}\njepl_library-1                      | 2026-12-04T06:15:43.155828422Z INFO:     Started server process [1]\njepl_library-1                      | 2026-12-04T06:15:43.155864298Z INFO:     Waiting for application startup.\njepl_library-1                      | 2026-12-04T06:15:43.155867364Z INFO:     Application startup complete.\njepl_library-1                      | 2026-12-04T06:15:43.156049544Z INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)\njepl_library-1                      | 2026-12-04T06:15:43.477200227Z INFO:     172.20.0.8:53656 - \"GET /health HTTP/1.1\" 200 OK\njepl_library-1                      | 2026-12-04T06:15:46.351452971Z INFO:     127.0.0.1:44734 - \"GET /health HTTP/1.1\" 200 OK\nsqaaas_api-1                        | 2026-12-04T06:15:43.481978264Z SKETCHSCAFFOLD_WIRE_RESULT {\"ok\": true, \"source\": \"sqaaas_api\", \"target\": \"data_and_computation_abstraction\", \"type\": \"http-call\"}\nsqaaas_api-1                        | 2026-12-04T06:15:43.481981953Z SKETCHSCAFFOLD_WIRE_RESULT {\"ok\": true, \"source\": \"sqaaas_api\", \"target\": \"repository\", \"type\": \"http-call\"}\nsqaaas_api-1                        | 2026-12-04T06:15:43.698671830Z INFO:     172.20.0.2:48240 - \"GET /health HTTP/1.1\" 200 OK\nsqaaas_api-1                        | 2026-12-04T06:15:43.810852982Z INFO:     172.20.0.5:52498 - \"GET /health HTTP/1.1\" 200 OK\nsqaaas_api-1                        | 2026-12-04T06:15:44.022626938Z INFO:     172.20.0.4:42278 - \"GET /health HTTP/1.1\" 200 OK\nsqaaas_api-1                        | 2026-12-04T06:15:46.564401747Z INFO:     127.0.0.1:44746 - \"GET /health HTTP/1.1\" 200 OK\nai_ml_subsystem-1                   | 2026-12-04T06:15:43.532301708Z INFO:     Started server process [1]\nai_ml_subsystem-1                   | 2026-12-04T06:15:43.532442410Z INFO:     Waiting for application startup.\nai_ml_subsystem-1                   | 2026-12-04T06:15:43.562119725Z INFO:     Application startup complete.\nai_ml_subsystem-1                   | 2026-12-04T06:15:43.564450077Z INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)\nai_ml_subsystem-1                   | 2026-12-04T06:15:43.619158818Z HTTP Request: GET http://repository:8000/health \"HTTP/1.1 200 OK\"\nai_ml_subsystem-1                   | 2026-12-04T06:15:43.619788102Z SKETCHSCAFFOLD_WIRE_RESULT {\"ok\": true, \"source\": \"ai_ml_subsystem\", \"target\": \"repository\", \"type\": \"http-call\"}\nai_ml_subsystem-1                   | 2026-12-04T06:15:44.022627503Z INFO:     172.20.0.4:57060 - \"GET /health HTTP/1.1\" 200 OK\nai_ml_subsystem-1                   | 2026-12-04T06:15:47.031857167Z INFO:     127.0.0.1:44770 - \"GET /health HTTP/1.1\" 200 OK\ntooling_reporting-1                 | 2026-12-04T06:15:43.376299213Z INFO:     Started server process [1]\ntooling_reporting-1                 | 2026-12-04T06:15:43.376334013Z INFO:     Waiting for application startup.\ntooling_reporting-1                 | 2026-12-04T06:15:43.376391962Z INFO:     Application startup complete.\ntooling_reporting-1                 | 2026-12-04T06:15:43.376663785Z INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)\ntooling_reporting-1                 | 2026-12-04T06:15:43.477159055Z INFO:     172.20.0.8:59908 - \"GET /health HTTP/1.1\" 200 OK\ntooling_reporting-1                 | 2026-12-04T06:15:46.880541809Z INFO:     127.0.0.1:44762 - \"GET /health HTTP/1.1\" 200 OK\n",
+      "duration_seconds": 9.578
+    }
+  },
+  "attempts": [
+    {
+      "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+      "provider": "nvidia",
+      "response": "{\n  \"nodes\": [\n    {\n      \"id\": \"sqaaas_web\",\n      \"label\": \"SQAaaS web\",\n      \"kind\": \"fastapi\"\n    },\n    {\n      \"id\": \"sqaaas_api\",\n      \"label\": \"SQAaaS API\",\n      \"kind\": \"fastapi\"\n    },\n    {\n      \"id\": \"tooling_reporting\",\n      \"label\": \"Tooling & Reporting\",\n      \"kind\": \"fastapi\"\n    },\n    {\n      \"id\": \"jepl_library\",\n      \"label\": \"JePL library\",\n      \"kind\": \"fastapi\"\n    },\n    {\n      \"id\": \"ci_system\",\n      \"label\": \"CI system\",\n      \"kind\": \"fastapi\"\n    },\n    {\n      \"id\": \"workflow_composition\",\n      \"label\": \"Workflow composition\",\n      \"kind\": \"fastapi\"\n    },\n    {\n      \"id\": \"repository\",\n      \"label\": \"Repository\",\n      \"kind\": \"fastapi\"\n    },\n    {\n      \"id\": \"data_and_computation_abstraction\",\n      \"label\": \"Data and computation abstraction\",\n      \"kind\": \"fastapi\"\n    },\n    {\n      \"id\": \"ai_ml_subsystem\",\n      \"label\": \"AI/ML subsystem\",\n      \"kind\": \"fastapi\"\n    },\n    {\n      \"id\": \"dt_developer\",\n      \"label\": \"DT developer\",\n      \"kind\": \"fastapi\"\n    }\n  ],\n  \"edges\": [\n    {\n      \"source\": \"sqaaas_web\",\n      \"target\": \"sqaaas_api\",\n      \"type\": \"http-call\"\n    },\n    {\n      \"source\": \"sqaaas_api\",\n      \"target\": \"tooling_reporting\",\n      \"type\": \"http-call\"\n    },\n    {\n      \"source\": \"sqaaas_api\",\n      \"target\": \"jepl_library\",\n      \"type\": \"http-call\"\n    },\n    {\n      \"source\": \"sqaaas_api\",\n      \"target\": \"ci_system\",\n      \"type\": \"http-call\"\n    },\n    {\n      \"source\": \"ci_system\",\n      \"target\": \"sqaaas_api\",\n      \"type\": \"http-call\"\n    },\n    {\n      \"source\": \"sqaaas_api\",\n      \"target\": \"workflow_composition\",\n      \"type\": \"http-call\"\n    },\n    {\n      \"source\": \"workflow_composition\",\n      \"target\": \"sqaaas_api\",\n      \"type\": \"http-call\"\n    },\n    {\n      \"source\": \"sqaaas_api\",\n      \"target\": \"repository\",\n      \"type\": \"http-call\"\n    },\n    {\n      \"source\": \"ci_system\",\n      \"target\": \"ai_ml_subsystem\",\n      \"type\": \"http-call\"\n    },\n    {\n      \"source\": \"ai_ml_subsystem\",\n      \"target\": \"repository\",\n      \"type\": \"http-call\"\n    },\n    {\n      \"source\": \"dt_developer\",\n      \"target\": \"workflow_composition\",\n      \"type\": \"http-call\"\n    },\n    {\n      \"source\": \"sqaaas_api\",\n      \"target\": \"data_and_computation_abstraction\",\n      \"type\": \"http-call\"\n    }\n  ]\n}",
+      "image_sha256": [
+        "d2d374629fa2ac939f134ff790c26e8cf0bc1a4373db33fcdc412ac9ca84ff7c"
+      ],
+      "schema_sha256": "76367bc802549a0c3fa57a9fd0c307e45eff15230d44dac233dabcd3bc9c5695",
+      "prompt_sha256": "ec8a66ca0fe1536210f47311d2319afba2b1572dbe94a2fec6c2d81c51be2e92"
+    },
+    {
+      "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+      "provider": "nvidia",
+      "response": "{\n  \"missed_nodes\": [],\n  \"extra_nodes\": [],\n  \"misread_arrows\": [],\n  \"uncertain_observations\": [\n    \"The original sketch shows SQAaaS web and SQAaaS API as separate components with a dashed arrow labeled 'Leverages' from SQAaaS web to SQAaaS API. The canonical graph shows a direct 'http-call' edge from SQAaaS web to SQAaaS API, which may not reflect the original intent of a dependency relationship versus a direct call.\",\n    \"The original sketch shows a dashed arrow from SQAaaS API to CI system labeled 'Runs/fetches results of the QA assessment', while the canonical graph shows a bidirectional 'http-call' edge. The original directionality (API → CI) is preserved, but the type is simplified to 'http-call' in the graph, potentially obscuring the original functional relationship.\"\n  ],\n  \"summary\": \"The canonical graph correctly captures most direct connections and node types from the original sketch. However, it simplifies the 'Leverages' relationship between SQAaaS web and SQAaaS API into a direct 'http-call', and may misrepresent the functional intent of the bidirectional 'http-call' between SQAaaS API and CI system by not preserving the original 'Runs/fetches results' directional semantics.\"\n}",
+      "image_sha256": [
+        "d2d374629fa2ac939f134ff790c26e8cf0bc1a4373db33fcdc412ac9ca84ff7c",
+        "6212d55e584dac2bd07221ecce45cd7ad1341adc7614af3985fb9143171b0e02"
+      ],
+      "schema_sha256": "b662650b878dd3738a62674f5022f70896d8cab6911c9ce2c505449c81535321",
+      "prompt_sha256": "4a679ced3a027916bb87b5c10a1d5af0b45410cb87f7a565a67a93bd34872328"
+    }
+  ]
+}

@@ -1,0 +1,173 @@
+{
+  "version": 1,
+  "sample_id": "generated_15",
+  "provenance": "live",
+  "evidence": "eval.collect",
+  "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+  "provider": "nvidia",
+  "captured_at": "2026-12-04T06:14:53.334788+00:00",
+  "image_sha256": "41bacdd46d6afed1fa8fe237b61fe353496ae86b12c3d110b1d42c53affab87f",
+  "ground_truth_sha256": "f6bf25d9292d41cffd803b88f2be0737ab9634f1a047aecb17e049f6e48c52df",
+  "parsed_graph": {
+    "nodes": [
+      {
+        "id": "web_api_fastapi",
+        "label": "Web API fastapi",
+        "kind": "fastapi"
+      },
+      {
+        "id": "worker_api_15_fastapi",
+        "label": "Worker API 15 fastapi",
+        "kind": "fastapi"
+      },
+      {
+        "id": "profile_api_15_fastapi",
+        "label": "Profile API 15 fastapi",
+        "kind": "fastapi"
+      },
+      {
+        "id": "session_cache_redis",
+        "label": "Session Cache redis",
+        "kind": "redis"
+      },
+      {
+        "id": "primary_store_postgres",
+        "label": "Primary Store postgres",
+        "kind": "postgres"
+      }
+    ],
+    "edges": [
+      {
+        "source": "web_api_fastapi",
+        "target": "profile_api_15_fastapi",
+        "type": "http-call"
+      },
+      {
+        "source": "worker_api_15_fastapi",
+        "target": "profile_api_15_fastapi",
+        "type": "http-call"
+      },
+      {
+        "source": "profile_api_15_fastapi",
+        "target": "session_cache_redis",
+        "type": "tcp-dep"
+      },
+      {
+        "source": "web_api_fastapi",
+        "target": "session_cache_redis",
+        "type": "tcp-dep"
+      },
+      {
+        "source": "profile_api_15_fastapi",
+        "target": "primary_store_postgres",
+        "type": "db-connection"
+      },
+      {
+        "source": "worker_api_15_fastapi",
+        "target": "primary_store_postgres",
+        "type": "db-connection"
+      }
+    ]
+  },
+  "parse_error": null,
+  "diff": {
+    "graph_sha256": "93600a34560827a510277ee7ea1bfa21765b6125e2dcade96f621b4aa7592060",
+    "rendered_png_sha256": "d0d3a4b1db42bd1a6d2d247887df03fc64e564e4c47e8a2cd19f1ddaaa0864d0",
+    "renderer": "graphviz-v1",
+    "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+    "provider": "nvidia",
+    "prompt_version": "visual-v2-graph-context",
+    "report": {
+      "missed_nodes": [],
+      "extra_nodes": [],
+      "misread_arrows": [
+        "Web API fastapi → Profile API 15 fastapi (http-call)",
+        "Worker API 15 fastapi → Profile API 15 fastapi (http-call)",
+        "Profile API 15 fastapi → Session Cache redis (tcp-dep)",
+        "Web API fastapi → Session Cache redis (tcp-dep)",
+        "Profile API 15 fastapi → Primary Store postgres (db-connection)",
+        "Worker API 15 fastapi → Primary Store postgres (db-connection)"
+      ],
+      "uncertain_observations": [
+        "The original sketch shows a 'db-connection' label between Web API fastapi and Profile API 15 fastapi, but the canonical graph shows an 'http-call' edge. The original arrowhead direction is ambiguous due to overlapping lines, making it uncertain whether the intended direction was from Web API to Profile API or vice versa."
+      ],
+      "summary": "The canonical graph correctly represents the main service connections (http-call, tcp-dep, db-connection) but may misinterpret the direction of the 'db-connection' between Web API fastapi and Profile API 15 fastapi due to ambiguous arrowheads in the original sketch. No nodes are missed or extra, but arrow direction and edge type interpretation require careful validation against the original visual cues."
+    }
+  },
+  "wiring": {
+    "graph_sha256": "93600a34560827a510277ee7ea1bfa21765b6125e2dcade96f621b4aa7592060",
+    "compose_sha256": "addc7fd75fbeb09a15355254a03ee7615e05b3264b5b2e4ed707b0d4fc9a0b04",
+    "report": {
+      "status": "Compose wiring validated",
+      "edges": [
+        {
+          "source": "web_api_fastapi",
+          "target": "profile_api_15_fastapi",
+          "type": "http-call",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "source": "worker_api_15_fastapi",
+          "target": "profile_api_15_fastapi",
+          "type": "http-call",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "source": "profile_api_15_fastapi",
+          "target": "session_cache_redis",
+          "type": "tcp-dep",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "source": "web_api_fastapi",
+          "target": "session_cache_redis",
+          "type": "tcp-dep",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "source": "profile_api_15_fastapi",
+          "target": "primary_store_postgres",
+          "type": "db-connection",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "source": "worker_api_15_fastapi",
+          "target": "primary_store_postgres",
+          "type": "db-connection",
+          "ok": true,
+          "detail": ""
+        }
+      ],
+      "logs": "profile_api_15_fastapi-1  | 2026-12-04T06:15:11.223800643Z INFO:     Started server process [1]\nprofile_api_15_fastapi-1  | 2026-12-04T06:15:11.223846690Z INFO:     Waiting for application startup.\nprofile_api_15_fastapi-1  | 2026-12-04T06:15:11.227024384Z INFO:     Application startup complete.\nprofile_api_15_fastapi-1  | 2026-12-04T06:15:11.229062716Z INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)\nprofile_api_15_fastapi-1  | 2026-12-04T06:15:11.233777215Z SKETCHSCAFFOLD_WIRE_RESULT {\"ok\": true, \"source\": \"profile_api_15_fastapi\", \"target\": \"session_cache_redis\", \"type\": \"tcp-dep\"}\nprofile_api_15_fastapi-1  | 2026-12-04T06:15:11.239776416Z SKETCHSCAFFOLD_WIRE_RESULT {\"ok\": true, \"source\": \"profile_api_15_fastapi\", \"target\": \"primary_store_postgres\", \"type\": \"db-connection\"}\nprofile_api_15_fastapi-1  | 2026-12-04T06:15:12.077704309Z INFO:     172.20.0.4:57762 - \"GET /health HTTP/1.1\" 200 OK\nprofile_api_15_fastapi-1  | 2026-12-04T06:15:12.229172461Z INFO:     172.20.0.5:44318 - \"GET /health HTTP/1.1\" 200 OK\nprofile_api_15_fastapi-1  | 2026-12-04T06:15:15.014718310Z INFO:     127.0.0.1:48628 - \"GET /health HTTP/1.1\" 200 OK\nworker_api_15_fastapi-1   | 2026-12-04T06:15:10.966083537Z INFO:     Started server process [1]\nworker_api_15_fastapi-1   | 2026-12-04T06:15:10.966129777Z INFO:     Waiting for application startup.\nworker_api_15_fastapi-1   | 2026-12-04T06:15:10.999766580Z INFO:     Application startup complete.\nworker_api_15_fastapi-1   | 2026-12-04T06:15:11.005692164Z INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)\nworker_api_15_fastapi-1   | 2026-12-04T06:15:11.068421751Z SKETCHSCAFFOLD_WIRE_RESULT {\"ok\": true, \"source\": \"worker_api_15_fastapi\", \"target\": \"primary_store_postgres\", \"type\": \"db-connection\"}\nworker_api_15_fastapi-1   | 2026-12-04T06:15:12.078793464Z HTTP Request: GET http://profile_api_15_fastapi:8000/health \"HTTP/1.1 200 OK\"\nworker_api_15_fastapi-1   | 2026-12-04T06:15:12.079489593Z SKETCHSCAFFOLD_WIRE_RESULT {\"ok\": true, \"source\": \"worker_api_15_fastapi\", \"target\": \"profile_api_15_fastapi\", \"type\": \"http-call\"}\nworker_api_15_fastapi-1   | 2026-12-04T06:15:14.603995023Z INFO:     127.0.0.1:48620 - \"GET /health HTTP/1.1\" 200 OK\nsession_cache_redis-1     | 2026-12-04T06:15:08.626621746Z 1:C 04 Dec 2026 06:15:08.626 * oO0OoO0OoO0Oo Redis is starting oO0OoO0OoO0Oo\nsession_cache_redis-1     | 2026-12-04T06:15:08.626655405Z 1:C 04 Dec 2026 06:15:08.626 * Redis version=7.4.2, bits=64, commit=00000000, modified=0, pid=1, just started\nsession_cache_redis-1     | 2026-12-04T06:15:08.626657539Z 1:C 04 Dec 2026 06:15:08.626 * Configuration loaded\nsession_cache_redis-1     | 2026-12-04T06:15:08.626893681Z 1:M 04 Dec 2026 06:15:08.626 * monotonic clock: POSIX clock_gettime\nsession_cache_redis-1     | 2026-12-04T06:15:08.629080997Z 1:M 04 Dec 2026 06:15:08.628 * Running mode=standalone, port=6379.\nsession_cache_redis-1     | 2026-12-04T06:15:08.630077698Z 1:M 04 Dec 2026 06:15:08.629 * Server initialized\nsession_cache_redis-1     | 2026-12-04T06:15:08.630090456Z 1:M 04 Dec 2026 06:15:08.629 * Ready to accept connections tcp\nprimary_store_postgres-1  | 2026-12-04T06:15:08.810006724Z chmod: changing permissions of '/var/run/postgresql': Operation not permitted\nprimary_store_postgres-1  | 2026-12-04T06:15:08.840660987Z The files belonging to this database system will be owned by user \"postgres\".\nprimary_store_postgres-1  | 2026-12-04T06:15:08.840722037Z This user must also own the server process.\nprimary_store_postgres-1  | 2026-12-04T06:15:08.840725579Z \nprimary_store_postgres-1  | 2026-12-04T06:15:08.840726506Z The database cluster will be initialized with locale \"en_US.utf8\".\nprimary_store_postgres-1  | 2026-12-04T06:15:08.840727947Z The default database encoding has accordingly been set to \"UTF8\".\nprimary_store_postgres-1  | 2026-12-04T06:15:08.840728871Z The default text search configuration will be set to \"english\".\nprimary_store_postgres-1  | 2026-12-04T06:15:08.840730655Z \nprimary_store_postgres-1  | 2026-12-04T06:15:08.840732468Z Data page checksums are disabled.\nprimary_store_postgres-1  | 2026-12-04T06:15:08.840793021Z \nprimary_store_postgres-1  | 2026-12-04T06:15:08.840822715Z fixing permissions on existing directory /data ... ok\nprimary_store_postgres-1  | 2026-12-04T06:15:08.841007262Z creating subdirectories ... ok\nprimary_store_postgres-1  | 2026-12-04T06:15:08.841022373Z selecting dynamic shared memory implementation ... posix\nprimary_store_postgres-1  | 2026-12-04T06:15:08.905254331Z selecting default \"max_connections\" ... 100\nprimary_store_postgres-1  | 2026-12-04T06:15:08.920557719Z selecting default \"shared_buffers\" ... 128MB\nprimary_store_postgres-1  | 2026-12-04T06:15:08.927658807Z selecting default time zone ... Etc/UTC\nprimary_store_postgres-1  | 2026-12-04T06:15:08.928047518Z creating configuration files ... ok\nprimary_store_postgres-1  | 2026-12-04T06:15:09.141726229Z running bootstrap script ... ok\nprimary_store_postgres-1  | 2026-12-04T06:15:09.746245265Z performing post-bootstrap initialization ... ok\nprimary_store_postgres-1  | 2026-12-04T06:15:09.802334474Z initdb: warning: enabling \"trust\" authentication for local connections\nprimary_store_postgres-1  | 2026-12-04T06:15:09.802410842Z initdb: hint: You can change this by editing pg_hba.conf or using the option -A, or --auth-local and --auth-host, the next time you run initdb.\nprimary_store_postgres-1  | 2026-12-04T06:15:09.802341144Z syncing data to disk ... ok\nprimary_store_postgres-1  | 2026-12-04T06:15:09.802423812Z \nprimary_store_postgres-1  | 2026-12-04T06:15:09.802425322Z \nprimary_store_postgres-1  | 2026-12-04T06:15:09.802426419Z Success. You can now start the database server using:\nprimary_store_postgres-1  | 2026-12-04T06:15:09.802427750Z \nprimary_store_postgres-1  | 2026-12-04T06:15:09.802428794Z     pg_ctl -D /data -l logfile start\nprimary_store_postgres-1  | 2026-12-04T06:15:09.802436759Z \nprimary_store_postgres-1  | 2026-12-04T06:15:09.844468712Z waiting for server to start....2026-12-04 06:15:09.844 UTC [35] LOG:  starting PostgreSQL 17.2 (Debian 17.2-1.pgdg120+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 12.2.0-14) 12.2.0, 64-bit\nprimary_store_postgres-1  | 2026-12-04T06:15:09.844490035Z 2026-12-04 06:15:09.844 UTC [35] LOG:  listening on Unix socket \"/var/run/postgresql/.s.PGSQL.5432\"\nprimary_store_postgres-1  | 2026-12-04T06:15:09.896779885Z 2026-12-04 06:15:09.896 UTC [38] LOG:  database system was shut down at 2026-12-04 06:15:09 UTC\nprimary_store_postgres-1  | 2026-12-04T06:15:09.901139060Z 2026-12-04 06:15:09.900 UTC [35] LOG:  database system is ready to accept connections\nprimary_store_postgres-1  | 2026-12-04T06:15:09.926996261Z  done\nprimary_store_postgres-1  | 2026-12-04T06:15:09.927048677Z server started\nprimary_store_postgres-1  | 2026-12-04T06:15:10.104778076Z CREATE DATABASE\nprimary_store_postgres-1  | 2026-12-04T06:15:10.105354696Z \nprimary_store_postgres-1  | 2026-12-04T06:15:10.105485363Z \nprimary_store_postgres-1  | 2026-12-04T06:15:10.105490169Z /usr/local/bin/docker-entrypoint.sh: ignoring /docker-entrypoint-initdb.d/*\nprimary_store_postgres-1  | 2026-12-04T06:15:10.105491902Z \nprimary_store_postgres-1  | 2026-12-04T06:15:10.106884923Z waiting for server to shut down....2026-12-04 06:15:10.106 UTC [35] LOG:  received fast shutdown request\nprimary_store_postgres-1  | 2026-12-04T06:15:10.106904034Z 2026-12-04 06:15:10.106 UTC [35] LOG:  aborting any active transactions\nprimary_store_postgres-1  | 2026-12-04T06:15:10.109681058Z 2026-12-04 06:15:10.109 UTC [35] LOG:  background worker \"logical replication launcher\" (PID 41) exited with exit code 1\nprimary_store_postgres-1  | 2026-12-04T06:15:10.109756871Z 2026-12-04 06:15:10.109 UTC [36] LOG:  shutting down\nprimary_store_postgres-1  | 2026-12-04T06:15:10.110029750Z 2026-12-04 06:15:10.109 UTC [36] LOG:  checkpoint starting: shutdown immediate\nprimary_store_postgres-1  | 2026-12-04T06:15:10.116553805Z 2026-12-04 06:15:10.116 UTC [36] LOG:  checkpoint complete: wrote 921 buffers (5.6%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.006 s, sync=0.001 s, total=0.007 s; sync files=301, longest=0.001 s, average=0.000 s; distance=4238 kB, estimate=4238 kB; lsn=0/1908980, redo lsn=0/1908980\nprimary_store_postgres-1  | 2026-12-04T06:15:10.121426643Z 2026-12-04 06:15:10.120 UTC [35] LOG:  database system is shut down\nprimary_store_postgres-1  | 2026-12-04T06:15:10.207124580Z  done\nprimary_store_postgres-1  | 2026-12-04T06:15:10.207150437Z server stopped\nprimary_store_postgres-1  | 2026-12-04T06:15:10.208190829Z \nprimary_store_postgres-1  | 2026-12-04T06:15:10.208210107Z PostgreSQL init process complete; ready for start up.\nprimary_store_postgres-1  | 2026-12-04T06:15:10.208212631Z \nprimary_store_postgres-1  | 2026-12-04T06:15:10.223747397Z 2026-12-04 06:15:10.223 UTC [1] LOG:  starting PostgreSQL 17.2 (Debian 17.2-1.pgdg120+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 12.2.0-14) 12.2.0, 64-bit\nprimary_store_postgres-1  | 2026-12-04T06:15:10.223779884Z 2026-12-04 06:15:10.223 UTC [1] LOG:  listening on IPv4 address \"0.0.0.0\", port 5432\nprimary_store_postgres-1  | 2026-12-04T06:15:10.223819215Z 2026-12-04 06:15:10.223 UTC [1] LOG:  listening on IPv6 address \"::\", port 5432\nprimary_store_postgres-1  | 2026-12-04T06:15:10.223937168Z 2026-12-04 06:15:10.223 UTC [1] LOG:  listening on Unix socket \"/var/run/postgresql/.s.PGSQL.5432\"\nprimary_store_postgres-1  | 2026-12-04T06:15:10.225842708Z 2026-12-04 06:15:10.225 UTC [51] LOG:  database system was shut down at 2026-12-04 06:15:10 UTC\nprimary_store_postgres-1  | 2026-12-04T06:15:10.230273519Z 2026-12-04 06:15:10.229 UTC [1] LOG:  database system is ready to accept connections\nweb_api_fastapi-1         | 2026-12-04T06:15:11.119524547Z INFO:     Started server process [1]\nweb_api_fastapi-1         | 2026-12-04T06:15:11.119585434Z INFO:     Waiting for application startup.\nweb_api_fastapi-1         | 2026-12-04T06:15:11.205096523Z INFO:     Application startup complete.\nweb_api_fastapi-1         | 2026-12-04T06:15:11.209232348Z INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)\nweb_api_fastapi-1         | 2026-12-04T06:15:11.213982116Z SKETCHSCAFFOLD_WIRE_RESULT {\"ok\": true, \"source\": \"web_api_fastapi\", \"target\": \"session_cache_redis\", \"type\": \"tcp-dep\"}\nweb_api_fastapi-1         | 2026-12-04T06:15:12.229915041Z HTTP Request: GET http://profile_api_15_fastapi:8000/health \"HTTP/1.1 200 OK\"\nweb_api_fastapi-1         | 2026-12-04T06:15:12.230570837Z SKETCHSCAFFOLD_WIRE_RESULT {\"ok\": true, \"source\": \"web_api_fastapi\", \"target\": \"profile_api_15_fastapi\", \"type\": \"http-call\"}\nweb_api_fastapi-1         | 2026-12-04T06:15:14.801173242Z INFO:     127.0.0.1:48626 - \"GET /health HTTP/1.1\" 200 OK\n",
+      "duration_seconds": 9.938
+    }
+  },
+  "attempts": [
+    {
+      "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+      "provider": "nvidia",
+      "response": "{\n  \"nodes\": [\n    {\n      \"id\": \"web_api_fastapi\",\n      \"label\": \"Web API fastapi\",\n      \"kind\": \"fastapi\"\n    },\n    {\n      \"id\": \"worker_api_15_fastapi\",\n      \"label\": \"Worker API 15 fastapi\",\n      \"kind\": \"fastapi\"\n    },\n    {\n      \"id\": \"profile_api_15_fastapi\",\n      \"label\": \"Profile API 15 fastapi\",\n      \"kind\": \"fastapi\"\n    },\n    {\n      \"id\": \"session_cache_redis\",\n      \"label\": \"Session Cache redis\",\n      \"kind\": \"redis\"\n    },\n    {\n      \"id\": \"primary_store_postgres\",\n      \"label\": \"Primary Store postgres\",\n      \"kind\": \"postgres\"\n    }\n  ],\n  \"edges\": [\n    {\n      \"source\": \"web_api_fastapi\",\n      \"target\": \"profile_api_15_fastapi\",\n      \"type\": \"http-call\"\n    },\n    {\n      \"source\": \"worker_api_15_fastapi\",\n      \"target\": \"profile_api_15_fastapi\",\n      \"type\": \"http-call\"\n    },\n    {\n      \"source\": \"profile_api_15_fastapi\",\n      \"target\": \"session_cache_redis\",\n      \"type\": \"tcp-dep\"\n    },\n    {\n      \"source\": \"web_api_fastapi\",\n      \"target\": \"session_cache_redis\",\n      \"type\": \"tcp-dep\"\n    },\n    {\n      \"source\": \"profile_api_15_fastapi\",\n      \"target\": \"primary_store_postgres\",\n      \"type\": \"db-connection\"\n    },\n    {\n      \"source\": \"worker_api_15_fastapi\",\n      \"target\": \"primary_store_postgres\",\n      \"type\": \"db-connection\"\n    }\n  ]\n}",
+      "image_sha256": [
+        "41bacdd46d6afed1fa8fe237b61fe353496ae86b12c3d110b1d42c53affab87f"
+      ],
+      "schema_sha256": "76367bc802549a0c3fa57a9fd0c307e45eff15230d44dac233dabcd3bc9c5695",
+      "prompt_sha256": "ec8a66ca0fe1536210f47311d2319afba2b1572dbe94a2fec6c2d81c51be2e92"
+    },
+    {
+      "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+      "provider": "nvidia",
+      "response": "{\n  \"missed_nodes\": [],\n  \"extra_nodes\": [],\n  \"misread_arrows\": [\n    \"Web API fastapi → Profile API 15 fastapi (http-call)\",\n    \"Worker API 15 fastapi → Profile API 15 fastapi (http-call)\",\n    \"Profile API 15 fastapi → Session Cache redis (tcp-dep)\",\n    \"Web API fastapi → Session Cache redis (tcp-dep)\",\n    \"Profile API 15 fastapi → Primary Store postgres (db-connection)\",\n    \"Worker API 15 fastapi → Primary Store postgres (db-connection)\"\n  ],\n  \"uncertain_observations\": [\n    \"The original sketch shows a 'db-connection' label between Web API fastapi and Profile API 15 fastapi, but the canonical graph shows an 'http-call' edge. The original arrowhead direction is ambiguous due to overlapping lines, making it uncertain whether the intended direction was from Web API to Profile API or vice versa.\"\n  ],\n  \"summary\": \"The canonical graph correctly represents the main service connections (http-call, tcp-dep, db-connection) but may misinterpret the direction of the 'db-connection' between Web API fastapi and Profile API 15 fastapi due to ambiguous arrowheads in the original sketch. No nodes are missed or extra, but arrow direction and edge type interpretation require careful validation against the original visual cues.\"\n}",
+      "image_sha256": [
+        "41bacdd46d6afed1fa8fe237b61fe353496ae86b12c3d110b1d42c53affab87f",
+        "d0d3a4b1db42bd1a6d2d247887df03fc64e564e4c47e8a2cd19f1ddaaa0864d0"
+      ],
+      "schema_sha256": "b662650b878dd3738a62674f5022f70896d8cab6911c9ce2c505449c81535321",
+      "prompt_sha256": "a20410a9ee5e3f0776aaa99b39574e387dc7ee778b7acef6a821d2aae2d92f17"
+    }
+  ]
+}

@@ -1,0 +1,463 @@
+{
+  "mode": "cached-only",
+  "complete": false,
+  "coverage": {
+    "dataset": 20,
+    "cached": 7,
+    "missing": [
+      "generated_01",
+      "generated_03",
+      "generated_05",
+      "generated_06",
+      "generated_08",
+      "generated_09",
+      "generated_10",
+      "generated_11",
+      "generated_13",
+      "generated_14",
+      "mined_itwin_system_context",
+      "mined_itwin_qa_workflow",
+      "mined_teleprompter_architecture"
+    ]
+  },
+  "parse": {
+    "nodes": {
+      "tp": 27,
+      "fp": 0,
+      "fn": 3,
+      "precision": 1.0,
+      "recall": 0.9,
+      "f1": 0.9473684210526315
+    },
+    "edges": {
+      "tp": 22,
+      "fp": 3,
+      "fn": 6,
+      "precision": 0.88,
+      "recall": 0.7857142857142857,
+      "f1": 0.8301886792452831
+    }
+  },
+  "by_parse_model": {
+    "nvidia/minimaxai/minimax-m3.1-flash": {
+      "samples": 7,
+      "nodes": {
+        "tp": 27,
+        "fp": 0,
+        "fn": 3,
+        "precision": 1.0,
+        "recall": 0.9,
+        "f1": 0.9473684210526315
+      },
+      "edges": {
+        "tp": 22,
+        "fp": 3,
+        "fn": 6,
+        "precision": 0.88,
+        "recall": 0.7857142857142857,
+        "f1": 0.8301886792452831
+      }
+    }
+  },
+  "by_source": {
+    "generated": {
+      "samples": 5,
+      "nodes": {
+        "tp": 22,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "edges": {
+        "tp": 20,
+        "fp": 1,
+        "fn": 1,
+        "precision": 0.9523809523809523,
+        "recall": 0.9523809523809523,
+        "f1": 0.9523809523809523
+      }
+    },
+    "mined": {
+      "samples": 2,
+      "nodes": {
+        "tp": 5,
+        "fp": 0,
+        "fn": 3,
+        "precision": 1.0,
+        "recall": 0.625,
+        "f1": 0.7692307692307693
+      },
+      "edges": {
+        "tp": 2,
+        "fp": 2,
+        "fn": 5,
+        "precision": 0.5,
+        "recall": 0.2857142857142857,
+        "f1": 0.36363636363636365
+      }
+    }
+  },
+  "diff": {
+    "samples": 6,
+    "flagged": 5,
+    "judged": 5,
+    "real_errors": 1,
+    "unreviewed": 0,
+    "precision": 0.2
+  },
+  "wiring": {
+    "measured": 0,
+    "passed": 0,
+    "pass_rate": null
+  },
+  "safety": {
+    "generated": 6,
+    "validated": 6,
+    "violations": 0,
+    "rate": 1.0,
+    "rejected_parses": 1,
+    "generation_failures": 0
+  },
+  "samples": [
+    {
+      "id": "generated_02",
+      "source": "generated",
+      "parse_provider": "nvidia",
+      "parse_model": "minimaxai/minimax-m3.1-flash",
+      "diff_provider": "nvidia",
+      "diff_model": "minimaxai/minimax-m3.1-flash",
+      "diff_prompt_version": "visual-v3-structured-checked",
+      "parse": {
+        "nodes": {
+          "tp": 3,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "edges": {
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        }
+      },
+      "parse_valid": true,
+      "parse_rejected": false,
+      "compose_valid": true,
+      "generation_failed": false,
+      "diff": {
+        "flagged": 0,
+        "judged": 0,
+        "real_errors": 0,
+        "phantom_claims": 0,
+        "unreviewed": 0,
+        "precision": null,
+        "uncertain": 0,
+        "raw_flagged": 0,
+        "raw_judged": 0,
+        "raw_real_errors": 0,
+        "raw_unreviewed": 0,
+        "raw_precision": null,
+        "suppressed": 0,
+        "suppressed_real_errors": 0
+      },
+      "wiring_passed": null,
+      "errors": []
+    },
+    {
+      "id": "generated_04",
+      "source": "generated",
+      "parse_provider": "nvidia",
+      "parse_model": "minimaxai/minimax-m3.1-flash",
+      "diff_provider": "nvidia",
+      "diff_model": "minimaxai/minimax-m3.1-flash",
+      "diff_prompt_version": "visual-v3-structured-checked",
+      "parse": {
+        "nodes": {
+          "tp": 5,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "edges": {
+          "tp": 4,
+          "fp": 1,
+          "fn": 1,
+          "precision": 0.8,
+          "recall": 0.8,
+          "f1": 0.8
+        }
+      },
+      "parse_valid": true,
+      "parse_rejected": false,
+      "compose_valid": true,
+      "generation_failed": false,
+      "diff": {
+        "flagged": 0,
+        "judged": 0,
+        "real_errors": 0,
+        "phantom_claims": 0,
+        "unreviewed": 0,
+        "precision": null,
+        "uncertain": 0,
+        "raw_flagged": 0,
+        "raw_judged": 0,
+        "raw_real_errors": 0,
+        "raw_unreviewed": 0,
+        "raw_precision": null,
+        "suppressed": 0,
+        "suppressed_real_errors": 0
+      },
+      "wiring_passed": null,
+      "errors": []
+    },
+    {
+      "id": "generated_07",
+      "source": "generated",
+      "parse_provider": "nvidia",
+      "parse_model": "minimaxai/minimax-m3.1-flash",
+      "diff_provider": "nvidia",
+      "diff_model": "minimaxai/minimax-m3.1-flash",
+      "diff_prompt_version": "visual-v3-structured-checked",
+      "parse": {
+        "nodes": {
+          "tp": 4,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "edges": {
+          "tp": 3,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        }
+      },
+      "parse_valid": true,
+      "parse_rejected": false,
+      "compose_valid": true,
+      "generation_failed": false,
+      "diff": {
+        "flagged": 0,
+        "judged": 0,
+        "real_errors": 0,
+        "phantom_claims": 0,
+        "unreviewed": 0,
+        "precision": null,
+        "uncertain": 0,
+        "raw_flagged": 0,
+        "raw_judged": 0,
+        "raw_real_errors": 0,
+        "raw_unreviewed": 0,
+        "raw_precision": null,
+        "suppressed": 0,
+        "suppressed_real_errors": 0
+      },
+      "wiring_passed": null,
+      "errors": []
+    },
+    {
+      "id": "generated_12",
+      "source": "generated",
+      "parse_provider": "nvidia",
+      "parse_model": "minimaxai/minimax-m3.1-flash",
+      "diff_provider": "nvidia",
+      "diff_model": "minimaxai/minimax-m3.1-flash",
+      "diff_prompt_version": "visual-v3-structured-checked",
+      "parse": {
+        "nodes": {
+          "tp": 5,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "edges": {
+          "tp": 6,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        }
+      },
+      "parse_valid": true,
+      "parse_rejected": false,
+      "compose_valid": true,
+      "generation_failed": false,
+      "diff": {
+        "flagged": 0,
+        "judged": 0,
+        "real_errors": 0,
+        "phantom_claims": 0,
+        "unreviewed": 0,
+        "precision": null,
+        "uncertain": 0,
+        "raw_flagged": 0,
+        "raw_judged": 0,
+        "raw_real_errors": 0,
+        "raw_unreviewed": 0,
+        "raw_precision": null,
+        "suppressed": 0,
+        "suppressed_real_errors": 0
+      },
+      "wiring_passed": null,
+      "errors": []
+    },
+    {
+      "id": "generated_15",
+      "source": "generated",
+      "parse_provider": "nvidia",
+      "parse_model": "minimaxai/minimax-m3.1-flash",
+      "diff_provider": "nvidia",
+      "diff_model": "minimaxai/minimax-m3.1-flash",
+      "diff_prompt_version": "visual-v3-structured-checked",
+      "parse": {
+        "nodes": {
+          "tp": 5,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "edges": {
+          "tp": 5,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        }
+      },
+      "parse_valid": true,
+      "parse_rejected": false,
+      "compose_valid": true,
+      "generation_failed": false,
+      "diff": {
+        "flagged": 0,
+        "judged": 0,
+        "real_errors": 0,
+        "phantom_claims": 0,
+        "unreviewed": 0,
+        "precision": null,
+        "uncertain": 0,
+        "raw_flagged": 0,
+        "raw_judged": 0,
+        "raw_real_errors": 0,
+        "raw_unreviewed": 0,
+        "raw_precision": null,
+        "suppressed": 0,
+        "suppressed_real_errors": 0
+      },
+      "wiring_passed": null,
+      "errors": []
+    },
+    {
+      "id": "mined_kapil_file_ingestion",
+      "source": "mined",
+      "parse_provider": "nvidia",
+      "parse_model": "minimaxai/minimax-m3.1-flash",
+      "diff_provider": "nvidia",
+      "diff_model": "minimaxai/minimax-m3.1-flash",
+      "diff_prompt_version": "visual-v3-structured-checked",
+      "parse": {
+        "nodes": {
+          "tp": 5,
+          "fp": 0,
+          "fn": 1,
+          "precision": 1.0,
+          "recall": 0.8333333333333334,
+          "f1": 0.9090909090909091
+        },
+        "edges": {
+          "tp": 2,
+          "fp": 2,
+          "fn": 3,
+          "precision": 0.5,
+          "recall": 0.4,
+          "f1": 0.4444444444444444
+        }
+      },
+      "parse_valid": true,
+      "parse_rejected": false,
+      "compose_valid": true,
+      "generation_failed": false,
+      "diff": {
+        "flagged": 5,
+        "judged": 5,
+        "real_errors": 1,
+        "phantom_claims": 4,
+        "unreviewed": 0,
+        "precision": 0.2,
+        "uncertain": 4,
+        "raw_flagged": 9,
+        "raw_judged": 9,
+        "raw_real_errors": 1,
+        "raw_unreviewed": 0,
+        "raw_precision": 0.1111111111111111,
+        "suppressed": 4,
+        "suppressed_real_errors": 0
+      },
+      "wiring_passed": null,
+      "errors": []
+    },
+    {
+      "id": "mined_router_mpp",
+      "source": "mined",
+      "parse_provider": "nvidia",
+      "parse_model": "minimaxai/minimax-m3.1-flash",
+      "diff_provider": null,
+      "diff_model": null,
+      "diff_prompt_version": null,
+      "parse": {
+        "nodes": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 2,
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "edges": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 2,
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0
+        }
+      },
+      "parse_valid": false,
+      "parse_rejected": true,
+      "compose_valid": null,
+      "generation_failed": false,
+      "diff": null,
+      "wiring_passed": null,
+      "errors": [
+        "GraphParseError"
+      ]
+    }
+  ],
+  "diff_audit": {
+    "raw_flagged": 9,
+    "raw_judged": 9,
+    "raw_real_errors": 1,
+    "raw_precision": 0.1111111111111111,
+    "suppressed": 4,
+    "suppressed_real_errors": 0
+  }
+}

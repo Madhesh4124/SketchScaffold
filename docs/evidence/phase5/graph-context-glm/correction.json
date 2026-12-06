@@ -1,0 +1,10 @@
+{
+  "author": "Codex: explicit manual edits for a recorded evaluation demonstration; not an autonomous loop",
+  "edits": [
+    "Added missing Primary Store postgres node",
+    "Reversed HTTP edge back to Web API -> Worker API 2",
+    "Added Worker API 2 -> Primary Store db-connection"
+  ],
+  "matches_ground_truth": true,
+  "api_calls_for_regeneration": 0
+}

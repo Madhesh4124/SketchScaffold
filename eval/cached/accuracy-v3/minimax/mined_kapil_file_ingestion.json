@@ -1,0 +1,217 @@
+{
+  "version": 1,
+  "sample_id": "mined_kapil_file_ingestion",
+  "provenance": "live",
+  "evidence": "eval.collect",
+  "model": "minimaxai/minimax-m3.1-flash",
+  "provider": "nvidia",
+  "captured_at": "2026-12-04T07:32:32.720822+00:00",
+  "image_sha256": "a1de89d4cb347891181b74542b040f5b1627befd7b46446644a9d4dd8e77e727",
+  "ground_truth_sha256": "ba4277c601310dd8a263b65e1fec814d8b296dea95981101e29f43c559ffbd7e",
+  "parsed_graph": {
+    "nodes": [
+      {
+        "id": "lambda-ingestion-worker",
+        "label": "Lambda Ingestion Worker",
+        "kind": "fastapi"
+      },
+      {
+        "id": "structured-transformer",
+        "label": "Structured Transformer",
+        "kind": "fastapi"
+      },
+      {
+        "id": "postgres-sql",
+        "label": "PostgreSQL",
+        "kind": "postgres"
+      },
+      {
+        "id": "chunking",
+        "label": "Chunking",
+        "kind": "fastapi"
+      },
+      {
+        "id": "embedding-model",
+        "label": "Embedding Model",
+        "kind": "fastapi"
+      }
+    ],
+    "edges": [
+      {
+        "source": "lambda-ingestion-worker",
+        "target": "structured-transformer",
+        "type": "http-call"
+      },
+      {
+        "source": "lambda-ingestion-worker",
+        "target": "chunking",
+        "type": "http-call"
+      },
+      {
+        "source": "structured-transformer",
+        "target": "postgres-sql",
+        "type": "db-connection"
+      },
+      {
+        "source": "chunking",
+        "target": "embedding-model",
+        "type": "http-call"
+      }
+    ]
+  },
+  "parse_error": null,
+  "diff": {
+    "graph_sha256": "667e8c5335fbd5bd39e8fd1e5151ff85dcedff7777c0d9ff881154ea3bd1005c",
+    "rendered_png_sha256": "b2f66af103dcc5ec610f5c77dce4a3c55a2b5695e07706b32735bb23596d3ffb",
+    "renderer": "graphviz-v2-ids-polyline",
+    "model": "minimaxai/minimax-m3.1-flash",
+    "provider": "nvidia",
+    "prompt_version": "visual-v3-structured-checked",
+    "report": {
+      "schema_version": "structured-v1",
+      "missed_nodes": [
+        {
+          "node_id": null,
+          "label": "S3 Bucket",
+          "kind": "fastapi",
+          "evidence": "The original sketch contains an S3 Bucket node labeled PDF / DOCX / XLSX, but no corresponding S3 Bucket node exists in the canonical graph."
+        },
+        {
+          "node_id": null,
+          "label": "SQS",
+          "kind": "fastapi",
+          "evidence": "The original sketch contains an SQS node, but no corresponding SQS node exists in the canonical graph."
+        },
+        {
+          "node_id": null,
+          "label": "Content Router",
+          "kind": "fastapi",
+          "evidence": "The original sketch contains a Content Router node labeled Structured vs. Unstructured, but no corresponding router node exists in the canonical graph."
+        },
+        {
+          "node_id": null,
+          "label": "OpenSearch Index",
+          "kind": "fastapi",
+          "evidence": "The original sketch contains an OpenSearch Index node labeled text + vector + metadata, but no corresponding OpenSearch Index node exists in the canonical graph."
+        }
+      ],
+      "extra_nodes": [],
+      "misread_arrows": [
+        {
+          "source_id": "embedding-model",
+          "target_id": null,
+          "source_label": "Embedding Model",
+          "target_label": "OpenSearch Index",
+          "edge_type": "http-call",
+          "issue": "missing",
+          "observed_type": null,
+          "evidence": "The original shows a teal right-pointing arrowhead from Embedding Model into OpenSearch Index. No OpenSearch Index node or corresponding edge exists in the canonical graph."
+        }
+      ],
+      "uncertain_observations": [
+        "The original S3 Bucket to SQS connection is labeled S3 event, which does not clearly establish one of the supported edge types http-call, tcp-dep, or db-connection.",
+        "The original SQS to Lambda Ingestion Worker arrow is unlabeled, so its supported edge type is ambiguous.",
+        "The original Content Router to Structured Transformer arrow is labeled structured, so its transport edge type is ambiguous.",
+        "The original Content Router to Chunking arrow is labeled unstructured, so its transport edge type is ambiguous."
+      ],
+      "summary": "Retained 4 missing-node, 0 extra-node and 1 arrow claims; discarded 4 inconsistent or unresolved claims. Retained claims still need source-image review.",
+      "discarded_claims": [
+        {
+          "category": "misread_arrows",
+          "index": 0,
+          "claim": {
+            "source_id": "lambda-ingestion-worker",
+            "target_id": "structured-transformer",
+            "source_label": "Lambda Ingestion Worker",
+            "target_label": "Structured Transformer",
+            "edge_type": "http-call",
+            "issue": "missing",
+            "observed_type": null,
+            "evidence": "In the original, the route labeled structured visibly enters the Structured Transformer. The canonical graph instead routes Lambda Ingestion Worker directly to Structured Transformer without the original Content Router node."
+          },
+          "reason": "already_present"
+        },
+        {
+          "category": "misread_arrows",
+          "index": 1,
+          "claim": {
+            "source_id": "structured-transformer",
+            "target_id": "postgres-sql",
+            "source_label": "Structured Transformer",
+            "target_label": "PostgreSQL",
+            "edge_type": "db-connection",
+            "issue": "missing",
+            "observed_type": null,
+            "evidence": "The original visibly shows an arrow labeled structured from the Content Router to Structured Transformer, followed by a teal arrow into PostgreSQL. The canonical graph preserves the Structured Transformer to PostgreSQL connection but omits the router-to-transformer connection."
+          },
+          "reason": "already_present"
+        },
+        {
+          "category": "misread_arrows",
+          "index": 2,
+          "claim": {
+            "source_id": "lambda-ingestion-worker",
+            "target_id": "chunking",
+            "source_label": "Lambda Ingestion Worker",
+            "target_label": "Chunking",
+            "edge_type": "http-call",
+            "issue": "missing",
+            "observed_type": null,
+            "evidence": "In the original, the route labeled unstructured visibly enters the Chunking node. The canonical graph instead routes Lambda Ingestion Worker directly to Chunking without the original Content Router node."
+          },
+          "reason": "already_present"
+        },
+        {
+          "category": "misread_arrows",
+          "index": 3,
+          "claim": {
+            "source_id": "chunking",
+            "target_id": "embedding-model",
+            "source_label": "Chunking",
+            "target_label": "Embedding Model",
+            "edge_type": "http-call",
+            "issue": "missing",
+            "observed_type": null,
+            "evidence": "The original visibly shows an arrow labeled unstructured from the Content Router to Chunking, followed by an arrow into the Embedding Model. The canonical graph preserves the Chunking to Embedding Model connection but omits the router-to-chunking connection."
+          },
+          "reason": "already_present"
+        }
+      ],
+      "model_summary": "The original sketch includes four services absent from the canonical graph: S3 Bucket, SQS, Content Router, and OpenSearch Index. The canonical graph also collapses the original Content Router routing into direct Lambda Ingestion Worker connections. The original S3 Bucket-to-SQS, SQS-to-worker, and router branch arrows have labels that do not clearly specify supported edge types, so only the unambiguous OpenSearch Index arrow is reported as missing."
+    }
+  },
+  "wiring": null,
+  "attempts": [
+    {
+      "model": "minimaxai/minimax-m3.1-flash",
+      "provider": "nvidia",
+      "response": "{\"nodes\":[],\"edges\":[]}",
+      "image_sha256": [
+        "a1de89d4cb347891181b74542b040f5b1627befd7b46446644a9d4dd8e77e727"
+      ],
+      "schema_sha256": "76367bc802549a0c3fa57a9fd0c307e45eff15230d44dac233dabcd3bc9c5695",
+      "prompt_sha256": "6df73e51e4d152b070d6048abcf1bd2eb0487fbecde653a482249196e7998b5c"
+    },
+    {
+      "model": "minimaxai/minimax-m3.1-flash",
+      "provider": "nvidia",
+      "response": "{\"nodes\":[{\"id\":\"lambda-ingestion-worker\",\"label\":\"Lambda Ingestion Worker\",\"kind\":\"fastapi\"},{\"id\":\"structured-transformer\",\"label\":\"Structured Transformer\",\"kind\":\"fastapi\"},{\"id\":\"postgres-sql\",\"label\":\"PostgreSQL\",\"kind\":\"postgres\"},{\"id\":\"chunking\",\"label\":\"Chunking\",\"kind\":\"fastapi\"},{\"id\":\"embedding-model\",\"label\":\"Embedding Model\",\"kind\":\"fastapi\"}],\"edges\":[{\"source\":\"lambda-ingestion-worker\",\"target\":\"structured-transformer\",\"type\":\"http-call\"},{\"source\":\"lambda-ingestion-worker\",\"target\":\"chunking\",\"type\":\"http-call\"},{\"source\":\"structured-transformer\",\"target\":\"postgres-sql\",\"type\":\"db-connection\"},{\"source\":\"chunking\",\"target\":\"embedding-model\",\"type\":\"http-call\"}]}",
+      "image_sha256": [
+        "a1de89d4cb347891181b74542b040f5b1627befd7b46446644a9d4dd8e77e727"
+      ],
+      "schema_sha256": "76367bc802549a0c3fa57a9fd0c307e45eff15230d44dac233dabcd3bc9c5695",
+      "prompt_sha256": "40a30e68e5ac97af0ce74f67a47b04fd8022cc89c55deb9d66805448507af7e0"
+    },
+    {
+      "model": "minimaxai/minimax-m3.1-flash",
+      "provider": "nvidia",
+      "response": "{\n  \"schema_version\": \"structured-v1\",\n  \"missed_nodes\": [\n    {\n      \"node_id\": null,\n      \"label\": \"S3 Bucket\",\n      \"kind\": \"fastapi\",\n      \"evidence\": \"The original sketch contains an S3 Bucket node labeled PDF / DOCX / XLSX, but no corresponding S3 Bucket node exists in the canonical graph.\"\n    },\n    {\n      \"node_id\": null,\n      \"label\": \"SQS\",\n      \"kind\": \"fastapi\",\n      \"evidence\": \"The original sketch contains an SQS node, but no corresponding SQS node exists in the canonical graph.\"\n    },\n    {\n      \"node_id\": null,\n      \"label\": \"Content Router\",\n      \"kind\": \"fastapi\",\n      \"evidence\": \"The original sketch contains a Content Router node labeled Structured vs. Unstructured, but no corresponding router node exists in the canonical graph.\"\n    },\n    {\n      \"node_id\": null,\n      \"label\": \"OpenSearch Index\",\n      \"kind\": \"fastapi\",\n      \"evidence\": \"The original sketch contains an OpenSearch Index node labeled text + vector + metadata, but no corresponding OpenSearch Index node exists in the canonical graph.\"\n    }\n  ],\n  \"extra_nodes\": [],\n  \"misread_arrows\": [\n    {\n      \"source_id\": \"lambda-ingestion-worker\",\n      \"target_id\": \"structured-transformer\",\n      \"source_label\": \"Lambda Ingestion Worker\",\n      \"target_label\": \"Structured Transformer\",\n      \"edge_type\": \"http-call\",\n      \"issue\": \"missing\",\n      \"observed_type\": null,\n      \"evidence\": \"In the original, the route labeled structured visibly enters the Structured Transformer. The canonical graph instead routes Lambda Ingestion Worker directly to Structured Transformer without the original Content Router node.\"\n    },\n    {\n      \"source_id\": \"structured-transformer\",\n      \"target_id\": \"postgres-sql\",\n      \"source_label\": \"Structured Transformer\",\n      \"target_label\": \"PostgreSQL\",\n      \"edge_type\": \"db-connection\",\n      \"issue\": \"missing\",\n      \"observed_type\": null,\n      \"evidence\": \"The original visibly shows an arrow labeled structured from the Content Router to Structured Transformer, followed by a teal arrow into PostgreSQL. The canonical graph preserves the Structured Transformer to PostgreSQL connection but omits the router-to-transformer connection.\"\n    },\n    {\n      \"source_id\": \"lambda-ingestion-worker\",\n      \"target_id\": \"chunking\",\n      \"source_label\": \"Lambda Ingestion Worker\",\n      \"target_label\": \"Chunking\",\n      \"edge_type\": \"http-call\",\n      \"issue\": \"missing\",\n      \"observed_type\": null,\n      \"evidence\": \"In the original, the route labeled unstructured visibly enters the Chunking node. The canonical graph instead routes Lambda Ingestion Worker directly to Chunking without the original Content Router node.\"\n    },\n    {\n      \"source_id\": \"chunking\",\n      \"target_id\": \"embedding-model\",\n      \"source_label\": \"Chunking\",\n      \"target_label\": \"Embedding Model\",\n      \"edge_type\": \"http-call\",\n      \"issue\": \"missing\",\n      \"observed_type\": null,\n      \"evidence\": \"The original visibly shows an arrow labeled unstructured from the Content Router to Chunking, followed by an arrow into the Embedding Model. The canonical graph preserves the Chunking to Embedding Model connection but omits the router-to-chunking connection.\"\n    },\n    {\n      \"source_id\": \"embedding-model\",\n      \"target_id\": null,\n      \"source_label\": \"Embedding Model\",\n      \"target_label\": \"OpenSearch Index\",\n      \"edge_type\": \"http-call\",\n      \"issue\": \"missing\",\n      \"observed_type\": null,\n      \"evidence\": \"The original shows a teal right-pointing arrowhead from Embedding Model into OpenSearch Index. No OpenSearch Index node or corresponding edge exists in the canonical graph.\"\n    }\n  ],\n  \"uncertain_observations\": [\n    \"The original S3 Bucket to SQS connection is labeled S3 event, which does not clearly establish one of the supported edge types http-call, tcp-dep, or db-connection.\",\n    \"The original SQS to Lambda Ingestion Worker arrow is unlabeled, so its supported edge type is ambiguous.\",\n    \"The original Content Router to Structured Transformer arrow is labeled structured, so its transport edge type is ambiguous.\",\n    \"The original Content Router to Chunking arrow is labeled unstructured, so its transport edge type is ambiguous.\"\n  ],\n  \"summary\": \"The original sketch includes four services absent from the canonical graph: S3 Bucket, SQS, Content Router, and OpenSearch Index. The canonical graph also collapses the original Content Router routing into direct Lambda Ingestion Worker connections. The original S3 Bucket-to-SQS, SQS-to-worker, and router branch arrows have labels that do not clearly specify supported edge types, so only the unambiguous OpenSearch Index arrow is reported as missing.\"\n}",
+      "image_sha256": [
+        "a1de89d4cb347891181b74542b040f5b1627befd7b46446644a9d4dd8e77e727",
+        "b2f66af103dcc5ec610f5c77dce4a3c55a2b5695e07706b32735bb23596d3ffb"
+      ],
+      "schema_sha256": "8c62fe6b7bd284cec0f613a7e9d896ecd4b206f15990e50f1dbcb7f178e923ea",
+      "prompt_sha256": "54cab6c1b0d120dd21a0b25903efdc6b2f0c9b80d87256053434ad0c92c12dbd"
+    }
+  ]
+}

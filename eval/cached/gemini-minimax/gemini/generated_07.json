@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "sample_id": "generated_07",
+  "provenance": "live",
+  "evidence": "eval.collect",
+  "model": "gemini-3.5-flash-lite",
+  "provider": "gemini",
+  "captured_at": "2026-12-06T04:08:05.906038+00:00",
+  "image_sha256": "b257dfe53f720d5c4835c6c1acf5019d4841c6840485333cf6f7287aafc233f2",
+  "ground_truth_sha256": "527cf797d1a23a98ec6621dd213541769de36da126eff34a4820555dd8a6f498",
+  "parsed_graph": {
+    "nodes": [
+      {
+        "id": "web_api",
+        "label": "Web API",
+        "kind": "fastapi"
+      },
+      {
+        "id": "worker_api_7",
+        "label": "Worker API 7",
+        "kind": "fastapi"
+      },
+      {
+        "id": "profile_api_7",
+        "label": "Profile API 7",
+        "kind": "fastapi"
+      },
+      {
+        "id": "session_cache",
+        "label": "Session Cache",
+        "kind": "redis"
+      }
+    ],
+    "edges": [
+      {
+        "source": "web_api",
+        "target": "worker_api_7",
+        "type": "http-call"
+      },
+      {
+        "source": "worker_api_7",
+        "target": "profile_api_7",
+        "type": "http-call"
+      },
+      {
+        "source": "web_api",
+        "target": "session_cache",
+        "type": "db-connection"
+      }
+    ]
+  },
+  "parse_error": null,
+  "diff": null,
+  "wiring": null,
+  "attempts": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "provider": "gemini",
+      "response": "{\n  \"nodes\": [\n    {\n      \"id\": \"web_api\",\n      \"label\": \"Web API\",\n      \"kind\": \"fastapi\"\n    },\n    {\n      \"id\": \"worker_api_7\",\n      \"label\": \"Worker API 7\",\n      \"kind\": \"fastapi\"\n    },\n    {\n      \"id\": \"profile_api_7\",\n      \"label\": \"Profile API 7\",\n      \"kind\": \"fastapi\"\n    },\n    {\n      \"id\": \"session_cache\",\n      \"label\": \"Session Cache\",\n      \"kind\": \"redis\"\n    }\n  ],\n  \"edges\": [\n    {\n      \"source\": \"web_api\",\n      \"target\": \"worker_api_7\",\n      \"type\": \"http-call\"\n    },\n    {\n      \"source\": \"worker_api_7\",\n      \"target\": \"profile_api_7\",\n      \"type\": \"http-call\"\n    },\n    {\n      \"source\": \"web_api\",\n      \"target\": \"session_cache\",\n      \"type\": \"db-connection\"\n    }\n  ]\n}",
+      "image_sha256": [
+        "b257dfe53f720d5c4835c6c1acf5019d4841c6840485333cf6f7287aafc233f2"
+      ],
+      "schema_sha256": "76367bc802549a0c3fa57a9fd0c307e45eff15230d44dac233dabcd3bc9c5695",
+      "prompt_sha256": "6df73e51e4d152b070d6048abcf1bd2eb0487fbecde653a482249196e7998b5c"
+    }
+  ]
+}

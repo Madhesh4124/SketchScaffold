@@ -1,0 +1,14 @@
+{
+  "recorded_at": "2026-12-04T07:19:21.155296+00:00",
+  "error_type": "NvidiaRequestError",
+  "message": "NVIDIA request failed (HTTP 429)",
+  "status_code": 429,
+  "provider": "nvidia",
+  "model": "minimaxai/minimax-m3.1-flash",
+  "batch": [
+    "generated_07",
+    "generated_12"
+  ],
+  "automatic_retry": false,
+  "evidence": "Observed collector termination after the settled batch; no GLM calls started after the rate-limit response."
+}

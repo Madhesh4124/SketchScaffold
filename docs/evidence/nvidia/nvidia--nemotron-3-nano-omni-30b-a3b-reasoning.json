@@ -1,0 +1,22 @@
+{
+  "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+  "input": "image",
+  "captured_at": "2026-12-04T05:55:28.935412+00:00",
+  "image_sha256": "c7b75a573b1271f269818d1921051d5aa9d430ec266fe13c07cd0bdcd8517230",
+  "purpose": "Capability smoke test, excluded from headline evaluation",
+  "ok": false,
+  "error_type": "ValidationError",
+  "error": "2 validation errors for DirectedGraph\nnodes.0.id\n  String should match pattern '^[a-z][a-z0-9_-]*$' [type=string_pattern_mismatch, input_value='web api', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/string_pattern_mismatch\nnodes.1.id\n  String should match pattern '^[a-z][a-z0-9_-]*$' [type=string_pattern_mismatch, input_value='session cache', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/string_pattern_mismatch",
+  "attempts": [
+    {
+      "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+      "provider": "nvidia",
+      "response": "{\n  \"nodes\": [\n    {\n      \"id\": \"web api\",\n      \"label\": \"Web API\",\n      \"kind\": \"fastapi\"\n    },\n    {\n      \"id\": \"session cache\",\n      \"label\": \"Session Cache\",\n      \"kind\": \"redis\"\n    }\n  ],\n  \"edges\": [\n    {\n      \"source\": \"web api\",\n      \"target\": \"session cache\",\n      \"type\": \"db-connection\"\n    }\n  ]\n}",
+      "image_sha256": [
+        "c7b75a573b1271f269818d1921051d5aa9d430ec266fe13c07cd0bdcd8517230"
+      ],
+      "schema_sha256": "76367bc802549a0c3fa57a9fd0c307e45eff15230d44dac233dabcd3bc9c5695",
+      "prompt_sha256": "e2a5d6bf478aa1d7206d3c08f0d3fdaa4af856a0aa74df89a6a2d881acdffb3c"
+    }
+  ]
+}
