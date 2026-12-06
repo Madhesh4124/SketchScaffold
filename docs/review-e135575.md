@@ -19,6 +19,13 @@ Injected SDK clients remain the injecting caller's responsibility. Repeated
 provider cleanup is safe, and the owned transport closes even if SDK cleanup
 raises. No prompt, scorer, evaluation ground truth, or frozen result was changed.
 
+The fixes are deployed as image `0.1.2`, revision `sketchscaffold-00002-qhb`.
+Hosted checks confirmed 63-character regeneration returns 200 and 64-character
+input returns 422, and the public UI blocks comparison on pending edits. These
+checks consumed zero VLM calls. [Deployment verification](evidence/review-e135575/hosted-verification.json)
+and [passing GitHub CI](https://github.com/Madhesh4124/SketchScaffold/actions/runs/47614649588)
+record implementation commit `551265e`.
+
 ## Firestore retention note
 
 The initialization race is fixed. Firestore `client-<hash>` documents still have

@@ -6,7 +6,7 @@
 Gemini/MiniMax selection, upload, graph/Compose preview, visual diff, JSON
 correction, download, and four zero-call examples. Both hosted model choices
 were exercised successfully. A fresh hosted parse also passed local HTTP/TCP/DB
-wiring with teardown. 187 offline tests pass and [GitHub CI passed](https://github.com/Madhesh4124/SketchScaffold/actions/runs/47612520549). Durable caps, Secret Manager and
+wiring with teardown. 199 offline tests pass after the [review fixes](review-e135575.md), and [GitHub CI passed](https://github.com/Madhesh4124/SketchScaffold/actions/runs/47614649588). Durable caps, Secret Manager and
 an INR 100 budget excluding credits are configured. [Status and evidence](phase6-status.md).
 Recorded video, review evidence and final release/submission checks remain open;
 the live demo alone does not close the entire Phase 6 checklist.

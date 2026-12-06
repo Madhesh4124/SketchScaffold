@@ -1,0 +1,32 @@
+{
+  "recorded_at": "2026-12-06T05:49:09.415411+00:00",
+  "url": "https://sketchscaffold-407023111120.asia-south1.run.app",
+  "revision": "sketchscaffold-00002-qhb",
+  "image_digest": "sha256:f399e28bae5533e367ba8adce99902493579f1e71b7c835575766b4915790ada",
+  "checks": [
+    {
+      "path": "/health",
+      "status": 200
+    },
+    {
+      "path": "/api/regenerate",
+      "identifier_length": 63,
+      "status": 200
+    },
+    {
+      "path": "/api/regenerate",
+      "identifier_length": 64,
+      "status": 422
+    }
+  ],
+  "model_group_named_by_visible_label": true,
+  "pending_edit_guard_served": true,
+  "vlm_requests": 0,
+  "ci": {
+    "status": "success",
+    "commit": "551265e589acf439a39e7d08b9bad105c73693cb",
+    "url": "https://github.com/Madhesh4124/SketchScaffold/actions/runs/47614649588"
+  },
+  "browser_pending_edit_guard_confirmed": true,
+  "browser_comparison_enabled_with_unapplied_edits": false
+}
