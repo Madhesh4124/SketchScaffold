@@ -1,0 +1,69 @@
+{
+  "listing": {
+    "id": "generated_03",
+    "title": "A connected service mesh",
+    "description": "5 services \u00b7 3 connections"
+  },
+  "graph": {
+    "nodes": [
+      {
+        "id": "web-api",
+        "label": "Web API",
+        "kind": "fastapi"
+      },
+      {
+        "id": "worker-api-3",
+        "label": "Worker API 3",
+        "kind": "fastapi"
+      },
+      {
+        "id": "profile-api-3",
+        "label": "Profile API 3",
+        "kind": "fastapi"
+      },
+      {
+        "id": "session-cache",
+        "label": "Session Cache",
+        "kind": "redis"
+      },
+      {
+        "id": "primary-store",
+        "label": "Primary Store",
+        "kind": "postgres"
+      }
+    ],
+    "edges": [
+      {
+        "source": "web-api",
+        "target": "worker-api-3",
+        "type": "http-call"
+      },
+      {
+        "source": "worker-api-3",
+        "target": "profile-api-3",
+        "type": "http-call"
+      },
+      {
+        "source": "profile-api-3",
+        "target": "primary-store",
+        "type": "db-connection"
+      }
+    ]
+  },
+  "provenance": "cached",
+  "provider": "nvidia",
+  "model": "minimaxai/minimax-m3.1-flash",
+  "captured_at": "2026-12-04T05:58:44.083822+00:00",
+  "rendered_url": "/examples/generated_03/rendered.png",
+  "diff": {
+    "missed_nodes": [],
+    "extra_nodes": [],
+    "misread_arrows": [],
+    "uncertain_observations": [
+      "The original sketch contains additional top-level edges that are not represented in the canonical graph: a db-connection between Web API and Worker API 3, a tcp-dep between Worker API 3 and Session Cache, and an http-call between Session Cache and Profile API 3."
+    ],
+    "summary": "All five supported services in the original appear in the canonical graph with matching kinds, and the three canonical edges match visible original directions and types. The original also appears to include three additional top-level connections that are absent from the canonical graph."
+  },
+  "diff_model": "minimaxai/minimax-m3.1-flash",
+  "source": "Public project-generated example; frozen Phase 5 model output"
+}

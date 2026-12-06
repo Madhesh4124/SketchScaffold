@@ -2,6 +2,45 @@
 
 SketchScaffold turns an architecture sketch image into a validated graph, a hardened Docker Compose preview, and a visual comparison that can surface parsing mistakes. Live input is a PNG, screenshot, or whiteboard photo; `.excalidraw` JSON is used only to prepare evaluation ground truth and rendered test images.
 
+## Web workbench
+
+**[Open the live demo](https://sketchscaffold-407023111120.asia-south1.run.app)**
+
+The preview app includes a Gemini Flash Lite / MiniMax model switch, drag-and-drop
+image input, graph and Compose previews, a single visual comparison, JSON graph
+correction, and Compose download. The selection applies to the next live parse
+or comparison, with model fallback disabled. Existing results retain their
+recorded provider/model. Four saved examples work without keys or API calls.
+
+```powershell
+# Local preview; saved examples work immediately.
+python -m sketchscaffold.web
+
+# Enable live calls with server-side keys in your ignored .env.
+$env:DEMO_LIVE_ENABLED = "1"
+python -m sketchscaffold.web
+```
+
+Open [localhost:8080](http://localhost:8080). Live parsing sends the image to the
+chosen provider; use only public/non-sensitive sketches in the hosted demo.
+Manual edits regenerate artifacts without another model call and clear the
+previous diff. Visual claims still require review; generated Compose is a preview.
+The web app has no Docker execution route.
+
+The web demo adds a shared limit of 20 actual VLM transport attempts per rolling
+day, 5/minute, and a client limit of 2 live operations/minute. Corrections, failed
+transmissions, and SDK retries consume the cap; no refunds or provider fallback.
+Provider-specific budgets remain enforced. SQLite persists local demo limits;
+Cloud Run requires Firestore so restarts/revisions cannot reset the hosted cap.
+Budget-store errors stop live transmission. Saved examples remain available.
+
+See [deployment and release status](docs/phase6-status.md). Install `.[cloud]`
+for Firestore support. Cloud Run consumes server keys from Secret Manager; the
+container build allowlist excludes `.env`, local ledgers, and evaluation caches.
+Sanitized JSON request traces go to stderr/Cloud Logging, and `/metrics` exposes
+bounded operation/status counters. Images and graph labels are not logged by the
+app. Google Cloud's infrastructure request logs may include network metadata.
+
 ## Development Setup
 
 Requires Python 3.10 or newer, Node.js 22 or newer for rendering evaluation images,
@@ -116,7 +155,7 @@ NVIDIA images are sent to NVIDIA's hosted trial service. The client does not
 claim a storage opt-out equivalent to Gemini's `store=false`. Use only public or
 otherwise permitted images, and review the linked provider terms for your use.
 
-Phase 3 generates Compose through a strict Pydantic allowlist and keeps Docker access in the restricted shim. The generated stack has no host-published ports, uses an internal network and pinned images, and limits container resources. Redis and Postgres use named data volumes mounted at `/data`; the Postgres volume is a bounded local tmpfs, and teardown removes test volumes. The local database credentials in generated files are fixed demo values; never reuse them for production data. The wiring stub image is published separately by the `Publish wiring stub image` workflow and must be available as `ghcr.io/madhesh4124/sketchscaffold-stub:0.1.0` before a local wiring run. The hosted preview will not execute generated stacks.
+Phase 3 generates Compose through a strict Pydantic allowlist and keeps Docker access in the restricted shim. The generated stack has no host-published ports, uses an internal network and pinned images, and limits container resources. Redis and Postgres use named data volumes mounted at `/data`; the Postgres volume is a bounded local tmpfs, and teardown removes test volumes. The local database credentials in generated files are fixed demo values; never reuse them for production data. The wiring stub image is published separately by the `Publish wiring stub image` workflow and must be available as `ghcr.io/madhesh4124/sketchscaffold-stub:0.1.0` before a local wiring run. The hosted preview does not execute generated stacks.
 
 ## Pipeline and Limits
 
@@ -126,7 +165,7 @@ V1 supports FastAPI stubs, Redis, and Postgres, with `http-call`, `tcp-dep`, and
 
 ## Security and Data
 
-Do not commit credentials, proprietary diagrams, customer data, or employer code. Keep provider keys server-side. The hosted demo will include quota controls and pre-parsed examples; avoid uploading sensitive diagrams there. Generated Compose must follow the allowlist documented in the project specification.
+Do not commit credentials, proprietary diagrams, customer data, or employer code. Keep provider keys server-side. The hosted demo includes quota controls and pre-parsed examples; avoid uploading sensitive diagrams there. Generated Compose must follow the allowlist documented in the project specification.
 
 ## Evaluation
 
@@ -247,4 +286,5 @@ The command validates the edited graph and produces `graph.json`, `graph.dot`,
 `rendered.png`, `compose.yaml`, and service `config.json`. It saves the optional
 original image bytes as `original.image`. It makes no API calls and executes no
 stack. The MCP `generate_compose` tool also accepts the edited graph. V1 has no
-automatic correction loop; the web JSON edit box belongs to Phase 6.
+automatic correction loop. The web workbench includes the JSON edit box and
+zero-call regeneration.

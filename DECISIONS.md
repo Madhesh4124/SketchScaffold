@@ -2,6 +2,28 @@
 
 Record material design choices, evaluation fixes, safety decisions, quota decisions, and scope cuts here.
 
+## 2026-12-06: Preview web workbench with explicit model choice
+
+The user requested Phase 6 with a model toggle, then explicitly authorized a new
+GCP project and the specific hosted resources. Keep the Python pipeline and serve
+a buildless, responsive FastAPI workbench. Restrict the UI to the compared Gemini
+Flash Lite and MiniMax models; validate a choice per request and disable fallback
+so the selected model cannot silently change. Keep cached attribution immutable.
+Expose parse, diff and zero-call regeneration only; Docker remains local.
+
+Package four frozen examples with their genuine model errors. Use actual
+transport-hook reservations for a combined 20/rolling-day hosted cap, persisted
+transactionally in Firestore. Preserve the existing provider caps. Keep inputs
+and labels out of traces; use bounded operation/status metrics and sanitized JSON
+events. Build/upload contexts allow only app source and required packaging files.
+
+Use the new `sketchscaffold-4124` project, Mumbai region, a non-root container,
+Secret Manager keys and a scoped runtime identity. The user noted promotional
+credits hiding budget alerts: exclude all credits from an INR 100 project budget.
+The alert is not a spending limit. Additional build-account privileges were
+rejected; use owner CLI image upload and leave CI deployment identity unconfigured.
+Evidence: `docs/phase6-status.md`, deployment script, web tests and cloud records.
+
 ## 2026-12-06: Matched Gemini and MiniMax parse diagnostic
 
 The user requested a Gemini/MiniMax comparison before publishing the current

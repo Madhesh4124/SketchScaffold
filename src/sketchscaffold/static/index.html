@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Turn an architecture sketch into a validated graph and Docker Compose preview.">
+  <title>SketchScaffold — Sketch to system</title>
+  <link rel="icon" href="/static/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/app.css"><script src="/static/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#workspace">Skip to workspace</a>
+  <header class="topbar"><a href="/" class="brand"><img src="/static/mark.svg" alt="" width="30" height="30">SketchScaffold<span class="version">v0.1</span></a><span class="top-note">Sketch it. Inspect it. Scaffold it.</span><a class="repo" href="https://github.com/Madhesh4124/SketchScaffold" target="_blank" rel="noopener noreferrer">Source code <span aria-hidden="true">↗</span></a></header>
+  <main>
+    <section class="intro"><div><p class="eyebrow">THE SKETCH-TO-SYSTEM WORKBENCH</p><h1>Your architecture,<br><span>made tangible.</span></h1><p class="intro-copy">Start with a sketch. Inspect the graph. Take away a Compose scaffold.</p></div><div class="intro-note"><span class="small-mark" aria-hidden="true">◇</span><p>A little less setup.<br>A lot more clarity.</p><span class="note-rule"></span><small>FastAPI · Redis · Postgres</small></div></section>
+    <div id="notice" class="notice" role="status" aria-live="polite" hidden></div>
+    <section class="workspace" id="workspace" aria-label="Architecture workbench">
+      <aside class="input-panel">
+        <div class="panel-heading"><h2>Start here</h2><span class="quiet-label">01 / INPUT</span></div>
+        <div class="field-heading"><label for="model">Choose a model</label><span class="subtle">Applies to live runs</span></div>
+        <div class="model-switch" role="group" aria-label="Choose a model">
+          <button type="button" data-model="minimax" aria-pressed="true"><span class="model-icon" aria-hidden="true">M</span><span>MiniMax<small>M3.1 Flash</small></span></button>
+          <button type="button" data-model="gemini" aria-pressed="false"><span class="model-icon gemini" aria-hidden="true">✧</span><span>Gemini<small>Flash Lite</small></span></button>
+        </div>
+        <p class="model-note" id="model-help">MiniMax is selected for your next live run.</p>
+        <label class="dropzone" id="dropzone" for="upload"><input id="upload" type="file" accept="image/png,image/jpeg,image/webp"><span class="upload-symbol" aria-hidden="true">＋</span><strong>Drop your sketch here</strong><span>or choose an image</span><small>PNG, JPG, WebP · up to 12 MiB</small></label>
+        <div class="upload-preview" id="upload-preview" hidden><img id="uploaded-image" alt="Selected architecture sketch"><div><span id="file-name"></span><button id="remove-upload" type="button" class="text-button">Remove</button></div></div>
+        <p class="privacy">Use public or non-sensitive sketches. Live runs send your image to the selected provider.</p>
+        <button type="button" class="primary" id="parse" disabled>Parse sketch <span aria-hidden="true">↗</span></button>
+        <p class="caption" id="live-status">Checking live availability…</p>
+        <div class="examples-heading"><h3>Or explore an example</h3><span class="pill">Zero API calls</span></div>
+        <div class="examples" id="examples" aria-label="Saved examples"></div>
+        <div class="scope-note"><span aria-hidden="true">⌘</span><p><strong>A preview you can inspect.</strong><br>Generated stacks run locally through the restricted Docker shim.</p></div>
+      </aside>
+      <section class="output-panel" aria-labelledby="output-title">
+        <div class="panel-heading"><h2 id="output-title">The workbench</h2><span class="quiet-label" id="provenance">02 / OUTPUT</span></div>
+        <div class="tabs" role="tablist" aria-label="Preview results"><button type="button" role="tab" aria-selected="true" aria-controls="graph-panel" id="graph-tab" data-tab="graph">Graph <span id="node-count">—</span></button><button type="button" role="tab" aria-selected="false" aria-controls="compose-panel" id="compose-tab" data-tab="compose" tabindex="-1">Compose</button><button type="button" role="tab" aria-selected="false" aria-controls="diff-panel" id="diff-tab" data-tab="diff" tabindex="-1">Visual diff</button><button type="button" role="tab" aria-selected="false" aria-controls="json-panel" id="json-tab" data-tab="json" tabindex="-1">Edit JSON</button></div>
+        <div class="result-toolbar"><span id="result-description">A clearer picture starts with a sketch.</span><button type="button" class="secondary compact" id="download" disabled>Download Compose</button></div>
+        <div role="tabpanel" id="graph-panel" aria-labelledby="graph-tab" class="result-panel graph-panel"><div class="empty-state" id="empty"><svg viewBox="0 0 280 150" aria-hidden="true"><path d="M88 75H137M186 75H220"/><path d="m129 70 8 5-8 5m83-10 8 5-8 5"/><rect x="15" y="50" width="73" height="50" rx="9"/><rect x="137" y="50" width="49" height="50" rx="9"/><ellipse cx="244" cy="55" rx="24" ry="9"/><path d="M220 55v40c0 12 48 12 48 0V55"/><text x="51" y="80">API</text><text x="162" y="80">API</text></svg><h3>From a few lines to a running start.</h3><p>Upload a sketch or open an example to inspect<br>its services and connections.</p><span class="empty-label">YOUR ARCHITECTURE GOES HERE</span></div><img id="graph-image" alt="Rendered parsed architecture graph" hidden></div>
+        <div role="tabpanel" id="compose-panel" aria-labelledby="compose-tab" class="result-panel code-panel" hidden><p class="result-tip">Pinned images, internal networking, and bounded resources. Preview only.</p><pre id="compose-code">Your generated Compose will appear here.</pre></div>
+        <div role="tabpanel" id="diff-panel" aria-labelledby="diff-tab" class="result-panel" hidden><div class="diff-intro"><div><h3>A second look at the sketch.</h3><p>One visual comparison flags possible parsing mistakes for your review.</p></div><button type="button" class="secondary" id="compare" disabled>Run comparison</button></div><p class="caption" id="diff-model">Live comparison uses your selected model and consumes API quota.</p><div id="diff-results"><div class="diff-empty">Open a saved example, or parse an image and run a comparison.</div></div></div>
+        <div role="tabpanel" id="json-panel" aria-labelledby="json-tab" class="result-panel" hidden><label for="graph-json" class="editor-label">Inspect or correct the service graph</label><p class="result-tip">Edits regenerate the graph and Compose without another model call. Recheck the diff after editing.</p><textarea id="graph-json" spellcheck="false" aria-describedby="edit-status" placeholder="Open a sketch to edit its graph." disabled></textarea><div class="editor-actions"><p id="edit-status" role="status"></p><button type="button" class="secondary" id="regenerate" disabled>Validate &amp; regenerate</button></div></div>
+        <div class="output-footer"><span id="graph-stats">FastAPI stubs, Redis, and Postgres</span><span class="preview-label">COMPOSE PREVIEW</span></div>
+      </section>
+    </section>
+    <section class="how-it-works" aria-label="How it works"><div><span>INPUT</span><h3>A sketch, not a config file.</h3><p>PNG, screenshots, or whiteboard photos.</p></div><div><span>INSPECTION</span><h3>See what the model understood.</h3><p>Review nodes, arrows, and visual differences.</p></div><div><span>OUTPUT</span><h3>A scaffold to build on.</h3><p>Download Compose and run wiring checks locally.</p></div></section>
+  </main>
+  <footer><span>SketchScaffold <span class="footer-dot">/</span> From sketch to scaffold.</span><span>Model output needs review. Wiring checks verify connectivity.</span></footer>
+</body>
+</html>

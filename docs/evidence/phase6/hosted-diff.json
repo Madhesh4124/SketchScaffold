@@ -1,0 +1,21 @@
+{
+  "selection": "minimax",
+  "sample": "generated_03",
+  "status": 200,
+  "duration_seconds": 12.11,
+  "result": {
+    "report": {
+      "schema_version": "structured-v1",
+      "missed_nodes": [],
+      "extra_nodes": [],
+      "misread_arrows": [],
+      "uncertain_observations": [],
+      "summary": "Retained 0 missing-node, 0 extra-node and 0 arrow claims; discarded 0 inconsistent or unresolved claims. Retained claims still need source-image review.",
+      "discarded_claims": [],
+      "model_summary": "The canonical graph matches the original sketch: all five services and all six labeled, directed connections are represented with the same endpoints and types."
+    },
+    "provider": "nvidia",
+    "model": "minimaxai/minimax-m3.1-flash",
+    "selection": "minimax"
+  }
+}

@@ -1,5 +1,16 @@
 # Evidence Pack
 
+## Current Phase 6 demo — deployed, December 6, 2026
+
+[Live workbench](https://sketchscaffold-407023111120.asia-south1.run.app) includes
+Gemini/MiniMax selection, upload, graph/Compose preview, visual diff, JSON
+correction, download, and four zero-call examples. Both hosted model choices
+were exercised successfully. A fresh hosted parse also passed local HTTP/TCP/DB
+wiring with teardown. 187 offline tests pass. Durable caps, Secret Manager and
+an INR 100 budget excluding credits are configured. [Status and evidence](phase6-status.md).
+Recorded video, review evidence and final release/submission checks remain open;
+the live demo alone does not close the entire Phase 6 checklist.
+
 ## Gemini and MiniMax check — December 6, 2026
 
 The requested matched seven-case parse diagnostic is complete. Gemini Flash Lite

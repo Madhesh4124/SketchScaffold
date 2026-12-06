@@ -1,0 +1,22 @@
+{
+  "recorded_at": "2026-12-06T04:53:24.942295+00:00",
+  "evidence_kind": "Observed cloud state summary; no credentials or raw client identifiers",
+  "firestore_attempt_reservations": 3,
+  "durable_store": "Firestore native, asia-south1",
+  "daily_limit": 20,
+  "minute_limit": 5,
+  "budget": {
+    "monthly_amount": 100,
+    "currency": "INR",
+    "projects": [
+      "projects/407023111120"
+    ],
+    "credit_types_treatment": "EXCLUDE_ALL_CREDITS",
+    "thresholds": [
+      0.5,
+      0.9,
+      1.0
+    ],
+    "spending_cap": false
+  }
+}

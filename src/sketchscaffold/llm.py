@@ -9,7 +9,7 @@ import os
 from collections.abc import Sequence
 from typing import Protocol
 
-from sketchscaffold.quota import GeminiQuota, GeminiRateLimitError
+from sketchscaffold.quota import GeminiQuota, GeminiRateLimitError, RequestBudgetError
 
 DEFAULT_GEMINI_MODEL = "gemini-3.8-flash"
 DEFAULT_FALLBACK_MODEL = "gemini-3.5-flash-lite"
@@ -48,9 +48,10 @@ class GeminiProvider:
         model: str | None = None,
         client=None,
         fallback_model: str | None = None,
+        quota=None,
     ) -> None:
         live_client = client is None
-        self._quota = GeminiQuota() if live_client else None
+        self._quota = quota if quota is not None else (GeminiQuota() if live_client else None)
         resolved_key = api_key or os.environ.get("GEMINI_API_KEY")
         self.model = model or os.environ.get("GEMINI_MODEL", DEFAULT_GEMINI_MODEL)
         self.fallback_model = (
@@ -127,7 +128,7 @@ class GeminiProvider:
                 )
                 self.last_model = model
                 break
-            except GeminiRateLimitError:
+            except RequestBudgetError:
                 raise
             except Exception as exc:
                 status = getattr(exc, "status_code", None)

@@ -1,0 +1,44 @@
+{
+  "listing": {
+    "id": "generated_01",
+    "title": "API + session cache",
+    "description": "2 services \u00b7 1 connection"
+  },
+  "graph": {
+    "nodes": [
+      {
+        "id": "web-api",
+        "label": "Web API fastapi",
+        "kind": "fastapi"
+      },
+      {
+        "id": "session-cache",
+        "label": "Session Cache redis",
+        "kind": "redis"
+      }
+    ],
+    "edges": [
+      {
+        "source": "web-api",
+        "target": "session-cache",
+        "type": "db-connection"
+      }
+    ]
+  },
+  "provenance": "cached",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "captured_at": "2026-12-03T14:19:45+00:00",
+  "rendered_url": "/examples/generated_01/rendered.png",
+  "diff": {
+    "missed_nodes": [],
+    "extra_nodes": [],
+    "misread_arrows": [],
+    "uncertain_observations": [
+      "The original sketch shows a 'db-connection' label with an arrow pointing from Web API fastapi to Session Cache redis. The canonical graph confirms this edge exists with type 'db-connection' from 'web-api' to 'session-cache', so no arrow is missing or misread."
+    ],
+    "summary": "The original sketch and canonical graph are fully consistent: the 'Web API fastapi' node connects to 'Session Cache redis' via a 'db-connection' edge, with no missed nodes, extra nodes, misread arrows, or uncertain observations."
+  },
+  "diff_model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+  "source": "Public project-generated example; frozen Phase 5 model output"
+}

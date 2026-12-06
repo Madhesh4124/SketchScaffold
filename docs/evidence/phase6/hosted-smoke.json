@@ -1,0 +1,298 @@
+{
+  "recorded_at": "2026-12-06T04:49:09.610948+00:00",
+  "url": "https://sketchscaffold-407023111120.asia-south1.run.app",
+  "checks": [
+    {
+      "path": "/health",
+      "status": 200
+    },
+    {
+      "path": "/api/options",
+      "status": 200
+    },
+    {
+      "path": "/api/examples/generated_01",
+      "status": 200
+    },
+    {
+      "path": "/api/examples/generated_02",
+      "status": 200
+    },
+    {
+      "path": "/api/examples/generated_03",
+      "status": 200
+    },
+    {
+      "path": "/api/examples/generated_15",
+      "status": 200
+    },
+    {
+      "path": "/metrics",
+      "status": 200
+    }
+  ],
+  "live_parses": [
+    {
+      "selection": "minimax",
+      "sample": "generated_03",
+      "status": 200,
+      "duration_seconds": 7.75,
+      "request_id": "ee8337de8645905f",
+      "graph": {
+        "nodes": [
+          {
+            "id": "web-api",
+            "label": "Web API",
+            "kind": "fastapi"
+          },
+          {
+            "id": "worker-api-3",
+            "label": "Worker API 3",
+            "kind": "fastapi"
+          },
+          {
+            "id": "profile-api-3",
+            "label": "Profile API 3",
+            "kind": "fastapi"
+          },
+          {
+            "id": "session-cache",
+            "label": "Session Cache",
+            "kind": "redis"
+          },
+          {
+            "id": "primary-store",
+            "label": "Primary Store",
+            "kind": "postgres"
+          }
+        ],
+        "edges": [
+          {
+            "source": "web-api",
+            "target": "worker-api-3",
+            "type": "http-call"
+          },
+          {
+            "source": "worker-api-3",
+            "target": "profile-api-3",
+            "type": "http-call"
+          },
+          {
+            "source": "profile-api-3",
+            "target": "primary-store",
+            "type": "db-connection"
+          },
+          {
+            "source": "web-api",
+            "target": "session-cache",
+            "type": "db-connection"
+          },
+          {
+            "source": "worker-api-3",
+            "target": "session-cache",
+            "type": "db-connection"
+          },
+          {
+            "source": "profile-api-3",
+            "target": "session-cache",
+            "type": "tcp-dep"
+          }
+        ]
+      },
+      "compose_yaml": "services:\n  web-api:\n    image: ghcr.io/madhesh4124/sketchscaffold-stub:0.1.0\n    environment:\n      ROLE: fastapi\n      EDGES_JSON: '[{\"source\":\"web-api\",\"target\":\"worker-api-3\",\"target_kind\":\"fastapi\",\"type\":\"http-call\",\"password\":null},{\"source\":\"web-api\",\"target\":\"session-cache\",\"target_kind\":\"redis\",\"type\":\"db-connection\",\"password\":\"sketchscaffold-local-only\"}]'\n    healthcheck:\n      test: &id001\n      - CMD\n      - python\n      - -c\n      - import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health')\n      interval: 2s\n      timeout: 2s\n      retries: 15\n      start_period: 5s\n    networks:\n    - sketchscaffold\n    read_only: true\n    cap_drop:\n    - ALL\n    security_opt:\n    - no-new-privileges:true\n    mem_limit: 256m\n    cpus: '0.50'\n    pids_limit: 128\n    tmpfs:\n    - /tmp:rw,noexec,nosuid,size=32m\n  worker-api-3:\n    image: ghcr.io/madhesh4124/sketchscaffold-stub:0.1.0\n    environment:\n      ROLE: fastapi\n      EDGES_JSON: '[{\"source\":\"worker-api-3\",\"target\":\"profile-api-3\",\"target_kind\":\"fastapi\",\"type\":\"http-call\",\"password\":null},{\"source\":\"worker-api-3\",\"target\":\"session-cache\",\"target_kind\":\"redis\",\"type\":\"db-connection\",\"password\":\"sketchscaffold-local-only\"}]'\n    healthcheck:\n      test: *id001\n      interval: 2s\n      timeout: 2s\n      retries: 15\n      start_period: 5s\n    networks:\n    - sketchscaffold\n    read_only: true\n    cap_drop:\n    - ALL\n    security_opt:\n    - no-new-privileges:true\n    mem_limit: 256m\n    cpus: '0.50'\n    pids_limit: 128\n    tmpfs:\n    - /tmp:rw,noexec,nosuid,size=32m\n  profile-api-3:\n    image: ghcr.io/madhesh4124/sketchscaffold-stub:0.1.0\n    environment:\n      ROLE: fastapi\n      EDGES_JSON: '[{\"source\":\"profile-api-3\",\"target\":\"primary-store\",\"target_kind\":\"postgres\",\"type\":\"db-connection\",\"password\":\"sketchscaffold-local-only\"},{\"source\":\"profile-api-3\",\"target\":\"session-cache\",\"target_kind\":\"redis\",\"type\":\"tcp-dep\",\"password\":null}]'\n    healthcheck:\n      test: *id001\n      interval: 2s\n      timeout: 2s\n      retries: 15\n      start_period: 5s\n    networks:\n    - sketchscaffold\n    read_only: true\n    cap_drop:\n    - ALL\n    security_opt:\n    - no-new-privileges:true\n    mem_limit: 256m\n    cpus: '0.50'\n    pids_limit: 128\n    tmpfs:\n    - /tmp:rw,noexec,nosuid,size=32m\n  session-cache:\n    image: redis:7.4.2-alpine\n    environment:\n      ROLE: redis\n      REDIS_PASSWORD: sketchscaffold-local-only\n    user: 999:999\n    command:\n    - redis-server\n    - --requirepass\n    - sketchscaffold-local-only\n    healthcheck:\n      test:\n      - CMD\n      - redis-cli\n      - -a\n      - sketchscaffold-local-only\n      - ping\n      interval: 2s\n      timeout: 2s\n      retries: 15\n      start_period: 5s\n    volumes:\n    - redis-session-cache-data:/data\n    networks:\n    - sketchscaffold\n    read_only: true\n    cap_drop:\n    - ALL\n    security_opt:\n    - no-new-privileges:true\n    mem_limit: 512m\n    cpus: '0.50'\n    pids_limit: 64\n    tmpfs:\n    - /tmp:rw,noexec,nosuid,size=32m\n  primary-store:\n    networks:\n    - sketchscaffold\n    read_only: true\n    cap_drop:\n    - ALL\n    security_opt:\n    - no-new-privileges:true\n    mem_limit: 512m\n    cpus: '0.50'\n    pids_limit: 64\n    tmpfs:\n    - /tmp:rw,noexec,nosuid,size=32m\n    - /var/run/postgresql:rw,noexec,nosuid,size=16m\n    image: postgres:17.2\n    environment:\n      ROLE: postgres\n      POSTGRES_DB: sketchscaffold\n      POSTGRES_USER: sketchscaffold\n      POSTGRES_PASSWORD: sketchscaffold-local-only\n      PGDATA: /data\n    healthcheck:\n      test:\n      - CMD-SHELL\n      - pg_isready -U sketchscaffold -d sketchscaffold\n      interval: 2s\n      timeout: 2s\n      retries: 15\n      start_period: 5s\n    volumes:\n    - postgres-primary-store-data:/data\n    user: 999:999\nnetworks:\n  sketchscaffold:\n    internal: true\nvolumes:\n  redis-session-cache-data: {}\n  postgres-primary-store-data:\n    driver: local\n    driver_opts:\n      type: tmpfs\n      device: tmpfs\n      o: size=64m,uid=999,gid=999,mode=0700\n",
+      "config": {
+        "web-api": {
+          "role": "fastapi",
+          "edges": [
+            {
+              "source": "web-api",
+              "target": "worker-api-3",
+              "target_kind": "fastapi",
+              "type": "http-call",
+              "password": null
+            },
+            {
+              "source": "web-api",
+              "target": "session-cache",
+              "target_kind": "redis",
+              "type": "db-connection",
+              "password": "sketchscaffold-local-only"
+            }
+          ],
+          "image": "ghcr.io/madhesh4124/sketchscaffold-stub:0.1.0"
+        },
+        "worker-api-3": {
+          "role": "fastapi",
+          "edges": [
+            {
+              "source": "worker-api-3",
+              "target": "profile-api-3",
+              "target_kind": "fastapi",
+              "type": "http-call",
+              "password": null
+            },
+            {
+              "source": "worker-api-3",
+              "target": "session-cache",
+              "target_kind": "redis",
+              "type": "db-connection",
+              "password": "sketchscaffold-local-only"
+            }
+          ],
+          "image": "ghcr.io/madhesh4124/sketchscaffold-stub:0.1.0"
+        },
+        "profile-api-3": {
+          "role": "fastapi",
+          "edges": [
+            {
+              "source": "profile-api-3",
+              "target": "primary-store",
+              "target_kind": "postgres",
+              "type": "db-connection",
+              "password": "sketchscaffold-local-only"
+            },
+            {
+              "source": "profile-api-3",
+              "target": "session-cache",
+              "target_kind": "redis",
+              "type": "tcp-dep",
+              "password": null
+            }
+          ],
+          "image": "ghcr.io/madhesh4124/sketchscaffold-stub:0.1.0"
+        },
+        "session-cache": {
+          "role": "redis",
+          "image": "redis:7.4.2-alpine"
+        },
+        "primary-store": {
+          "role": "postgres",
+          "image": "postgres:17.2"
+        }
+      },
+      "provenance": "live",
+      "provider": "nvidia",
+      "model": "minimaxai/minimax-m3.1-flash",
+      "diff": null,
+      "rendered_sha256": "97ba42ba0ad4d5f56df25a252ea96b50da5223ed6f853d78afa43eff3259ff72"
+    },
+    {
+      "selection": "gemini",
+      "sample": "generated_02",
+      "status": 200,
+      "duration_seconds": 4.33,
+      "request_id": "152cd9fd899e569e",
+      "graph": {
+        "nodes": [
+          {
+            "id": "web_api",
+            "label": "Web API",
+            "kind": "fastapi"
+          },
+          {
+            "id": "worker_api_2",
+            "label": "Worker API 2",
+            "kind": "fastapi"
+          },
+          {
+            "id": "primary_store",
+            "label": "Primary Store",
+            "kind": "postgres"
+          }
+        ],
+        "edges": [
+          {
+            "source": "web_api",
+            "target": "worker_api_2",
+            "type": "http-call"
+          },
+          {
+            "source": "worker_api_2",
+            "target": "primary_store",
+            "type": "db-connection"
+          }
+        ]
+      },
+      "compose_yaml": "services:\n  web_api:\n    image: ghcr.io/madhesh4124/sketchscaffold-stub:0.1.0\n    environment:\n      ROLE: fastapi\n      EDGES_JSON: '[{\"source\":\"web_api\",\"target\":\"worker_api_2\",\"target_kind\":\"fastapi\",\"type\":\"http-call\",\"password\":null}]'\n    healthcheck:\n      test: &id001\n      - CMD\n      - python\n      - -c\n      - import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health')\n      interval: 2s\n      timeout: 2s\n      retries: 15\n      start_period: 5s\n    networks:\n    - sketchscaffold\n    read_only: true\n    cap_drop:\n    - ALL\n    security_opt:\n    - no-new-privileges:true\n    mem_limit: 256m\n    cpus: '0.50'\n    pids_limit: 128\n    tmpfs:\n    - /tmp:rw,noexec,nosuid,size=32m\n  worker_api_2:\n    image: ghcr.io/madhesh4124/sketchscaffold-stub:0.1.0\n    environment:\n      ROLE: fastapi\n      EDGES_JSON: '[{\"source\":\"worker_api_2\",\"target\":\"primary_store\",\"target_kind\":\"postgres\",\"type\":\"db-connection\",\"password\":\"sketchscaffold-local-only\"}]'\n    healthcheck:\n      test: *id001\n      interval: 2s\n      timeout: 2s\n      retries: 15\n      start_period: 5s\n    networks:\n    - sketchscaffold\n    read_only: true\n    cap_drop:\n    - ALL\n    security_opt:\n    - no-new-privileges:true\n    mem_limit: 256m\n    cpus: '0.50'\n    pids_limit: 128\n    tmpfs:\n    - /tmp:rw,noexec,nosuid,size=32m\n  primary_store:\n    networks:\n    - sketchscaffold\n    read_only: true\n    cap_drop:\n    - ALL\n    security_opt:\n    - no-new-privileges:true\n    mem_limit: 512m\n    cpus: '0.50'\n    pids_limit: 64\n    tmpfs:\n    - /tmp:rw,noexec,nosuid,size=32m\n    - /var/run/postgresql:rw,noexec,nosuid,size=16m\n    image: postgres:17.2\n    environment:\n      ROLE: postgres\n      POSTGRES_DB: sketchscaffold\n      POSTGRES_USER: sketchscaffold\n      POSTGRES_PASSWORD: sketchscaffold-local-only\n      PGDATA: /data\n    healthcheck:\n      test:\n      - CMD-SHELL\n      - pg_isready -U sketchscaffold -d sketchscaffold\n      interval: 2s\n      timeout: 2s\n      retries: 15\n      start_period: 5s\n    volumes:\n    - postgres-primary_store-data:/data\n    user: 999:999\nnetworks:\n  sketchscaffold:\n    internal: true\nvolumes:\n  postgres-primary_store-data:\n    driver: local\n    driver_opts:\n      type: tmpfs\n      device: tmpfs\n      o: size=64m,uid=999,gid=999,mode=0700\n",
+      "config": {
+        "web_api": {
+          "role": "fastapi",
+          "edges": [
+            {
+              "source": "web_api",
+              "target": "worker_api_2",
+              "target_kind": "fastapi",
+              "type": "http-call",
+              "password": null
+            }
+          ],
+          "image": "ghcr.io/madhesh4124/sketchscaffold-stub:0.1.0"
+        },
+        "worker_api_2": {
+          "role": "fastapi",
+          "edges": [
+            {
+              "source": "worker_api_2",
+              "target": "primary_store",
+              "target_kind": "postgres",
+              "type": "db-connection",
+              "password": "sketchscaffold-local-only"
+            }
+          ],
+          "image": "ghcr.io/madhesh4124/sketchscaffold-stub:0.1.0"
+        },
+        "primary_store": {
+          "role": "postgres",
+          "image": "postgres:17.2"
+        }
+      },
+      "provenance": "live",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "diff": null,
+      "rendered_sha256": "25c17d4fc106bd7f117f7ce2ede7a81f3e09d5a2174dc71028a20276effc1cb5"
+    }
+  ],
+  "options": {
+    "live_enabled": true,
+    "daily_attempt_limit": 20,
+    "models": [
+      {
+        "id": "gemini",
+        "label": "Gemini Flash Lite",
+        "provider": "gemini",
+        "model": "gemini-3.5-flash-lite",
+        "available": true
+      },
+      {
+        "id": "minimax",
+        "label": "MiniMax M3.1 Flash",
+        "provider": "nvidia",
+        "model": "minimaxai/minimax-m3.1-flash",
+        "available": true
+      }
+    ],
+    "examples": [
+      {
+        "id": "generated_01",
+        "title": "API + session cache",
+        "description": "2 services \u00b7 1 connection"
+      },
+      {
+        "id": "generated_02",
+        "title": "Worker + database",
+        "description": "3 services \u00b7 2 connections"
+      },
+      {
+        "id": "generated_03",
+        "title": "A connected service mesh",
+        "description": "5 services \u00b7 3 connections"
+      },
+      {
+        "id": "generated_15",
+        "title": "When the model misses an arrow",
+        "description": "5 services \u00b7 6 connections"
+      }
+    ]
+  }
+}

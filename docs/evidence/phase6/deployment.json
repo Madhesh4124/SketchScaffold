@@ -1,0 +1,58 @@
+{
+  "project": "sketchscaffold-4124",
+  "region": "asia-south1",
+  "url": "https://sketchscaffold-anpmjse2da-el.a.run.app",
+  "revision": "sketchscaffold-00001-4bh",
+  "image": "asia-south1-docker.pkg.dev/sketchscaffold-4124/sketchscaffold/demo@sha256:17990ff9f8fbbc6cafc8783048f8e2cc0a4b6bb24a277d8216358e67a21f6b52",
+  "runtime_account": "sketchscaffold-demo@sketchscaffold-4124.iam.gserviceaccount.com",
+  "concurrency": 4,
+  "timeout_seconds": 300,
+  "resources": {
+    "limits": {
+      "cpu": "1",
+      "memory": "512Mi"
+    }
+  },
+  "service_annotations": {
+    "run.googleapis.com/maxScale": "1"
+  },
+  "revision_annotations": {
+    "autoscaling.knative.dev/maxScale": "1",
+    "run.googleapis.com/startup-cpu-boost": "false"
+  },
+  "env": [
+    {
+      "name": "DEMO_LIVE_ENABLED",
+      "value": "1"
+    },
+    {
+      "name": "DEMO_DAILY_LIMIT",
+      "value": "20"
+    },
+    {
+      "name": "DEMO_QUOTA_PROJECT",
+      "value": "sketchscaffold-4124"
+    },
+    {
+      "name": "DEMO_CLIENT_SALT"
+    },
+    {
+      "name": "GEMINI_API_KEY",
+      "valueFrom": {
+        "secretKeyRef": {
+          "key": "latest",
+          "name": "GEMINI_API_KEY"
+        }
+      }
+    },
+    {
+      "name": "NVIDIA_API_KEY",
+      "valueFrom": {
+        "secretKeyRef": {
+          "key": "latest",
+          "name": "NVIDIA_API_KEY"
+        }
+      }
+    }
+  ]
+}

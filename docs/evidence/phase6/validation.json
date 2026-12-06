@@ -1,0 +1,38 @@
+{
+  "recorded_at": "2026-12-06T05:17:44.617600+00:00",
+  "offline_tests": {
+    "passed": 187,
+    "failed": 0,
+    "duration_seconds": 28.18,
+    "live_api_calls": false
+  },
+  "lint": "passed",
+  "format": "passed",
+  "javascript_syntax": "passed",
+  "compile": "passed",
+  "frozen_baseline_replay": "passed; unchanged",
+  "matched_provider_replay": "passed",
+  "credentials": {
+    "files_scanned": 319,
+    "configured_values_found": 0
+  },
+  "hosted_parse_models": {
+    "gemini": "gemini-3.5-flash-lite",
+    "minimax": "minimaxai/minimax-m3.1-flash"
+  },
+  "hosted_diff": "HTTP 200, structured MiniMax output; quality not adjudicated",
+  "hosted_regeneration": "passed; zero model calls",
+  "invalid_model_rejection": "HTTP 422",
+  "local_wiring": "passed; 6 edges; HTTP/TCP/DB; teardown complete",
+  "browser_checks": [
+    "local and public model switching",
+    "cached attribution preserved",
+    "live Gemini parse via selected UI",
+    "JSON correction and zero-call regeneration",
+    "desktop and 375px responsive layout; narrow tabs corrected"
+  ],
+  "browser_download_check": "automation stalled; file delivery not verified; Compose content separately verified",
+  "remote_ci": "pending push",
+  "recorded_video": "pending; recording script provided",
+  "phase6_all_criteria_complete": false
+}

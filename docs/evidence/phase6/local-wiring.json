@@ -1,0 +1,115 @@
+{
+  "recorded_at": "2026-12-06T04:52:57.861248+00:00",
+  "source": "hosted MiniMax generated_03 parse from hosted-smoke.json",
+  "execution": "local Docker shim only; not the hosted app",
+  "graph": {
+    "nodes": [
+      {
+        "id": "web-api",
+        "label": "Web API",
+        "kind": "fastapi"
+      },
+      {
+        "id": "worker-api-3",
+        "label": "Worker API 3",
+        "kind": "fastapi"
+      },
+      {
+        "id": "profile-api-3",
+        "label": "Profile API 3",
+        "kind": "fastapi"
+      },
+      {
+        "id": "session-cache",
+        "label": "Session Cache",
+        "kind": "redis"
+      },
+      {
+        "id": "primary-store",
+        "label": "Primary Store",
+        "kind": "postgres"
+      }
+    ],
+    "edges": [
+      {
+        "source": "web-api",
+        "target": "worker-api-3",
+        "type": "http-call"
+      },
+      {
+        "source": "worker-api-3",
+        "target": "profile-api-3",
+        "type": "http-call"
+      },
+      {
+        "source": "profile-api-3",
+        "target": "primary-store",
+        "type": "db-connection"
+      },
+      {
+        "source": "web-api",
+        "target": "session-cache",
+        "type": "db-connection"
+      },
+      {
+        "source": "worker-api-3",
+        "target": "session-cache",
+        "type": "db-connection"
+      },
+      {
+        "source": "profile-api-3",
+        "target": "session-cache",
+        "type": "tcp-dep"
+      }
+    ]
+  },
+  "report": {
+    "status": "Compose wiring validated",
+    "edges": [
+      {
+        "source": "web-api",
+        "target": "worker-api-3",
+        "type": "http-call",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "source": "worker-api-3",
+        "target": "profile-api-3",
+        "type": "http-call",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "source": "profile-api-3",
+        "target": "primary-store",
+        "type": "db-connection",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "source": "web-api",
+        "target": "session-cache",
+        "type": "db-connection",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "source": "worker-api-3",
+        "target": "session-cache",
+        "type": "db-connection",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "source": "profile-api-3",
+        "target": "session-cache",
+        "type": "tcp-dep",
+        "ok": true,
+        "detail": ""
+      }
+    ],
+    "logs": "session-cache-1  | 2026-12-06T04:52:49.826242743Z 1:C 06 Dec 2026 04:52:49.826 * oO0OoO0OoO0Oo Redis is starting oO0OoO0OoO0Oo\nsession-cache-1  | 2026-12-06T04:52:49.826279975Z 1:C 06 Dec 2026 04:52:49.826 * Redis version=7.4.2, bits=64, commit=00000000, modified=0, pid=1, just started\nsession-cache-1  | 2026-12-06T04:52:49.826282408Z 1:C 06 Dec 2026 04:52:49.826 * Configuration loaded\nsession-cache-1  | 2026-12-06T04:52:49.826841515Z 1:M 06 Dec 2026 04:52:49.826 * monotonic clock: POSIX clock_gettime\nsession-cache-1  | 2026-12-06T04:52:49.829308962Z 1:M 06 Dec 2026 04:52:49.828 * Running mode=standalone, port=6379.\nsession-cache-1  | 2026-12-06T04:52:49.829778221Z 1:M 06 Dec 2026 04:52:49.829 * Server initialized\nsession-cache-1  | 2026-12-06T04:52:49.829810720Z 1:M 06 Dec 2026 04:52:49.829 * Ready to accept connections tcp\nprofile-api-3-1  | 2026-12-06T04:52:52.735303556Z INFO:     Started server process [1]\nprofile-api-3-1  | 2026-12-06T04:52:52.735373879Z INFO:     Waiting for application startup.\nprofile-api-3-1  | 2026-12-06T04:52:52.742000380Z INFO:     Application startup complete.\nprofile-api-3-1  | 2026-12-06T04:52:52.742916317Z INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)\nprofile-api-3-1  | 2026-12-06T04:52:52.756758147Z SKETCHSCAFFOLD_WIRE_RESULT {\"ok\": true, \"source\": \"profile-api-3\", \"target\": \"session-cache\", \"type\": \"tcp-dep\"}\nprofile-api-3-1  | 2026-12-06T04:52:52.811595200Z SKETCHSCAFFOLD_WIRE_RESULT {\"ok\": true, \"source\": \"profile-api-3\", \"target\": \"primary-store\", \"type\": \"db-connection\"}\nprofile-api-3-1  | 2026-12-06T04:52:53.581172737Z INFO:     172.20.0.6:47016 - \"GET /health HTTP/1.1\" 200 OK\nprofile-api-3-1  | 2026-12-06T04:52:55.355769618Z INFO:     127.0.0.1:52420 - \"GET /health HTTP/1.1\" 200 OK\nworker-api-3-1   | 2026-12-06T04:52:53.371753143Z INFO:     Started server process [1]\nworker-api-3-1   | 2026-12-06T04:52:53.371830013Z INFO:     Waiting for application startup.\nworker-api-3-1   | 2026-12-06T04:52:53.564389865Z INFO:     Application startup complete.\nworker-api-3-1   | 2026-12-06T04:52:53.578987174Z INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)\nworker-api-3-1   | 2026-12-06T04:52:53.582138534Z HTTP Request: GET http://profile-api-3:8000/health \"HTTP/1.1 200 OK\"\nworker-api-3-1   | 2026-12-06T04:52:53.583242945Z SKETCHSCAFFOLD_WIRE_RESULT {\"ok\": true, \"source\": \"worker-api-3\", \"target\": \"profile-api-3\", \"type\": \"http-call\"}\nworker-api-3-1   | 2026-12-06T04:52:53.584338806Z SKETCHSCAFFOLD_WIRE_RESULT {\"ok\": true, \"source\": \"worker-api-3\", \"target\": \"session-cache\", \"type\": \"db-connection\"}\nworker-api-3-1   | 2026-12-06T04:52:53.994647411Z INFO:     172.20.0.2:49422 - \"GET /health HTTP/1.1\" 200 OK\nworker-api-3-1   | 2026-12-06T04:52:55.878787231Z INFO:     127.0.0.1:52424 - \"GET /health HTTP/1.1\" 200 OK\nprimary-store-1  | 2026-12-06T04:52:49.426726958Z chmod: changing permissions of '/var/run/postgresql': Operation not permitted\nprimary-store-1  | 2026-12-06T04:52:49.548692450Z The files belonging to this database system will be owned by user \"postgres\".\nprimary-store-1  | 2026-12-06T04:52:49.548719917Z This user must also own the server process.\nprimary-store-1  | 2026-12-06T04:52:49.548721452Z \nprimary-store-1  | 2026-12-06T04:52:49.551021655Z The database cluster will be initialized with locale \"en_US.utf8\".\nprimary-store-1  | 2026-12-06T04:52:49.551048842Z The default database encoding has accordingly been set to \"UTF8\".\nprimary-store-1  | 2026-12-06T04:52:49.551052459Z The default text search configuration will be set to \"english\".\nprimary-store-1  | 2026-12-06T04:52:49.551055129Z \nprimary-store-1  | 2026-12-06T04:52:49.551057082Z Data page checksums are disabled.\nprimary-store-1  | 2026-12-06T04:52:49.551089603Z \nprimary-store-1  | 2026-12-06T04:52:49.551105988Z fixing permissions on existing directory /data ... ok\nprimary-store-1  | 2026-12-06T04:52:49.551296781Z creating subdirectories ... ok\nprimary-store-1  | 2026-12-06T04:52:49.551311980Z selecting dynamic shared memory implementation ... posix\nprimary-store-1  | 2026-12-06T04:52:49.602703942Z selecting default \"max_connections\" ... 100\nprimary-store-1  | 2026-12-06T04:52:49.624936617Z selecting default \"shared_buffers\" ... 128MB\nprimary-store-1  | 2026-12-06T04:52:49.640611318Z selecting default time zone ... Etc/UTC\nprimary-store-1  | 2026-12-06T04:52:49.642382210Z creating configuration files ... ok\nprimary-store-1  | 2026-12-06T04:52:50.019977593Z running bootstrap script ... ok\nprimary-store-1  | 2026-12-06T04:52:51.222078152Z performing post-bootstrap initialization ... ok\nprimary-store-1  | 2026-12-06T04:52:51.226128610Z syncing data to disk ... ok\nprimary-store-1  | 2026-12-06T04:52:51.226164724Z \nprimary-store-1  | 2026-12-06T04:52:51.226166489Z \nprimary-store-1  | 2026-12-06T04:52:51.226167488Z Success. You can now start the database server using:\nprimary-store-1  | 2026-12-06T04:52:51.226168732Z \nprimary-store-1  | 2026-12-06T04:52:51.226169563Z     pg_ctl -D /data -l logfile start\nprimary-store-1  | 2026-12-06T04:52:51.226171011Z \nprimary-store-1  | 2026-12-06T04:52:51.226129250Z initdb: warning: enabling \"trust\" authentication for local connections\nprimary-store-1  | 2026-12-06T04:52:51.226175862Z initdb: hint: You can change this by editing pg_hba.conf or using the option -A, or --auth-local and --auth-host, the next time you run initdb.\nprimary-store-1  | 2026-12-06T04:52:51.336128912Z waiting for server to start....2026-12-06 04:52:51.335 UTC [35] LOG:  starting PostgreSQL 17.2 (Debian 17.2-1.pgdg120+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 12.2.0-14) 12.2.0, 64-bit\nprimary-store-1  | 2026-12-06T04:52:51.336166906Z 2026-12-06 04:52:51.335 UTC [35] LOG:  listening on Unix socket \"/var/run/postgresql/.s.PGSQL.5432\"\nprimary-store-1  | 2026-12-06T04:52:51.337911492Z 2026-12-06 04:52:51.337 UTC [38] LOG:  database system was shut down at 2026-12-06 04:52:51 UTC\nprimary-store-1  | 2026-12-06T04:52:51.392896388Z 2026-12-06 04:52:51.392 UTC [35] LOG:  database system is ready to accept connections\nprimary-store-1  | 2026-12-06T04:52:51.408948265Z  done\nprimary-store-1  | 2026-12-06T04:52:51.408991703Z server started\nprimary-store-1  | 2026-12-06T04:52:51.737732010Z CREATE DATABASE\nprimary-store-1  | 2026-12-06T04:52:51.738295432Z \nprimary-store-1  | 2026-12-06T04:52:51.738305055Z \nprimary-store-1  | 2026-12-06T04:52:51.738306314Z /usr/local/bin/docker-entrypoint.sh: ignoring /docker-entrypoint-initdb.d/*\nprimary-store-1  | 2026-12-06T04:52:51.738308004Z \nprimary-store-1  | 2026-12-06T04:52:51.739383201Z waiting for server to shut down...2026-12-06 04:52:51.739 UTC [35] LOG:  received fast shutdown request\nprimary-store-1  | 2026-12-06T04:52:51.739393891Z .2026-12-06 04:52:51.739 UTC [35] LOG:  aborting any active transactions\nprimary-store-1  | 2026-12-06T04:52:51.740681200Z 2026-12-06 04:52:51.740 UTC [35] LOG:  background worker \"logical replication launcher\" (PID 41) exited with exit code 1\nprimary-store-1  | 2026-12-06T04:52:51.793587848Z 2026-12-06 04:52:51.793 UTC [36] LOG:  shutting down\nprimary-store-1  | 2026-12-06T04:52:51.793607406Z 2026-12-06 04:52:51.793 UTC [36] LOG:  checkpoint starting: shutdown immediate\nprimary-store-1  | 2026-12-06T04:52:51.800177581Z 2026-12-06 04:52:51.799 UTC [36] LOG:  checkpoint complete: wrote 921 buffers (5.6%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.006 s, sync=0.001 s, total=0.007 s; sync files=301, longest=0.001 s, average=0.000 s; distance=4238 kB, estimate=4238 kB; lsn=0/1908980, redo lsn=0/1908980\nprimary-store-1  | 2026-12-06T04:52:51.804845070Z 2026-12-06 04:52:51.804 UTC [35] LOG:  database system is shut down\nprimary-store-1  | 2026-12-06T04:52:51.839976277Z  done\nprimary-store-1  | 2026-12-06T04:52:51.840041803Z server stopped\nprimary-store-1  | 2026-12-06T04:52:51.841835849Z \nprimary-store-1  | 2026-12-06T04:52:51.841850678Z PostgreSQL init process complete; ready for start up.\nprimary-store-1  | 2026-12-06T04:52:51.841852448Z \nprimary-store-1  | 2026-12-06T04:52:51.862693558Z 2026-12-06 04:52:51.862 UTC [1] LOG:  starting PostgreSQL 17.2 (Debian 17.2-1.pgdg120+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 12.2.0-14) 12.2.0, 64-bit\nprimary-store-1  | 2026-12-06T04:52:51.863404570Z 2026-12-06 04:52:51.863 UTC [1] LOG:  listening on IPv4 address \"0.0.0.0\", port 5432\nprimary-store-1  | 2026-12-06T04:52:51.863421525Z 2026-12-06 04:52:51.863 UTC [1] LOG:  listening on IPv6 address \"::\", port 5432\nprimary-store-1  | 2026-12-06T04:52:51.863423908Z 2026-12-06 04:52:51.863 UTC [1] LOG:  listening on Unix socket \"/var/run/postgresql/.s.PGSQL.5432\"\nprimary-store-1  | 2026-12-06T04:52:51.865896704Z 2026-12-06 04:52:51.865 UTC [51] LOG:  database system was shut down at 2026-12-06 04:52:51 UTC\nprimary-store-1  | 2026-12-06T04:52:51.871033816Z 2026-12-06 04:52:51.870 UTC [1] LOG:  database system is ready to accept connections\nweb-api-1        | 2026-12-06T04:52:52.745262702Z INFO:     Started server process [1]\nweb-api-1        | 2026-12-06T04:52:52.745300209Z INFO:     Waiting for application startup.\nweb-api-1        | 2026-12-06T04:52:52.894552748Z INFO:     Application startup complete.\nweb-api-1        | 2026-12-06T04:52:52.944274963Z INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)\nweb-api-1        | 2026-12-06T04:52:52.955778722Z SKETCHSCAFFOLD_WIRE_RESULT {\"ok\": true, \"source\": \"web-api\", \"target\": \"session-cache\", \"type\": \"db-connection\"}\nweb-api-1        | 2026-12-06T04:52:53.995510197Z HTTP Request: GET http://worker-api-3:8000/health \"HTTP/1.1 200 OK\"\nweb-api-1        | 2026-12-06T04:52:53.996347612Z SKETCHSCAFFOLD_WIRE_RESULT {\"ok\": true, \"source\": \"web-api\", \"target\": \"worker-api-3\", \"type\": \"http-call\"}\nweb-api-1        | 2026-12-06T04:52:54.941417917Z INFO:     127.0.0.1:52406 - \"GET /health HTTP/1.1\" 200 OK\n",
+    "duration_seconds": 16.094
+  }
+}

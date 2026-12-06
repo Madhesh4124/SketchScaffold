@@ -1,0 +1,91 @@
+{
+  "listing": {
+    "id": "generated_15",
+    "title": "When the model misses an arrow",
+    "description": "5 services \u00b7 6 connections"
+  },
+  "graph": {
+    "nodes": [
+      {
+        "id": "web_api_fastapi",
+        "label": "Web API fastapi",
+        "kind": "fastapi"
+      },
+      {
+        "id": "worker_api_15_fastapi",
+        "label": "Worker API 15 fastapi",
+        "kind": "fastapi"
+      },
+      {
+        "id": "profile_api_15_fastapi",
+        "label": "Profile API 15 fastapi",
+        "kind": "fastapi"
+      },
+      {
+        "id": "session_cache_redis",
+        "label": "Session Cache redis",
+        "kind": "redis"
+      },
+      {
+        "id": "primary_store_postgres",
+        "label": "Primary Store postgres",
+        "kind": "postgres"
+      }
+    ],
+    "edges": [
+      {
+        "source": "web_api_fastapi",
+        "target": "profile_api_15_fastapi",
+        "type": "http-call"
+      },
+      {
+        "source": "worker_api_15_fastapi",
+        "target": "profile_api_15_fastapi",
+        "type": "http-call"
+      },
+      {
+        "source": "profile_api_15_fastapi",
+        "target": "session_cache_redis",
+        "type": "tcp-dep"
+      },
+      {
+        "source": "web_api_fastapi",
+        "target": "session_cache_redis",
+        "type": "tcp-dep"
+      },
+      {
+        "source": "profile_api_15_fastapi",
+        "target": "primary_store_postgres",
+        "type": "db-connection"
+      },
+      {
+        "source": "worker_api_15_fastapi",
+        "target": "primary_store_postgres",
+        "type": "db-connection"
+      }
+    ]
+  },
+  "provenance": "cached",
+  "provider": "nvidia",
+  "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+  "captured_at": "2026-12-04T06:14:53.334788+00:00",
+  "rendered_url": "/examples/generated_15/rendered.png",
+  "diff": {
+    "missed_nodes": [],
+    "extra_nodes": [],
+    "misread_arrows": [
+      "Web API fastapi \u2192 Profile API 15 fastapi (http-call)",
+      "Worker API 15 fastapi \u2192 Profile API 15 fastapi (http-call)",
+      "Profile API 15 fastapi \u2192 Session Cache redis (tcp-dep)",
+      "Web API fastapi \u2192 Session Cache redis (tcp-dep)",
+      "Profile API 15 fastapi \u2192 Primary Store postgres (db-connection)",
+      "Worker API 15 fastapi \u2192 Primary Store postgres (db-connection)"
+    ],
+    "uncertain_observations": [
+      "The original sketch shows a 'db-connection' label between Web API fastapi and Profile API 15 fastapi, but the canonical graph shows an 'http-call' edge. The original arrowhead direction is ambiguous due to overlapping lines, making it uncertain whether the intended direction was from Web API to Profile API or vice versa."
+    ],
+    "summary": "The canonical graph correctly represents the main service connections (http-call, tcp-dep, db-connection) but may misinterpret the direction of the 'db-connection' between Web API fastapi and Profile API 15 fastapi due to ambiguous arrowheads in the original sketch. No nodes are missed or extra, but arrow direction and edge type interpretation require careful validation against the original visual cues."
+  },
+  "diff_model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+  "source": "Public project-generated example; frozen Phase 5 model output"
+}

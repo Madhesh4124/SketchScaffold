@@ -1,0 +1,52 @@
+{
+  "listing": {
+    "id": "generated_02",
+    "title": "Worker + database",
+    "description": "3 services \u00b7 2 connections"
+  },
+  "graph": {
+    "nodes": [
+      {
+        "id": "web-api",
+        "label": "Web API",
+        "kind": "fastapi"
+      },
+      {
+        "id": "worker-api-2",
+        "label": "Worker API 2",
+        "kind": "fastapi"
+      },
+      {
+        "id": "primary-store",
+        "label": "Primary Store",
+        "kind": "postgres"
+      }
+    ],
+    "edges": [
+      {
+        "source": "web-api",
+        "target": "worker-api-2",
+        "type": "http-call"
+      },
+      {
+        "source": "worker-api-2",
+        "target": "primary-store",
+        "type": "db-connection"
+      }
+    ]
+  },
+  "provenance": "cached",
+  "provider": "nvidia",
+  "model": "minimaxai/minimax-m3.1-flash",
+  "captured_at": "2026-12-04T05:58:43.998187+00:00",
+  "rendered_url": "/examples/generated_02/rendered.png",
+  "diff": {
+    "missed_nodes": [],
+    "extra_nodes": [],
+    "misread_arrows": [],
+    "uncertain_observations": [],
+    "summary": "The original architecture sketch and the canonical parsed graph are identical in terms of nodes and directed edges. All services and connections are correctly represented with no missed nodes, extra nodes, misread arrows, or uncertain observations."
+  },
+  "diff_model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+  "source": "Public project-generated example; frozen Phase 5 model output"
+}
