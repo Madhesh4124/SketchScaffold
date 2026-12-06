@@ -98,6 +98,9 @@ Evidence: [deployment](evidence/phase6/deployment.json),
 [quota/budget](evidence/phase6/quota-and-budget.json), and
 [sanitized cloud JSONL traces](evidence/phase6/request-traces.jsonl).
 
+GitHub [CI passed](https://github.com/Madhesh4124/SketchScaffold/actions/runs/47612520549) for implementation commit `faba6cf`,
+including the web tests and quota-free cached evaluations.
+
 ## Reproduce
 
 ```powershell
